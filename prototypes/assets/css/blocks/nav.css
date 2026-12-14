@@ -113,6 +113,18 @@
 	padding: var(--space-4) 0;
 	font-size: var(--text-sm);
 	color: var(--color-text-muted);
+	margin: 0;
+}
+
+/* -------------------- Breadcrumbs bar — визуальная подложка -------------------- */
+.breadcrumbs-bar {
+	background-color: var(--color-bg-tertiary);
+	border-bottom: 1px solid var(--color-border-light);
+	margin-bottom: var(--space-6);
+}
+
+.breadcrumbs-bar .breadcrumbs {
+	padding: var(--space-3) 0;
 }
 
 .breadcrumbs__item {

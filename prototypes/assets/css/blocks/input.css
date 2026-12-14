@@ -191,10 +191,14 @@
 }
 
 .checkbox__label {
-	font-size: var(--text-base);
+	font-size: 12px;
 	color: var(--color-text-primary);
 }
-
+@media(min-width: 768px){
+	.checkbox__label {
+	  font-size: var(--text-sm);
+ }
+}
 /* Radio */
 .radio {
 	display: inline-flex;

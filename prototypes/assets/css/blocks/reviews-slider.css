@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Block: reviews-slider — Swiper-слайдер отзывов на главной
+   ========================================================================== */
+
+.reviews-slider {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+/* swiper root */
+.reviews-slider__swiper {
+	width: 100%;
+	padding-bottom: var(--space-8);
+}
+
+/* Все слайды равной высоты (растягиваются до самого высокого в видимой группе) */
+.reviews-slider__swiper .swiper-wrapper {
+	align-items: stretch;
+}
+
+.reviews-slider__swiper .swiper-slide {
+	height: auto;
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Pagination — буллеты в стиле дизайн-системы
+-------------------------------------------------------------------------- */
+.reviews-slider__pagination.swiper-pagination {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	display: flex;
+	justify-content: center;
+	gap: var(--space-2);
+	padding: 0;
+}
+
+.reviews-slider__pagination .swiper-pagination-bullet {
+	width: 8px;
+	height: 8px;
+	background-color: var(--color-border-strong);
+	opacity: 1;
+	border-radius: var(--radius-full);
+	margin: 0 !important;
+	transition: background-color var(--transition-fast), width var(--transition-fast);
+	cursor: pointer;
+}
+
+.reviews-slider__pagination .swiper-pagination-bullet-active {
+	width: 24px;
+	background-color: var(--color-accent-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Controls — пара кнопок prev/next под слайдером
+-------------------------------------------------------------------------- */
+.reviews-slider__controls {
+	display: flex;
+	justify-content: center;
+	gap: var(--space-3);
+}
+
+.reviews-slider__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	background-color: var(--color-bg-secondary);
+	border: 1px solid var(--color-border-default);
+	border-radius: 50%;
+	color: var(--color-text-primary);
+	cursor: pointer;
+	transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.reviews-slider__btn:hover {
+	background-color: var(--color-accent-primary);
+	color: var(--color-text-inverse);
+	border-color: var(--color-accent-primary);
+}
+
+.reviews-slider__btn:focus-visible {
+	outline: 2px solid var(--color-accent-primary);
+	outline-offset: 2px;
+}
+
+.reviews-slider__btn.swiper-button-disabled,
+.reviews-slider__btn[aria-disabled="true"] {
+	opacity: 0.4;
+	pointer-events: none;
+}

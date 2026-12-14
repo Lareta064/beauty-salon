@@ -330,7 +330,12 @@
 	color: var(--color-panel-text);
 	margin: 0;
 }
+.promo-card__title span{
+	color: gold;
+	font-weight: 700;
+	font-size: 1.1em;
 
+}
 .promo-card__text {
 	font-size: var(--text-base);
 	line-height: var(--lh-base);

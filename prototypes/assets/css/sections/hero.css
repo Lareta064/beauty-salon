@@ -1,13 +1,13 @@
 /* ==========================================================================
    Section: hero — главный экран со слоганом и фото
    ========================================================================== */
-
+.hero-wrapper{
+	background: linear-gradient(135deg, #ede3d4, #d4c2a8);
+}
 .hero {
-	position: relative;
-	background-color: var(--color-bg-secondary);
+	position: relative;	
 	border-radius: var(--radius-xl);
-	overflow: hidden;
-	margin: var(--space-6) 0 var(--space-12);
+	overflow: hidden;	
 }
 
 .hero__grid {
@@ -19,10 +19,14 @@
 @media (min-width: 768px) {
 	.hero__grid {
 		grid-template-columns: 1fr 1fr;
+		min-height: 460px;
+	}
+}
+@media (min-width: 1024px) {
+	.hero__grid {		
 		min-height: 560px;
 	}
 }
-
 .hero__content {
 	display: flex;
 	flex-direction: column;
@@ -75,11 +79,14 @@
 	min-height: 320px;
 	background-color: var(--color-accent-light);
 }
-
+@media(min-width: 768px){
+	.hero__media{display: none;}
+}
 .hero__media img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	object-position: right;
 }
 
 /* Hero — dark panel variant (тёмная обложка-«лендинг») */
