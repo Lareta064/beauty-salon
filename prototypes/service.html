@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Биоревитализация в LUMINA — инъекции гиалуроновой кислоты для увлажнения и восстановления кожи. Опытные врачи, запись онлайн.">
+	<title>Биоревитализация — LUMINA</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+	<div class="container">
+		<div class="site-header__inner">
+			<a href="home.html" class="site-header__logo">LUMINA<span class="site-header__logo-sub">косметология</span></a>
+			<nav class="site-nav" aria-label="Главное меню">
+				<a href="services.html" class="site-nav__link" aria-current="page">Услуги</a>
+				<a href="specialists.html" class="site-nav__link">Врачи</a>
+				<a href="home.html#about" class="site-nav__link">О клинике</a>
+				<a href="home.html#price" class="site-nav__link">Цены</a>
+				<a href="home.html#promo" class="site-nav__link">Акции</a>
+				<a href="home.html#contacts" class="site-nav__link">Контакты</a>
+			</nav>
+			<div class="site-header__actions">
+				<div class="site-header__contact">
+					<a href="tel:+74951234567" class="site-header__phone">+7 (495) 123-45-67</a>
+					<span class="site-header__hours">Ежедневно 09:00–21:00</span>
+				</div>
+				<button class="btn btn--primary btn--sm" data-modal-open="booking-modal">Записаться</button>
+				<button class="site-header__burger" aria-label="Меню"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+			</div>
+		</div>
+	</div>
+</header>
+
+<main>
+
+	<section aria-label="Хлебные крошки">
+		<div class="container">
+			<nav aria-label="Хлебные крошки">
+				<ol class="breadcrumbs">
+					<li class="breadcrumbs__item"><a class="breadcrumbs__link" href="home.html">Главная</a></li>
+					<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><a class="breadcrumbs__link" href="services.html">Услуги</a></li>
+					<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><a class="breadcrumbs__link" href="services.html">Инъекционные методики</a></li>
+					<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><span class="breadcrumbs__current" aria-current="page">Биоревитализация</span></li>
+				</ol>
+			</nav>
+		</div>
+	</section>
+
+	<section class="section section--tight service-hero" aria-label="О процедуре">
+		<div class="container">
+			<div class="about-block">
+				<div class="about-block__media placeholder--sand" role="img" aria-label="Фото процедуры биоревитализации"></div>
+				<div class="about-block__body">
+					<div class="text-overline">Инъекционные методики</div>
+					<h1 class="page-title page-title--plain">Биоревитализация</h1>
+					<p class="text-body-lead">Инъекции гиалуроновой кислоты для глубокого увлажнения и восстановления кожи. Подходит для борьбы с сухостью, тусклым цветом лица и первыми признаками старения.</p>
+
+					<div class="service-info-card">
+						<div class="service-meta">
+							<div class="service-meta__item">
+								<span class="service-meta__label">Длительность</span>
+								<span class="service-meta__value">40–60 мин</span>
+							</div>
+							<div class="service-meta__item">
+								<span class="service-meta__label">Эффект</span>
+								<span class="service-meta__value">до 6 мес</span>
+							</div>
+							<div class="service-meta__item">
+								<span class="service-meta__label">Цена</span>
+								<span class="service-meta__value service-meta__value--price">от 6 500 ₽</span>
+							</div>
+						</div>
+						<button class="btn btn--primary btn--full-width btn--lg" data-modal-open="booking-modal">Записаться</button>
+					</div>
+
+					<div class="service-safety-note">
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+						<span>Сертифицированные препараты · Безопасность 18+</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section service-details" aria-labelledby="service-details-title">
+		<div class="container">
+			<h2 class="section__title section--center" id="service-details-title">Подробнее о процедуре</h2>
+
+			<div class="tabs tabs--narrow">
+				<div class="tabs__list" role="tablist" aria-label="Описание услуги">
+					<button role="tab" id="t-desc" aria-controls="p-desc" aria-selected="true" tabindex="0" class="tabs__tab">Описание</button>
+					<button role="tab" id="t-how" aria-controls="p-how" aria-selected="false" tabindex="-1" class="tabs__tab">Как проходит</button>
+					<button role="tab" id="t-ind" aria-controls="p-ind" aria-selected="false" tabindex="-1" class="tabs__tab">Показания</button>
+					<button role="tab" id="t-con" aria-controls="p-con" aria-selected="false" tabindex="-1" class="tabs__tab">Противопоказания</button>
+				</div>
+				<div class="tabs__panel" role="tabpanel" id="p-desc" aria-labelledby="t-desc">
+					<p>Биоревитализация — методика инъекционного введения гиалуроновой кислоты в глубокие слои кожи. Препарат удерживает влагу в межклеточном пространстве, стимулирует выработку коллагена и эластина, восстанавливает естественный тургор.</p>
+					<p>Процедура подходит как для профилактики возрастных изменений с 25 лет, так и для коррекции уже появившихся признаков фотостарения и обезвоженности.</p>
+				</div>
+				<div class="tabs__panel" role="tabpanel" id="p-how" aria-labelledby="t-how" hidden>
+					<p>Процедура занимает 40–60 минут. Сначала врач очищает кожу и наносит анестезирующий крем, затем выполняет серию микроинъекций в заранее размеченные точки. После процедуры наносятся успокаивающая маска и восстанавливающий крем.</p>
+					<p>Полный курс — 3–4 процедуры с интервалом 2–3 недели. Поддерживающие визиты — раз в 4–6 месяцев.</p>
+				</div>
+				<div class="tabs__panel" role="tabpanel" id="p-ind" aria-labelledby="t-ind" hidden>
+					<ul class="about-block__bullets">
+						<li class="about-block__bullet">Сухая и обезвоженная кожа</li>
+						<li class="about-block__bullet">Тусклый цвет лица</li>
+						<li class="about-block__bullet">Мелкие морщины, снижение упругости</li>
+						<li class="about-block__bullet">Восстановление после лазерных процедур</li>
+					</ul>
+				</div>
+				<div class="tabs__panel" role="tabpanel" id="p-con" aria-labelledby="t-con" hidden>
+					<ul class="about-block__bullets">
+						<li class="about-block__bullet">Беременность и период лактации</li>
+						<li class="about-block__bullet">Острые инфекционные заболевания</li>
+						<li class="about-block__bullet">Аутоиммунные заболевания</li>
+						<li class="about-block__bullet">Нарушения свёртываемости крови</li>
+					</ul>
+					<div class="alert alert--warning tabs__panel-footer" role="status">
+						<svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+						<div class="alert__content"><div class="alert__title">Важно</div><div class="alert__text">Перед записью обязательна консультация врача для исключения противопоказаний.</div></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section our-specialists" aria-labelledby="specs-title">
+		<div class="container">
+			<div class="section__header">
+				<h2 class="section__title" id="specs-title">Мастера, которые делают эту процедуру</h2>
+				<a href="specialists.html" class="btn btn--link">Все врачи →</a>
+			</div>
+
+			<div class="card-grid card-grid--3">
+				<article class="specialist-card">
+					<div class="specialist-card__photo placeholder--sand" role="img" aria-label="Фото Елены Воронцовой"></div>
+					<div class="specialist-card__body">
+						<div class="specialist-card__role">Врач-косметолог</div>
+						<h3 class="specialist-card__name">Елена Воронцова</h3>
+						<div class="specialist-card__experience">Опыт — 12 лет</div>
+						<div class="specialist-card__tags">
+							<span class="chip chip--soft">Биоревитализация</span>
+							<span class="chip chip--soft">Филлеры</span>
+						</div>
+						<button class="btn btn--secondary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+					</div>
+				</article>
+				<article class="specialist-card">
+					<div class="specialist-card__photo placeholder--wheat" role="img" aria-label="Фото Марии Крыловой"></div>
+					<div class="specialist-card__body">
+						<div class="specialist-card__role">Дерматолог</div>
+						<h3 class="specialist-card__name">Мария Крылова</h3>
+						<div class="specialist-card__experience">Опыт — 8 лет</div>
+						<div class="specialist-card__tags">
+							<span class="chip chip--soft">Биоревитализация</span>
+						</div>
+						<button class="btn btn--secondary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+					</div>
+				</article>
+				<article class="specialist-card">
+					<div class="specialist-card__photo placeholder--cream" role="img" aria-label="Фото Анны Петровой"></div>
+					<div class="specialist-card__body">
+						<div class="specialist-card__role">Косметолог</div>
+						<h3 class="specialist-card__name">Анна Петрова</h3>
+						<div class="specialist-card__experience">Опыт — 10 лет</div>
+						<div class="specialist-card__tags">
+							<span class="chip chip--soft">Биоревитализация</span>
+							<span class="chip chip--soft">Мезотерапия</span>
+						</div>
+						<button class="btn btn--secondary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section related-services" aria-labelledby="related-title">
+		<div class="container">
+			<div class="section__header">
+				<h2 class="section__title" id="related-title">Похожие процедуры</h2>
+			</div>
+
+			<div class="card-grid card-grid--4">
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--wheat" aria-label="Мезотерапия"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Мезотерапия лица</a></h3>
+						<p class="service-card__description">Витаминные коктейли для питания кожи</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">5 500 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее">→</a>
+						</div>
+					</div>
+				</article>
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--dune" aria-label="Филлеры"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Контурная пластика</a></h3>
+						<p class="service-card__description">Филлеры для коррекции формы и объёма</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">18 000 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее">→</a>
+						</div>
+					</div>
+				</article>
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--bronze" aria-label="RF-лифтинг"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">RF-лифтинг</a></h3>
+						<p class="service-card__description">Радиочастотный лифтинг для упругости</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">7 500 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее">→</a>
+						</div>
+					</div>
+				</article>
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--sand" aria-label="Чистка лица"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Чистка лица</a></h3>
+						<p class="service-card__description">Профессиональная чистка с увлажнением</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">3 500 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее">→</a>
+						</div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<footer class="site-footer">
+	<div class="container">
+		<div class="site-footer__grid">
+			<div class="site-footer__col">
+				<a href="home.html" class="site-header__logo">LUMINA<span class="site-header__logo-sub">косметология</span></a>
+				<p class="footer-col__text">Пространство эстетики и профессионализма в центре Москвы.</p>
+			</div>
+			<div class="site-footer__col">
+				<div class="site-footer__title">Услуги</div>
+				<a href="services.html" class="site-footer__link">Все процедуры</a>
+			</div>
+			<div class="site-footer__col">
+				<div class="site-footer__title">Клиника</div>
+				<a href="home.html#about" class="site-footer__link">О клинике</a>
+				<a href="specialists.html" class="site-footer__link">Врачи</a>
+			</div>
+			<div class="site-footer__col">
+				<div class="site-footer__title">Контакты</div>
+				<address class="site-footer__link">г. Москва, ул. Тверская, 12</address>
+				<a href="tel:+74951234567" class="site-footer__link">+7 (495) 123-45-67</a>
+			</div>
+		</div>
+		<div class="site-footer__bottom">
+			<span>© 2026 LUMINA. Все права защищены.</span>
+		</div>
+	</div>
+</footer>
+
+<div id="booking-modal" class="modal-overlay" hidden>
+	<div class="modal modal--md" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" tabindex="-1">
+		<div class="modal__header">
+			<h2 id="booking-modal-title" class="modal__title">Записаться на биоревитализацию</h2>
+			<button type="button" class="modal__close" data-modal-close aria-label="Закрыть">✕</button>
+		</div>
+		<div class="modal__body">
+			<form class="stack" action="#" method="post" novalidate>
+				<div class="form-field"><label class="form-field__label" for="bm-name">Имя<span class="form-field__required">*</span></label><input class="input" id="bm-name" type="text" name="name" required></div>
+				<div class="form-field"><label class="form-field__label" for="bm-phone">Телефон<span class="form-field__required">*</span></label><input class="input" id="bm-phone" type="tel" name="phone" placeholder="+7 (___) ___-__-__" required></div>
+				<div class="form-field"><label class="form-field__label" for="bm-master">Мастер</label><select class="select" id="bm-master" name="master"><option value="">Любой свободный</option><option>Елена Воронцова</option><option>Мария Крылова</option><option>Анна Петрова</option></select></div>
+				<label class="checkbox"><input class="checkbox__input" type="checkbox" required><span class="checkbox__box"></span><span class="checkbox__label">Согласен на обработку персональных данных</span></label>
+			</form>
+		</div>
+		<div class="modal__footer">
+			<button class="btn btn--ghost" data-modal-close>Отмена</button>
+			<button class="btn btn--primary">Отправить заявку</button>
+		</div>
+	</div>
+</div>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

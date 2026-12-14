@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Дизайн-система салона красоты LUMINA — токены, элементы и компоненты UI.">
+	<title>Дизайн-система — Салон красоты LUMINA</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/main.css">
+	<style>
+		/* Локальные стили только для демонстрационных карточек дизайн-системы */
+		.ds-page {
+			padding: var(--space-8) 0 var(--space-24);
+		}
+
+		.ds-topbar {
+			background-color: var(--color-bg-secondary);
+			border-bottom: 1px solid var(--color-border-light);
+			padding: var(--space-4) 0;
+			position: sticky;
+			top: 0;
+			z-index: var(--z-sticky);
+		}
+
+		.ds-topbar__inner {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--space-5);
+			flex-wrap: wrap;
+		}
+
+		.ds-topbar__title {
+			font-family: var(--font-accent);
+			font-size: var(--text-lg);
+			letter-spacing: var(--ls-wider);
+			text-transform: uppercase;
+		}
+
+		.ds-toc {
+			display: flex;
+			gap: var(--space-2) var(--space-4);
+			flex-wrap: wrap;
+		}
+
+		.ds-toc a {
+			font-size: var(--text-xs);
+			color: var(--color-text-muted);
+			text-transform: uppercase;
+			letter-spacing: var(--ls-wide);
+			text-decoration: none;
+		}
+
+		.ds-toc a:hover {
+			color: var(--color-accent-primary);
+		}
+
+		.ds-section {
+			padding: var(--space-16) 0;
+			border-bottom: 1px solid var(--color-border-light);
+		}
+
+		.ds-section__kicker {
+			font-size: var(--text-xs);
+			color: var(--color-text-muted);
+			text-transform: uppercase;
+			letter-spacing: var(--ls-wider);
+			margin-bottom: var(--space-3);
+		}
+
+		.ds-section__title {
+			font-family: var(--font-accent);
+			font-size: var(--text-2xl);
+			margin-bottom: var(--space-2);
+		}
+
+		.ds-section__lead {
+			color: var(--color-text-muted);
+			max-width: 640px;
+			margin-bottom: var(--space-8);
+		}
+
+		.ds-sub-title {
+			font-size: var(--text-md);
+			font-weight: var(--fw-semibold);
+			color: var(--color-text-primary);
+			margin: var(--space-10) 0 var(--space-4);
+		}
+
+		.ds-sub-title:first-child {
+			margin-top: 0;
+		}
+
+		.ds-grid {
+			display: grid;
+			gap: var(--space-4);
+			grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+		}
+
+		.ds-grid--2 {
+			grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		}
+
+		.ds-grid--3 {
+			grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		}
+
+		.ds-row {
+			display: flex;
+			align-items: center;
+			gap: var(--space-4);
+			flex-wrap: wrap;
+		}
+
+		.ds-color {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-2);
+			padding: var(--space-3);
+			background-color: var(--color-bg-secondary);
+			border: 1px solid var(--color-border-light);
+			border-radius: var(--radius-md);
+		}
+
+		.ds-color__swatch {
+			height: 72px;
+			border-radius: var(--radius-sm);
+			border: 1px solid rgba(43, 30, 23, 0.06);
+		}
+
+		.ds-color__name {
+			font-size: var(--text-sm);
+			font-weight: var(--fw-medium);
+			color: var(--color-text-primary);
+		}
+
+		.ds-color__value {
+			font-size: var(--text-xs);
+			color: var(--color-text-muted);
+			font-family: ui-monospace, monospace;
+		}
+
+		.ds-space-row {
+			display: flex;
+			align-items: center;
+			gap: var(--space-4);
+			margin-bottom: var(--space-2);
+		}
+
+		.ds-space-row__bar {
+			background-color: var(--color-accent-primary);
+			height: 16px;
+			border-radius: 2px;
+		}
+
+		.ds-space-row__label {
+			font-size: var(--text-sm);
+			color: var(--color-text-muted);
+			font-family: ui-monospace, monospace;
+		}
+
+		.ds-radius-demo {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 110px;
+			height: 72px;
+			background-color: var(--color-accent-light);
+			border: 1px solid var(--color-border-strong);
+		}
+
+		.ds-radius-label {
+			font-size: var(--text-xs);
+			color: var(--color-text-muted);
+			margin-top: var(--space-2);
+			font-family: ui-monospace, monospace;
+		}
+
+		.ds-shadow-demo {
+			height: 96px;
+			background-color: var(--color-bg-secondary);
+			border-radius: var(--radius-md);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: var(--color-text-muted);
+			font-size: var(--text-sm);
+		}
+
+		.ds-type-demo {
+			padding: var(--space-4) 0;
+			border-bottom: 1px dashed var(--color-border-light);
+		}
+
+		.ds-type-demo__meta {
+			font-size: var(--text-xs);
+			color: var(--color-text-muted);
+			font-family: ui-monospace, monospace;
+			margin-bottom: var(--space-2);
+		}
+
+		.ds-form-row {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: var(--space-4);
+		}
+
+		@media (min-width: 640px) {
+			.ds-form-row {
+				grid-template-columns: 1fr 1fr;
+			}
+		}
+
+		.ds-icon-demo {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			color: var(--color-accent-primary);
+		}
+
+		.ds-tag-list {
+			display: flex;
+			gap: var(--space-2);
+			flex-wrap: wrap;
+		}
+
+		.ds-note {
+			font-size: var(--text-sm);
+			color: var(--color-text-muted);
+			margin-top: var(--space-2);
+		}
+
+		.ds-mini-footer {
+			padding: var(--space-8) 0;
+			text-align: center;
+			color: var(--color-text-muted);
+			font-size: var(--text-sm);
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- ================= Top bar / TOC ================= -->
+	<header class="ds-topbar">
+		<div class="container">
+			<div class="ds-topbar__inner">
+				<div class="ds-topbar__title">LUMINA — дизайн-система</div>
+				<nav class="ds-toc" aria-label="Содержание дизайн-системы">
+					<a href="#colors">Цвета</a>
+					<a href="#typography">Типографика</a>
+					<a href="#spacing">Отступы</a>
+					<a href="#radius">Радиусы</a>
+					<a href="#shadows">Тени</a>
+					<a href="#transitions">Переходы</a>
+					<a href="#buttons">Кнопки</a>
+					<a href="#inputs">Поля</a>
+					<a href="#special-forms">Спец. поля</a>
+					<a href="#badges">Бейджи</a>
+					<a href="#icons">Иконки</a>
+					<a href="#dividers">Разделители</a>
+					<a href="#avatars">Аватары</a>
+					<a href="#tooltips">Тултипы</a>
+					<a href="#modals">Модалки</a>
+					<a href="#notifications">Уведомления</a>
+					<a href="#pagination">Пагинация</a>
+					<a href="#breadcrumbs">Крошки</a>
+					<a href="#tabs">Табы</a>
+					<a href="#accordion">Аккордеон</a>
+					<a href="#skeletons">Скелетоны</a>
+					<a href="#auth-forms">Авторизация</a>
+					<a href="#hero">Hero</a>
+					<a href="#advantages">Преимущества</a>
+					<a href="#service-card">Услуга</a>
+					<a href="#service-page">Стр. услуги</a>
+					<a href="#services-catalog">Каталог услуг</a>
+					<a href="#specialist-card">Мастер</a>
+					<a href="#specialist-page">Стр. мастера</a>
+					<a href="#specialists-catalog">Каталог мастеров</a>
+					<a href="#booking-form">Запись</a>
+					<a href="#about">О салоне</a>
+					<a href="#process-steps">Процесс</a>
+					<a href="#promo-banner">Акция</a>
+					<a href="#testimonials">Отзывы</a>
+					<a href="#gallery">Галерея</a>
+					<a href="#contacts">Контакты</a>
+					<a href="#faq">FAQ</a>
+					<a href="#price-list">Прайс</a>
+					<a href="#header">Шапка</a>
+					<a href="#footer">Футер</a>
+				</nav>
+			</div>
+		</div>
+	</header>
+
+	<main class="ds-page">
+
+		<!-- ================= 2. COLORS ================= -->
+		<section id="colors" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Токены</div>
+				<h2 class="ds-section__title">Цвета</h2>
+				<p class="ds-section__lead">Тёплая бежево-коричневая палитра: кремовый фон, золотистая латунь акцента и
+					глубокий шоколад для тёмных плашек.</p>
+
+				<h3 class="ds-sub-title">Background</h3>
+				<div class="ds-grid">
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#f6efe6"></div>
+						<div class="ds-color__name">bg / primary</div>
+						<div class="ds-color__value">#F6EFE6</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#ffffff"></div>
+						<div class="ds-color__name">bg / secondary</div>
+						<div class="ds-color__value">#FFFFFF</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#ede3d4"></div>
+						<div class="ds-color__name">bg / tertiary</div>
+						<div class="ds-color__value">#EDE3D4</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Text</h3>
+				<div class="ds-grid">
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#2a1e17"></div>
+						<div class="ds-color__name">text / primary</div>
+						<div class="ds-color__value">#2A1E17</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#4a3a2e"></div>
+						<div class="ds-color__name">text / secondary</div>
+						<div class="ds-color__value">#4A3A2E</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#7d6b5e"></div>
+						<div class="ds-color__name">text / muted</div>
+						<div class="ds-color__value">#7D6B5E</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#ffffff"></div>
+						<div class="ds-color__name">text / inverse</div>
+						<div class="ds-color__value">#FFFFFF</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#a8805a"></div>
+						<div class="ds-color__name">text / accent</div>
+						<div class="ds-color__value">#A8805A</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Accent — золотистый</h3>
+				<div class="ds-grid">
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#a8805a"></div>
+						<div class="ds-color__name">accent / primary</div>
+						<div class="ds-color__value">#A8805A</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#926d49"></div>
+						<div class="ds-color__name">accent / hover</div>
+						<div class="ds-color__value">#926D49</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#e8dbc8"></div>
+						<div class="ds-color__name">accent / light</div>
+						<div class="ds-color__value">#E8DBC8</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Secondary accent — шоколад</h3>
+				<div class="ds-grid">
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#3b2a20"></div>
+						<div class="ds-color__name">secondary / primary</div>
+						<div class="ds-color__value">#3B2A20</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#2a1e17"></div>
+						<div class="ds-color__name">secondary / hover</div>
+						<div class="ds-color__value">#2A1E17</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#5c4536"></div>
+						<div class="ds-color__name">secondary / light</div>
+						<div class="ds-color__value">#5C4536</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Semantic</h3>
+				<div class="ds-grid">
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#6b8a5a"></div>
+						<div class="ds-color__name">success</div>
+						<div class="ds-color__value">#6B8A5A</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#eef3e9"></div>
+						<div class="ds-color__name">success / bg</div>
+						<div class="ds-color__value">#EEF3E9</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#c88a3b"></div>
+						<div class="ds-color__name">warning</div>
+						<div class="ds-color__value">#C88A3B</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#fbf1e2"></div>
+						<div class="ds-color__name">warning / bg</div>
+						<div class="ds-color__value">#FBF1E2</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#b74a3b"></div>
+						<div class="ds-color__name">error</div>
+						<div class="ds-color__value">#B74A3B</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#fbe8e5"></div>
+						<div class="ds-color__name">error / bg</div>
+						<div class="ds-color__value">#FBE8E5</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#5a7b8a"></div>
+						<div class="ds-color__name">info</div>
+						<div class="ds-color__value">#5A7B8A</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#e9f0f3"></div>
+						<div class="ds-color__name">info / bg</div>
+						<div class="ds-color__value">#E9F0F3</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Borders</h3>
+				<div class="ds-grid">
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#f0e6d6"></div>
+						<div class="ds-color__name">border / light</div>
+						<div class="ds-color__value">#F0E6D6</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#e6dacb"></div>
+						<div class="ds-color__name">border / default</div>
+						<div class="ds-color__value">#E6DACB</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#c9b89f"></div>
+						<div class="ds-color__name">border / strong</div>
+						<div class="ds-color__value">#C9B89F</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Product / статусы (используются в бейджах)</h3>
+				<div class="ds-grid">
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#b74a3b"></div>
+						<div class="ds-color__name">sale</div>
+						<div class="ds-color__value">#B74A3B</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#6b8a5a"></div>
+						<div class="ds-color__name">new</div>
+						<div class="ds-color__value">#6B8A5A</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#a8805a"></div>
+						<div class="ds-color__name">hit</div>
+						<div class="ds-color__value">#A8805A</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#7d6b5e"></div>
+						<div class="ds-color__name">out of stock</div>
+						<div class="ds-color__value">#7D6B5E</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 3. TYPOGRAPHY ================= -->
+		<section id="typography" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Токены</div>
+				<h2 class="ds-section__title">Типографика</h2>
+				<p class="ds-section__lead">Playfair Display для заголовков и акцентов, Inter для основного текста.
+					Базовый размер — 16px.</p>
+
+				<h3 class="ds-sub-title">Шрифты</h3>
+				<div class="ds-grid ds-grid--3">
+					<div class="card">
+						<div class="card__body">
+							<div class="ds-note">primary (body)</div>
+							<div style="font-family: var(--font-primary); font-size: 28px;">Inter — чистый гротеск</div>
+						</div>
+					</div>
+					<div class="card">
+						<div class="card__body">
+							<div class="ds-note">accent (headings)</div>
+							<div style="font-family: var(--font-accent); font-size: 32px;">Playfair Display</div>
+						</div>
+					</div>
+					<div class="card">
+						<div class="card__body">
+							<div class="ds-note">secondary (small caps / overline)</div>
+							<div
+								style="font-family: var(--font-secondary); letter-spacing: var(--ls-wider); text-transform: uppercase; font-size: 14px;">
+								LUMINA · косметология</div>
+						</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Шкала размеров</h3>
+				<div class="ds-type-demo">
+					<div class="ds-type-demo__meta">xs · 12px · lh 1.4</div>
+					<div style="font-size: var(--text-xs); line-height: var(--lh-xs);">Служебный мелкий текст — подписи,
+						таймстемпы.</div>
+				</div>
+				<div class="ds-type-demo">
+					<div class="ds-type-demo__meta">sm · 14px · lh 1.5</div>
+					<div style="font-size: var(--text-sm); line-height: var(--lh-sm);">Вторичный текст форм и карточек.
+					</div>
+				</div>
+				<div class="ds-type-demo">
+					<div class="ds-type-demo__meta">base · 16px · lh 1.6 — базовый</div>
+					<div style="font-size: var(--text-base); line-height: var(--lh-base);">Основной текст страниц и
+						описаний. Этот размер — минимальный читаемый по проекту.</div>
+				</div>
+				<div class="ds-type-demo">
+					<div class="ds-type-demo__meta">md · 18px · lh 1.55</div>
+					<div style="font-size: var(--text-md); line-height: var(--lh-md);">Акцентный абзац, подзаголовки
+						hero.</div>
+				</div>
+				<div class="ds-type-demo">
+					<div class="ds-type-demo__meta">lg · 20px · lh 1.4</div>
+					<div style="font-size: var(--text-lg); line-height: var(--lh-lg); font-family: var(--font-accent);">
+						Заголовки карточек и подвыборов.</div>
+				</div>
+				<div class="ds-type-demo">
+					<div class="ds-type-demo__meta">xl · 24px · lh 1.3</div>
+					<div style="font-size: var(--text-xl); line-height: var(--lh-xl); font-family: var(--font-accent);">
+						Заголовки внутренних секций.</div>
+				</div>
+				<div class="ds-type-demo">
+					<div class="ds-type-demo__meta">2xl · 32px · lh 1.2</div>
+					<div
+						style="font-size: var(--text-2xl); line-height: var(--lh-2xl); font-family: var(--font-accent);">
+						Заголовки больших блоков главной.</div>
+				</div>
+				<div class="ds-type-demo">
+					<div class="ds-type-demo__meta">3xl · 40px · lh 1.15</div>
+					<div
+						style="font-size: var(--text-3xl); line-height: var(--lh-3xl); font-family: var(--font-accent);">
+						Hero-подзаголовки.</div>
+				</div>
+				<div class="ds-type-demo">
+					<div class="ds-type-demo__meta">4xl · 56px · lh 1.1</div>
+					<div
+						style="font-size: var(--text-4xl); line-height: var(--lh-4xl); font-family: var(--font-accent);">
+						ЭСТЕТИКА</div>
+				</div>
+
+				<h3 class="ds-sub-title">Насыщенность</h3>
+				<div class="ds-row">
+					<span style="font-weight: 400; font-size: 20px;">Regular 400</span>
+					<span style="font-weight: 500; font-size: 20px;">Medium 500</span>
+					<span style="font-weight: 600; font-size: 20px;">Semibold 600</span>
+					<span style="font-weight: 700; font-size: 20px;">Bold 700</span>
+				</div>
+
+				<h3 class="ds-sub-title">Трекинг (letter-spacing)</h3>
+				<div class="ds-row" style="flex-direction: column; align-items: flex-start; gap: var(--space-2);">
+					<span style="letter-spacing: var(--ls-tight);">TIGHT — -0.01em</span>
+					<span style="letter-spacing: var(--ls-normal);">NORMAL — 0</span>
+					<span style="letter-spacing: var(--ls-wide);">WIDE — 0.04em</span>
+					<span style="letter-spacing: var(--ls-wider);">WIDER — 0.08em</span>
+				</div>
+
+				<h3 class="ds-sub-title">Заголовки (h1–h6)</h3>
+				<h1>Эстетика вашей лучшей версии</h1>
+				<h2>Популярные процедуры</h2>
+				<h3>Аппаратная косметология</h3>
+				<h4>Как проходит процедура</h4>
+				<h5>Подзаголовок секции</h5>
+				<h6>Overline label</h6>
+
+				<h3 class="ds-sub-title">Текстовые классы</h3>
+				<p class="text-body-large">text-body-large — ведущий абзац.</p>
+				<p class="text-body-lead">text-body-lead — акцентный абзац-подзаголовок.</p>
+				<p class="text-body">text-body — базовый текст страниц.</p>
+				<p class="text-body-sm">text-body-sm — компактный текст форм.</p>
+				<p class="text-caption">text-caption — мелкая подпись.</p>
+				<p class="text-overline">TEXT-OVERLINE</p>
+			</div>
+		</section>
+
+		<!-- ================= 4. SPACING ================= -->
+		<section id="spacing" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Токены</div>
+				<h2 class="ds-section__title">Отступы</h2>
+				<p class="ds-section__lead">4-пиксельная шкала от 0 до 96px. Утилиты <code>.p-N</code>,
+					<code>.m-N</code>, <code>.gap-N</code>.</p>
+
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 0px;"></div>
+					<div class="ds-space-row__label">0 · 0px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 4px;"></div>
+					<div class="ds-space-row__label">1 · 4px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 8px;"></div>
+					<div class="ds-space-row__label">2 · 8px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 12px;"></div>
+					<div class="ds-space-row__label">3 · 12px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 16px;"></div>
+					<div class="ds-space-row__label">4 · 16px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 20px;"></div>
+					<div class="ds-space-row__label">5 · 20px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 24px;"></div>
+					<div class="ds-space-row__label">6 · 24px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 32px;"></div>
+					<div class="ds-space-row__label">8 · 32px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 40px;"></div>
+					<div class="ds-space-row__label">10 · 40px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 48px;"></div>
+					<div class="ds-space-row__label">12 · 48px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 64px;"></div>
+					<div class="ds-space-row__label">16 · 64px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 80px;"></div>
+					<div class="ds-space-row__label">20 · 80px</div>
+				</div>
+				<div class="ds-space-row">
+					<div class="ds-space-row__bar" style="width: 96px;"></div>
+					<div class="ds-space-row__label">24 · 96px</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 5. RADIUS ================= -->
+		<section id="radius" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Токены</div>
+				<h2 class="ds-section__title">Радиусы</h2>
+				<p class="ds-section__lead">Кнопки — pill, карточки 12px, поля 8px, изображения 12px.</p>
+
+				<div class="ds-row">
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius:0"></div>
+						<div class="ds-radius-label">none · 0</div>
+					</div>
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius:4px"></div>
+						<div class="ds-radius-label">sm · 4px</div>
+					</div>
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius:8px"></div>
+						<div class="ds-radius-label">md · 8px</div>
+					</div>
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius:12px"></div>
+						<div class="ds-radius-label">lg · 12px</div>
+					</div>
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius:16px"></div>
+						<div class="ds-radius-label">xl · 16px</div>
+					</div>
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius:24px"></div>
+						<div class="ds-radius-label">2xl · 24px</div>
+					</div>
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius:999px"></div>
+						<div class="ds-radius-label">full · pill</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Семантические</h3>
+				<div class="ds-row">
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius: var(--radius-button)"></div>
+						<div class="ds-radius-label">button · pill</div>
+					</div>
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius: var(--radius-card)"></div>
+						<div class="ds-radius-label">card · 12px</div>
+					</div>
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius: var(--radius-badge)"></div>
+						<div class="ds-radius-label">badge · 6px</div>
+					</div>
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius: var(--radius-input)"></div>
+						<div class="ds-radius-label">input · 8px</div>
+					</div>
+					<div style="text-align:center">
+						<div class="ds-radius-demo" style="border-radius: var(--radius-image)"></div>
+						<div class="ds-radius-label">image · 12px</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 6. SHADOWS ================= -->
+		<section id="shadows" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Токены</div>
+				<h2 class="ds-section__title">Тени</h2>
+				<p class="ds-section__lead">Тёплые тени в тон базовому коричневому. Используются скупо — акцент на
+					контрасте фонов.</p>
+
+				<div class="ds-grid ds-grid--2">
+					<div class="ds-shadow-demo" style="box-shadow: var(--shadow-xs)">xs — subtle hover</div>
+					<div class="ds-shadow-demo" style="box-shadow: var(--shadow-sm)">sm — standard card</div>
+					<div class="ds-shadow-demo" style="box-shadow: var(--shadow-md)">md — raised hover</div>
+					<div class="ds-shadow-demo" style="box-shadow: var(--shadow-lg)">lg — dropdown</div>
+					<div class="ds-shadow-demo" style="box-shadow: var(--shadow-xl)">xl — modal</div>
+					<div class="ds-shadow-demo" style="box-shadow: var(--shadow-card)">card — service card</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 7. TRANSITIONS ================= -->
+		<section id="transitions" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Токены</div>
+				<h2 class="ds-section__title">Переходы</h2>
+				<p class="ds-section__lead">Три скорости: fast 150ms для hover, normal 250ms для открытий, slow 400ms
+					для фотографий.</p>
+
+				<div class="ds-row">
+					<button class="btn btn--primary" style="transition: transform var(--transition-fast)"
+						onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">fast
+						· 150ms</button>
+					<button class="btn btn--secondary" style="transition: transform var(--transition-normal)"
+						onmouseover="this.style.transform='translateY(-2px)'"
+						onmouseout="this.style.transform=''">normal · 250ms</button>
+					<button class="btn btn--ghost" style="transition: transform var(--transition-slow)"
+						onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">slow
+						· 400ms</button>
+				</div>
+				<p class="ds-note">Наведи мышь, чтобы увидеть разницу скоростей.</p>
+			</div>
+		</section>
+
+		<!-- ================= 8. BUTTONS ================= -->
+		<section id="buttons" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Кнопки</h2>
+				<p class="ds-section__lead">Primary — pill-кнопка цвета латуни. Secondary — белая с границей. Ghost —
+					без фона. Danger для деструктивных действий.</p>
+
+				<h3 class="ds-sub-title">Типы</h3>
+				<div class="ds-row">
+					<button class="btn btn--primary">Записаться</button>
+					<button class="btn btn--secondary">Подробнее</button>
+					<button class="btn btn--ghost">Отмена</button>
+					<button class="btn btn--danger">Удалить запись</button>
+					<a href="#" class="btn btn--link">Все услуги →</a>
+				</div>
+
+				<h3 class="ds-sub-title">Размеры</h3>
+				<div class="ds-row">
+					<button class="btn btn--primary btn--sm">Small</button>
+					<button class="btn btn--primary btn--md">Medium</button>
+					<button class="btn btn--primary btn--lg">Large</button>
+				</div>
+
+				<h3 class="ds-sub-title">Состояния</h3>
+				<div class="ds-row">
+					<button class="btn btn--primary">Default</button>
+					<button class="btn btn--primary" style="background-color: var(--color-accent-hover)">Hover</button>
+					<button class="btn btn--primary" style="transform: translateY(1px)">Active</button>
+					<button class="btn btn--primary" disabled>Disabled</button>
+					<button class="btn btn--primary" aria-busy="true">Loading</button>
+				</div>
+
+				<h3 class="ds-sub-title">Модификаторы</h3>
+				<div style="max-width: 320px; display: flex; flex-direction: column; gap: var(--space-3)">
+					<button class="btn btn--primary btn--full-width">Full width</button>
+					<div class="ds-row">
+						<button class="btn btn--primary btn--icon-only" aria-label="Избранное">
+							<svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path
+									d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+							</svg>
+						</button>
+						<button class="btn btn--primary">
+							<svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path
+									d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z" />
+							</svg>
+							Позвонить
+						</button>
+						<button class="btn btn--secondary">
+							Записаться
+							<svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M5 12h14M13 5l7 7-7 7" />
+							</svg>
+						</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 9. INPUTS / CONTROLS ================= -->
+		<section id="inputs" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Поля ввода</h2>
+				<p class="ds-section__lead">Высота 48px, скругление 8px, золотистый фокус. Label сверху, подсказка
+					снизу.</p>
+
+				<h3 class="ds-sub-title">Text / email / password / number</h3>
+				<div class="ds-form-row">
+					<div class="form-field">
+						<label class="form-field__label" for="f-name">Имя<span
+								class="form-field__required">*</span></label>
+						<input class="input" type="text" id="f-name" placeholder="Анна">
+						<span class="form-field__hint">Как к вам обращаться</span>
+					</div>
+					<div class="form-field">
+						<label class="form-field__label" for="f-email">Email</label>
+						<input class="input" type="email" id="f-email" placeholder="you@example.com">
+					</div>
+					<div class="form-field">
+						<label class="form-field__label" for="f-pass">Пароль</label>
+						<input class="input" type="password" id="f-pass" placeholder="••••••••">
+					</div>
+					<div class="form-field">
+						<label class="form-field__label" for="f-num">Количество</label>
+						<input class="input" type="number" id="f-num" value="1" min="1" max="10">
+					</div>
+					<div class="form-field" style="grid-column: 1 / -1">
+						<label class="form-field__label" for="f-ta">Комментарий</label>
+						<textarea class="textarea" id="f-ta" placeholder="Опишите пожелания…"></textarea>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Состояния</h3>
+				<div class="ds-form-row">
+					<div class="form-field">
+						<label class="form-field__label" for="s-ok">Success</label>
+						<input class="input input--success" type="text" id="s-ok" value="Анна Петрова">
+						<span class="form-field__hint" style="color: var(--color-success)">Имя принято</span>
+					</div>
+					<div class="form-field">
+						<label class="form-field__label" for="s-err">Error</label>
+						<input class="input" type="tel" id="s-err" value="+7 (999)" aria-invalid="true">
+						<span class="form-field__error">Телефон введён не полностью</span>
+					</div>
+					<div class="form-field">
+						<label class="form-field__label" for="s-dis">Disabled</label>
+						<input class="input" type="text" id="s-dis" value="нельзя" disabled>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Select — basic / search / multi</h3>
+				<div class="ds-form-row">
+					<div class="form-field">
+						<label class="form-field__label" for="sel-1">Услуга</label>
+						<select class="select" id="sel-1">
+							<option>Аппаратная косметология</option>
+							<option>Инъекционные методики</option>
+							<option>Уходовые процедуры</option>
+						</select>
+					</div>
+					<div class="form-field">
+						<label class="form-field__label" for="sel-2">Выберите мастера (с поиском)</label>
+						<input class="input" type="search" id="sel-2" placeholder="Начните вводить имя…">
+					</div>
+					<div class="form-field" style="grid-column: 1 / -1">
+						<label class="form-field__label">Выбранные теги (multi-select)</label>
+						<div class="tags-input">
+							<span class="tags-input__tag">Лицо<button type="button" class="tags-input__tag-remove"
+									aria-label="Убрать">×</button></span>
+							<span class="tags-input__tag">Коррекция<button type="button" class="tags-input__tag-remove"
+									aria-label="Убрать">×</button></span>
+							<input class="tags-input__field" type="text" placeholder="Добавить тег…">
+						</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Checkbox / Radio / Toggle</h3>
+				<div class="ds-row" style="align-items: flex-start; flex-direction: column; gap: var(--space-4)">
+					<label class="checkbox">
+						<input class="checkbox__input" type="checkbox" checked>
+						<span class="checkbox__box"></span>
+						<span class="checkbox__label">Согласен на обработку персональных данных</span>
+					</label>
+					<label class="checkbox">
+						<input class="checkbox__input" type="checkbox">
+						<span class="checkbox__box"></span>
+						<span class="checkbox__label">Получать уведомления о новых акциях</span>
+					</label>
+
+					<div class="ds-row">
+						<label class="radio">
+							<input class="radio__input" type="radio" name="time" checked>
+							<span class="radio__circle"></span>
+							<span class="radio__label">Утро</span>
+						</label>
+						<label class="radio">
+							<input class="radio__input" type="radio" name="time">
+							<span class="radio__circle"></span>
+							<span class="radio__label">День</span>
+						</label>
+						<label class="radio">
+							<input class="radio__input" type="radio" name="time">
+							<span class="radio__circle"></span>
+							<span class="radio__label">Вечер</span>
+						</label>
+					</div>
+
+					<label class="toggle">
+						<input class="toggle__input" type="checkbox" checked>
+						<span class="toggle__track"></span>
+						<span class="toggle__label">SMS-напоминания о записи</span>
+					</label>
+					<label class="toggle">
+						<input class="toggle__input" type="checkbox">
+						<span class="toggle__track"></span>
+						<span class="toggle__label">Email-рассылка акций</span>
+					</label>
+				</div>
+
+				<h3 class="ds-sub-title">Sliders — single / double range</h3>
+				<div class="ds-form-row">
+					<div class="form-field">
+						<label class="form-field__label" for="sl-1">Длительность процедуры: <strong>60
+								мин</strong></label>
+						<div class="slider">
+							<input class="slider__input" type="range" id="sl-1" min="15" max="180" value="60" step="15">
+							<div class="ds-row" style="justify-content: space-between; width: 100%"><span
+									class="slider__value">15 мин</span><span class="slider__value">180 мин</span></div>
+						</div>
+					</div>
+					<div class="form-field">
+						<label class="form-field__label">Цена, ₽ (от — до)</label>
+						<div class="range">
+							<div class="range__fields">
+								<input class="range__input" type="number" value="2000">
+								<span class="range__separator">—</span>
+								<input class="range__input" type="number" value="8000">
+							</div>
+							<div class="range__track">
+								<div class="range__fill"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 10. SPECIAL FORM ELEMENTS ================= -->
+		<section id="special-forms" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Специальные элементы форм</h2>
+
+				<h3 class="ds-sub-title">Tags input</h3>
+				<div style="max-width: 480px">
+					<div class="tags-input">
+						<span class="tags-input__tag">Антивозрастной уход<button type="button"
+								class="tags-input__tag-remove" aria-label="Убрать">×</button></span>
+						<span class="tags-input__tag">Увлажнение<button type="button" class="tags-input__tag-remove"
+								aria-label="Убрать">×</button></span>
+						<input class="tags-input__field" type="text" placeholder="Что интересует?">
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Counter input</h3>
+				<div class="counter-input">
+					<button type="button" class="counter-input__btn" aria-label="Уменьшить">−</button>
+					<input class="counter-input__value" type="number" value="1" min="1" max="10">
+					<button type="button" class="counter-input__btn" aria-label="Увеличить">+</button>
+				</div>
+
+				<h3 class="ds-sub-title">File dropzone</h3>
+				<div style="max-width: 480px">
+					<div class="dropzone" tabindex="0">
+						<svg class="dropzone__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+							stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+						</svg>
+						<div class="dropzone__title">Перетащите фото или кликните</div>
+						<div class="dropzone__hint">PNG, JPG · до 5 МБ</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Color picker dots</h3>
+				<div class="color-dots" role="radiogroup" aria-label="Оттенок">
+					<button type="button" class="color-dots__item color-dots__item--active" style="background:#a8805a"
+						aria-label="Латунь"></button>
+					<button type="button" class="color-dots__item" style="background:#3b2a20"
+						aria-label="Шоколад"></button>
+					<button type="button" class="color-dots__item" style="background:#e8dbc8"
+						aria-label="Пергамент"></button>
+					<button type="button" class="color-dots__item" style="background:#f6efe6"
+						aria-label="Кремовый"></button>
+				</div>
+
+				<h3 class="ds-sub-title">Size badges (selectable)</h3>
+				<div class="size-badges">
+					<button type="button" class="size-badges__item">30 мин</button>
+					<button type="button" class="size-badges__item size-badges__item--active">60 мин</button>
+					<button type="button" class="size-badges__item">90 мин</button>
+					<button type="button" class="size-badges__item size-badges__item--disabled">120 мин</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 11. BADGES / CHIPS ================= -->
+		<section id="badges" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Бейджи, чипы, счётчики</h2>
+
+				<h3 class="ds-sub-title">Badge — размеры</h3>
+				<div class="ds-row">
+					<span class="badge badge--sm">SM</span>
+					<span class="badge badge--md">Medium</span>
+					<span class="badge badge--lg">Large</span>
+				</div>
+
+				<h3 class="ds-sub-title">Badge — варианты</h3>
+				<div class="ds-row">
+					<span class="badge badge--default">Default</span>
+					<span class="badge badge--accent">Accent</span>
+					<span class="badge badge--outline">Outline</span>
+					<span class="badge badge--success">Success</span>
+					<span class="badge badge--warning">Warning</span>
+					<span class="badge badge--error">Error</span>
+					<span class="badge badge--info">Info</span>
+				</div>
+
+				<h3 class="ds-sub-title">Badge — статусы продуктов</h3>
+				<div class="ds-row">
+					<span class="badge badge--sale">Акция</span>
+					<span class="badge badge--new">Новинка</span>
+					<span class="badge badge--hit">Хит</span>
+					<span class="badge badge--out">Нет записи</span>
+				</div>
+
+				<h3 class="ds-sub-title">Chip</h3>
+				<div class="ds-row">
+					<span class="chip">Антивозрастное</span>
+					<span class="chip chip--interactive">Увлажнение</span>
+					<span class="chip chip--interactive chip--active">Коррекция</span>
+					<span class="chip">С иконкой
+						<svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+							aria-hidden="true">
+							<circle cx="12" cy="12" r="10" />
+							<path d="M12 8v4M12 16h.01" />
+						</svg>
+					</span>
+					<span class="chip chip--interactive">Удалимый<button type="button" class="chip__remove"
+							aria-label="Удалить">×</button></span>
+				</div>
+
+				<p class="ds-note">Вариант <code>chip--soft</code> с тёплой бежевой заливкой — для карточек с белым
+					фоном, где обычный белый chip теряется:</p>
+				<div class="ds-row"
+					style="padding: var(--space-4); background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-light); border-radius: var(--radius-card)">
+					<span class="chip chip--soft">Биоревитализация</span>
+					<span class="chip chip--soft">Филлеры</span>
+					<span class="chip chip--soft chip--interactive">Мезотерапия</span>
+				</div>
+
+				<h3 class="ds-sub-title">Counter badge</h3>
+				<div class="ds-row">
+					<span style="position: relative; display: inline-flex;">
+						<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+							stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path
+								d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+						</svg>
+						<span class="counter-badge counter-badge--floating">3</span>
+					</span>
+					<span class="counter-badge">1</span>
+					<span class="counter-badge">12</span>
+					<span class="counter-badge">99+</span>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 12. ICONS ================= -->
+		<section id="icons" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Иконки</h2>
+				<p class="ds-section__lead">Line-icons, stroke 1.5–2px, цвета accent или text. SVG inline.</p>
+
+				<h3 class="ds-sub-title">Размеры</h3>
+				<div class="ds-row">
+					<span class="ds-icon-demo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="12" cy="12" r="10" />
+							<path d="M12 6v6l4 2" />
+						</svg></span>
+					<span class="ds-icon-demo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="12" cy="12" r="10" />
+							<path d="M12 6v6l4 2" />
+						</svg></span>
+					<span class="ds-icon-demo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="12" cy="12" r="10" />
+							<path d="M12 6v6l4 2" />
+						</svg></span>
+					<span class="ds-icon-demo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="12" cy="12" r="10" />
+							<path d="M12 6v6l4 2" />
+						</svg></span>
+					<span class="ds-icon-demo"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="12" cy="12" r="10" />
+							<path d="M12 6v6l4 2" />
+						</svg></span>
+				</div>
+				<p class="ds-note">xs 12 · sm 16 · md 20 · lg 24 · xl 32</p>
+
+				<h3 class="ds-sub-title">Набор иконок (пример)</h3>
+				<div class="ds-row">
+					<span class="ds-icon-demo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<path
+								d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+						</svg></span>
+					<span class="ds-icon-demo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+							<circle cx="12" cy="10" r="3" />
+						</svg></span>
+					<span class="ds-icon-demo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<rect x="3" y="4" width="18" height="18" rx="2" />
+							<path d="M16 2v4M8 2v4M3 10h18" />
+						</svg></span>
+					<span class="ds-icon-demo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<path
+								d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z" />
+						</svg></span>
+					<span class="ds-icon-demo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<circle cx="12" cy="12" r="10" />
+							<polygon points="10 8 16 12 10 16 10 8" />
+						</svg></span>
+					<span class="ds-icon-demo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<circle cx="12" cy="12" r="10" />
+							<path d="M8 12l3 3 5-6" />
+						</svg></span>
+					<span class="ds-icon-demo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<path d="M5 12h14M13 5l7 7-7 7" />
+						</svg></span>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 13. DIVIDERS ================= -->
+		<section id="dividers" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Разделители</h2>
+
+				<h3 class="ds-sub-title">Horizontal</h3>
+				<hr class="divider">
+
+				<h3 class="ds-sub-title">Vertical</h3>
+				<div class="ds-row" style="height: 32px">
+					<span>Слева</span>
+					<span class="divider--vertical" style="height: 100%"></span>
+					<span>Справа</span>
+				</div>
+
+				<h3 class="ds-sub-title">With label</h3>
+				<div class="divider--labeled">или</div>
+			</div>
+		</section>
+
+		<!-- ================= 14. AVATARS ================= -->
+		<section id="avatars" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Аватары</h2>
+
+				<h3 class="ds-sub-title">Размеры</h3>
+				<div class="ds-row">
+					<span class="avatar avatar--xs">АП</span>
+					<span class="avatar avatar--sm">МК</span>
+					<span class="avatar avatar--md">ЕВ</span>
+					<span class="avatar avatar--lg">ЕВ</span>
+					<span class="avatar avatar--xl">ЕВ</span>
+				</div>
+
+				<h3 class="ds-sub-title">Варианты</h3>
+				<div class="ds-row">
+					<span class="avatar avatar--md">АП</span>
+					<span class="avatar avatar--md avatar--square">АП</span>
+					<span class="avatar avatar--md avatar--with-indicator">АП<span
+							class="avatar__indicator"></span></span>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 15. TOOLTIPS ================= -->
+		<section id="tooltips" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Тултипы</h2>
+				<p class="ds-section__lead">Наведите на кнопку.</p>
+
+				<div class="ds-row" style="gap: var(--space-10)">
+					<span class="tooltip-wrap"><button class="btn btn--secondary">Top</button><span
+							class="tooltip tooltip--top">Подсказка сверху</span></span>
+					<span class="tooltip-wrap"><button class="btn btn--secondary">Bottom</button><span
+							class="tooltip tooltip--bottom">Подсказка снизу</span></span>
+					<span class="tooltip-wrap"><button class="btn btn--secondary">Left</button><span
+							class="tooltip tooltip--left">Слева</span></span>
+					<span class="tooltip-wrap"><button class="btn btn--secondary">Right</button><span
+							class="tooltip tooltip--right">Справа</span></span>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 16. MODALS ================= -->
+		<section id="modals" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Модальные окна</h2>
+				<p class="ds-section__lead">Клик на кнопку открывает модалку. Закрытие — крестиком, Esc или кликом по
+					overlay.</p>
+
+				<div class="ds-row">
+					<button class="btn btn--primary" data-modal-open="demo-modal-sm">Открыть SM</button>
+					<button class="btn btn--primary" data-modal-open="demo-modal-md">Открыть MD</button>
+					<button class="btn btn--primary" data-modal-open="demo-modal-lg">Открыть LG</button>
+					<button class="btn btn--primary" data-modal-open="demo-modal-full">Открыть FULL</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- Modal instances -->
+		<div id="demo-modal-sm" class="modal-overlay" hidden>
+			<div class="modal modal--sm" role="dialog" aria-modal="true" aria-labelledby="demo-modal-sm-title"
+				tabindex="-1">
+				<div class="modal__header">
+					<h2 id="demo-modal-sm-title" class="modal__title">Подтвердите действие</h2>
+					<button type="button" class="modal__close" data-modal-close aria-label="Закрыть">✕</button>
+				</div>
+				<div class="modal__body">
+					<p>Отменить запись на процедуру?</p>
+				</div>
+				<div class="modal__footer">
+					<button class="btn btn--ghost" data-modal-close>Отмена</button>
+					<button class="btn btn--danger">Отменить запись</button>
+				</div>
+			</div>
+		</div>
+
+		<div id="demo-modal-md" class="modal-overlay" hidden>
+			<div class="modal modal--md" role="dialog" aria-modal="true" aria-labelledby="demo-modal-md-title"
+				tabindex="-1">
+				<div class="modal__header">
+					<h2 id="demo-modal-md-title" class="modal__title">Записаться на процедуру</h2>
+					<button type="button" class="modal__close" data-modal-close aria-label="Закрыть">✕</button>
+				</div>
+				<div class="modal__body">
+					<form class="ds-form-row">
+						<div class="form-field"><label class="form-field__label" for="m-name">Имя</label><input
+								class="input" id="m-name" type="text"></div>
+						<div class="form-field"><label class="form-field__label" for="m-phone">Телефон</label><input
+								class="input" id="m-phone" type="tel" placeholder="+7 ___ ___ __ __"></div>
+					</form>
+				</div>
+				<div class="modal__footer">
+					<button class="btn btn--ghost" data-modal-close>Отмена</button>
+					<button class="btn btn--primary">Записаться</button>
+				</div>
+			</div>
+		</div>
+
+		<div id="demo-modal-lg" class="modal-overlay" hidden>
+			<div class="modal modal--lg" role="dialog" aria-modal="true" aria-labelledby="demo-modal-lg-title"
+				tabindex="-1">
+				<div class="modal__header">
+					<h2 id="demo-modal-lg-title" class="modal__title">Политика конфиденциальности</h2>
+					<button type="button" class="modal__close" data-modal-close aria-label="Закрыть">✕</button>
+				</div>
+				<div class="modal__body">
+					<p>Длинный документ с текстом политики. Modal LG — для развёрнутого контента.</p>
+					<p>Высота ограничена, содержимое прокручивается вертикально.</p>
+				</div>
+				<div class="modal__footer">
+					<button class="btn btn--primary" data-modal-close>Понятно</button>
+				</div>
+			</div>
+		</div>
+
+		<div id="demo-modal-full" class="modal-overlay" hidden>
+			<div class="modal modal--full" role="dialog" aria-modal="true" aria-labelledby="demo-modal-full-title"
+				tabindex="-1">
+				<div class="modal__header">
+					<h2 id="demo-modal-full-title" class="modal__title">Полноэкранный просмотр</h2>
+					<button type="button" class="modal__close" data-modal-close aria-label="Закрыть">✕</button>
+				</div>
+				<div class="modal__body">
+					<p>FULL — для галерей, развёрнутых форм, фото до/после.</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- ================= 17. NOTIFICATIONS ================= -->
+		<section id="notifications" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Уведомления</h2>
+
+				<h3 class="ds-sub-title">Toast</h3>
+				<div style="display: flex; flex-direction: column; gap: var(--space-3); max-width: 420px">
+					<div class="toast toast--success"><svg class="toast__icon" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<path d="M20 6L9 17l-5-5" />
+						</svg>
+						<div class="toast__text">Запись успешно создана</div>
+					</div>
+					<div class="toast toast--warning"><svg class="toast__icon" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<path d="M12 9v4M12 17h.01" />
+							<path
+								d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+						</svg>
+						<div class="toast__text">Пароль не очень надёжный</div>
+					</div>
+					<div class="toast toast--error"><svg class="toast__icon" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<circle cx="12" cy="12" r="10" />
+							<path d="M15 9l-6 6M9 9l6 6" />
+						</svg>
+						<div class="toast__text">Не удалось отправить форму</div>
+					</div>
+					<div class="toast toast--info"><svg class="toast__icon" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+							aria-hidden="true">
+							<circle cx="12" cy="12" r="10" />
+							<path d="M12 8v4M12 16h.01" />
+						</svg>
+						<div class="toast__text">Проверьте новые акции в разделе «Специальные предложения»</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Alert (inline)</h3>
+				<div style="display: flex; flex-direction: column; gap: var(--space-3)">
+					<div class="alert alert--info" role="status">
+						<svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+							stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<circle cx="12" cy="12" r="10" />
+							<path d="M12 8v4M12 16h.01" />
+						</svg>
+						<div class="alert__content">
+							<div class="alert__title">Информация</div>
+							<div class="alert__text">На выбранное время уже есть запись — предложим ближайшее свободное.
+							</div>
+						</div>
+						<button type="button" class="alert__close" aria-label="Закрыть">✕</button>
+					</div>
+					<div class="alert alert--success" role="status">
+						<svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+							stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M20 6L9 17l-5-5" />
+						</svg>
+						<div class="alert__content">
+							<div class="alert__title">Готово</div>
+							<div class="alert__text">Мы получили вашу заявку и перезвоним в течение 15 минут.</div>
+						</div>
+					</div>
+					<div class="alert alert--warning" role="alert">
+						<svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+							stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M12 9v4M12 17h.01" />
+							<path
+								d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+						</svg>
+						<div class="alert__content">
+							<div class="alert__title">Внимание</div>
+							<div class="alert__text">Возможны противопоказания — уточните у специалиста перед записью.
+							</div>
+						</div>
+						<button type="button" class="alert__close" aria-label="Закрыть">✕</button>
+					</div>
+					<div class="alert alert--error" role="alert">
+						<svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+							stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<circle cx="12" cy="12" r="10" />
+							<path d="M15 9l-6 6M9 9l6 6" />
+						</svg>
+						<div class="alert__content">
+							<div class="alert__title">Ошибка</div>
+							<div class="alert__text">Проверьте корректность телефона и попробуйте снова.</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 18. PAGINATION ================= -->
+		<section id="pagination" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Пагинация</h2>
+
+				<h3 class="ds-sub-title">Default</h3>
+				<nav aria-label="Пагинация">
+					<ol class="pagination">
+						<li class="pagination__item"><a href="#" class="pagination__arrow" aria-label="Предыдущая"
+								aria-disabled="true">←</a></li>
+						<li class="pagination__item"><span class="pagination__current" aria-current="page">1</span></li>
+						<li class="pagination__item"><a href="#" class="pagination__link">2</a></li>
+						<li class="pagination__item"><a href="#" class="pagination__link">3</a></li>
+						<li class="pagination__item"><span class="pagination__dots">…</span></li>
+						<li class="pagination__item"><a href="#" class="pagination__link">12</a></li>
+						<li class="pagination__item"><a href="#" class="pagination__arrow" aria-label="Следующая">→</a>
+						</li>
+					</ol>
+				</nav>
+
+				<h3 class="ds-sub-title">Compact</h3>
+				<nav aria-label="Пагинация компактная">
+					<ol class="pagination">
+						<li class="pagination__item"><a href="#" class="pagination__arrow">←</a></li>
+						<li class="pagination__item"><span class="pagination__current">3</span></li>
+						<li class="pagination__item"><span class="pagination__dots">из 12</span></li>
+						<li class="pagination__item"><a href="#" class="pagination__arrow">→</a></li>
+					</ol>
+				</nav>
+			</div>
+		</section>
+
+		<!-- ================= 19. BREADCRUMBS ================= -->
+		<section id="breadcrumbs" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Хлебные крошки</h2>
+
+				<nav aria-label="Хлебные крошки">
+					<ol class="breadcrumbs">
+						<li class="breadcrumbs__item"><a class="breadcrumbs__link" href="#">Главная</a></li>
+						<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><a
+								class="breadcrumbs__link" href="#">Услуги</a></li>
+						<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><a
+								class="breadcrumbs__link" href="#">Инъекционные методики</a></li>
+						<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><span
+								class="breadcrumbs__current" aria-current="page">Ботулинотерапия</span></li>
+					</ol>
+				</nav>
+			</div>
+		</section>
+
+		<!-- ================= 20. TABS ================= -->
+		<section id="tabs" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Табы</h2>
+
+				<h3 class="ds-sub-title">Default (underline)</h3>
+				<div class="tabs">
+					<div class="tabs__list" role="tablist" aria-label="Описание услуги">
+						<button role="tab" id="t1-a" aria-controls="p1-a" aria-selected="true" tabindex="0"
+							class="tabs__tab">Описание</button>
+						<button role="tab" id="t1-b" aria-controls="p1-b" aria-selected="false" tabindex="-1"
+							class="tabs__tab">Как проходит</button>
+						<button role="tab" id="t1-c" aria-controls="p1-c" aria-selected="false" tabindex="-1"
+							class="tabs__tab">Противопоказания</button>
+						<button role="tab" id="t1-d" aria-controls="p1-d" aria-selected="false" tabindex="-1"
+							class="tabs__tab" aria-disabled="true">Отзывы</button>
+					</div>
+					<div class="tabs__panel" role="tabpanel" id="p1-a" aria-labelledby="t1-a">Подробное описание
+						процедуры, её эффект и целевая аудитория.</div>
+					<div class="tabs__panel" role="tabpanel" id="p1-b" aria-labelledby="t1-b" hidden>Ход процедуры шаг
+						за шагом.</div>
+					<div class="tabs__panel" role="tabpanel" id="p1-c" aria-labelledby="t1-c" hidden>Список
+						противопоказаний.</div>
+					<div class="tabs__panel" role="tabpanel" id="p1-d" aria-labelledby="t1-d" hidden>Отзывы клиентов.
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Pills</h3>
+				<div class="tabs tabs--pills">
+					<div class="tabs__list" role="tablist" aria-label="Категории услуг">
+						<button role="tab" id="t2-a" aria-controls="p2-a" aria-selected="true" tabindex="0"
+							class="tabs__tab">Все</button>
+						<button role="tab" id="t2-b" aria-controls="p2-b" aria-selected="false" tabindex="-1"
+							class="tabs__tab">Лицо</button>
+						<button role="tab" id="t2-c" aria-controls="p2-c" aria-selected="false" tabindex="-1"
+							class="tabs__tab">Тело</button>
+						<button role="tab" id="t2-d" aria-controls="p2-d" aria-selected="false" tabindex="-1"
+							class="tabs__tab">Инъекции</button>
+					</div>
+					<div class="tabs__panel" role="tabpanel" id="p2-a" aria-labelledby="t2-a">Все услуги салона.</div>
+					<div class="tabs__panel" role="tabpanel" id="p2-b" aria-labelledby="t2-b" hidden>Услуги для лица.
+					</div>
+					<div class="tabs__panel" role="tabpanel" id="p2-c" aria-labelledby="t2-c" hidden>Услуги для тела.
+					</div>
+					<div class="tabs__panel" role="tabpanel" id="p2-d" aria-labelledby="t2-d" hidden>Инъекционные
+						методики.</div>
+				</div>
+
+				<h3 class="ds-sub-title">Size — small / large</h3>
+				<div class="tabs tabs--sm" style="margin-bottom: var(--space-6)">
+					<div class="tabs__list" role="tablist" aria-label="SM">
+						<button role="tab" aria-selected="true" tabindex="0" class="tabs__tab">Малая</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Средняя</button>
+					</div>
+				</div>
+				<div class="tabs tabs--lg">
+					<div class="tabs__list" role="tablist" aria-label="LG">
+						<button role="tab" aria-selected="true" tabindex="0" class="tabs__tab">
+							<svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="1.5" aria-hidden="true">
+								<circle cx="12" cy="12" r="10" />
+								<path d="M12 6v6l4 2" />
+							</svg>
+							С иконкой
+						</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Обычная</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 21. ACCORDION ================= -->
+		<section id="accordion" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Аккордеон</h2>
+
+				<div class="accordion" style="max-width: 640px">
+					<div class="accordion__item">
+						<button type="button" class="accordion__trigger" data-accordion-trigger aria-expanded="true"
+							aria-controls="acc-1">
+							<span>Что входит в стоимость процедуры?</span>
+							<svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M6 9l6 6 6-6" />
+							</svg>
+						</button>
+						<div class="accordion__panel" id="acc-1">Консультация, подготовка кожи, сама процедура и
+							постпроцедурный уход.</div>
+					</div>
+					<div class="accordion__item">
+						<button type="button" class="accordion__trigger" data-accordion-trigger aria-expanded="false"
+							aria-controls="acc-2">
+							<span>Как записаться и можно ли отменить?</span>
+							<svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M6 9l6 6 6-6" />
+							</svg>
+						</button>
+						<div class="accordion__panel" id="acc-2" hidden>Записаться можно онлайн или по телефону.
+							Отменить — не позднее чем за 4 часа до визита.</div>
+					</div>
+					<div class="accordion__item">
+						<button type="button" class="accordion__trigger" data-accordion-trigger aria-expanded="false"
+							aria-controls="acc-3">
+							<span>Делаете ли вы процедуры для беременных?</span>
+							<svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M6 9l6 6 6-6" />
+							</svg>
+						</button>
+						<div class="accordion__panel" id="acc-3" hidden>Только безопасные уходовые процедуры после
+							консультации со специалистом.</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 22. SKELETONS ================= -->
+		<section id="skeletons" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Скелетоны</h2>
+
+				<div class="ds-grid ds-grid--3">
+					<div class="card">
+						<div class="skeleton skeleton--rect" style="height: 160px; border-radius: 0"></div>
+						<div class="card__body"><span class="skeleton skeleton--title"></span><span
+								class="skeleton skeleton--text"></span><span class="skeleton skeleton--text"
+								style="width: 70%"></span></div>
+					</div>
+					<div class="card">
+						<div class="card__body">
+							<div class="ds-row"><span class="skeleton skeleton--circle"></span>
+								<div style="flex:1; display: flex; flex-direction: column; gap: 8px"><span
+										class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"
+										style="width: 60%"></span></div>
+							</div>
+						</div>
+					</div>
+					<div class="card">
+						<div class="card__body"><span class="skeleton skeleton--text"></span><span
+								class="skeleton skeleton--text"></span><span class="skeleton skeleton--text"
+								style="width: 40%; margin-bottom: var(--space-3)"></span><span
+								class="skeleton skeleton--button"></span></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 23. AUTH FORMS ================= -->
+		<section id="auth-forms" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Общие элементы</div>
+				<h2 class="ds-section__title">Формы авторизации</h2>
+
+				<div class="ds-grid ds-grid--3">
+					<div class="card"
+						style="padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4)">
+						<h3 style="font-family: var(--font-accent); font-size: var(--text-xl); margin: 0">Вход</h3>
+						<div class="form-field"><label class="form-field__label" for="l-mail">Email</label><input
+								class="input" id="l-mail" type="email" autocomplete="email"></div>
+						<div class="form-field"><label class="form-field__label" for="l-pass">Пароль</label><input
+								class="input" id="l-pass" type="password" autocomplete="current-password"></div>
+						<label class="checkbox"><input class="checkbox__input" type="checkbox"><span
+								class="checkbox__box"></span><span class="checkbox__label">Запомнить меня</span></label>
+						<button class="btn btn--primary btn--full-width">Войти</button>
+						<a href="#" class="btn btn--link">Забыли пароль?</a>
+					</div>
+
+					<div class="card"
+						style="padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4)">
+						<h3 style="font-family: var(--font-accent); font-size: var(--text-xl); margin: 0">Регистрация
+						</h3>
+						<div class="form-field"><label class="form-field__label" for="r-name">Имя</label><input
+								class="input" id="r-name" type="text" autocomplete="name"></div>
+						<div class="form-field"><label class="form-field__label" for="r-mail">Email</label><input
+								class="input" id="r-mail" type="email" autocomplete="email"></div>
+						<div class="form-field"><label class="form-field__label" for="r-phone">Телефон</label><input
+								class="input" id="r-phone" type="tel" autocomplete="tel"></div>
+						<div class="form-field"><label class="form-field__label" for="r-pass">Пароль</label><input
+								class="input" id="r-pass" type="password" autocomplete="new-password"></div>
+						<label class="checkbox"><input class="checkbox__input" type="checkbox"><span
+								class="checkbox__box"></span><span class="checkbox__label">Соглашаюсь с
+								политикой</span></label>
+						<button class="btn btn--primary btn--full-width">Создать аккаунт</button>
+					</div>
+
+					<div class="card"
+						style="padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4)">
+						<h3 style="font-family: var(--font-accent); font-size: var(--text-xl); margin: 0">Восстановление
+							пароля</h3>
+						<p class="text-body-sm">Укажите email — отправим ссылку для смены пароля.</p>
+						<div class="form-field"><label class="form-field__label" for="f-mail">Email</label><input
+								class="input" id="f-mail" type="email" autocomplete="email"></div>
+						<button class="btn btn--primary btn--full-width">Отправить ссылку</button>
+						<a href="#" class="btn btn--link">Вспомнили? Войти</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================================
+     Компоненты приложения (из app-components.json)
+     ============================================================ -->
+
+		<!-- ================= HERO ================= -->
+		<section id="hero" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Hero — главный экран</h2>
+
+				<div class="hero">
+					<div class="hero__grid">
+						<div class="hero__content">
+							<h1 class="hero__title">Эстетика<br>вашей лучшей версии</h1>
+							<p class="hero__subtitle">Современная косметология для естественной красоты и уверенности в
+								себе на каждый день.</p>
+							<div class="hero__actions">
+								<a href="#" class="btn btn--primary btn--lg">Записаться на&nbsp;консультацию</a>
+
+							</div>
+						</div>
+						<div class="hero__media" style="background: linear-gradient(135deg, #e8dbc8, #d4c2a8);"></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= ADVANTAGES ================= -->
+		<section id="advantages" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Блок преимуществ</h2>
+
+				<div class="card-grid card-grid--4">
+					<div class="advantage-card">
+						<span class="advantage-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+								stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+								aria-hidden="true">
+								<path
+									d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+							</svg></span>
+						<div class="advantage-card__title">Высококлассные специалисты</div>
+						<div class="advantage-card__text">Опытные врачи с медицинским образованием</div>
+					</div>
+					<div class="advantage-card">
+						<span class="advantage-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+								stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+								aria-hidden="true">
+								<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+							</svg></span>
+						<div class="advantage-card__title">Безопасность и качество</div>
+						<div class="advantage-card__text">Лицензии, сертифицированные препараты и оборудование</div>
+					</div>
+					<div class="advantage-card">
+						<span class="advantage-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+								stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+								aria-hidden="true">
+								<circle cx="12" cy="7" r="4" />
+								<path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2" />
+							</svg></span>
+						<div class="advantage-card__title">Индивидуальный подход</div>
+						<div class="advantage-card__text">Персональные программы под ваши цели</div>
+					</div>
+					<div class="advantage-card">
+						<span class="advantage-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+								stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+								aria-hidden="true">
+								<rect x="3" y="4" width="18" height="18" rx="2" />
+								<path d="M16 2v4M8 2v4M3 10h18" />
+							</svg></span>
+						<div class="advantage-card__title">Комфорт и приватность</div>
+						<div class="advantage-card__text">Премиальный сервис и забота о вас</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= SERVICE CARD ================= -->
+		<section id="service-card" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Карточка услуги</h2>
+				<p class="ds-section__lead">Фото 4:3 сверху, иконка-бейдж в углу, тело карточки с заголовком, описанием,
+					ценой «от» и стрелкой-CTA.</p>
+
+				<div class="card-grid card-grid--4">
+					<article class="service-card">
+						<a href="#" class="service-card__media"
+							style="background: linear-gradient(135deg, #e8dbc8, #c9b89f);"
+							aria-label="Подробнее про аппаратную косметологию"></a>
+						<div class="service-card__body">
+							<h3 class="service-card__title"><a href="#" class="service-card__title-link">Аппаратная
+									косметология</a></h3>
+							<p class="service-card__description">Эффективные методики для омоложения и коррекции кожи
+								лица и тела</p>
+							<div class="service-card__footer">
+								<div class="service-card__price">
+									<span class="service-card__price-prefix">от</span>
+									<span class="service-card__price-value">4 500 ₽</span>
+								</div>
+								<a href="#" class="service-card__cta" aria-label="Подробнее">→</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="service-card">
+						<a href="#" class="service-card__media"
+							style="background: linear-gradient(135deg, #ede3d4, #d4c2a8);"
+							aria-label="Подробнее про инъекционные методики"></a>
+						<div class="service-card__body">
+							<h3 class="service-card__title"><a href="#" class="service-card__title-link">Инъекционные
+									методики</a></h3>
+							<p class="service-card__description">Ботокс, филлеры, биоревитализация для естественного
+								результата</p>
+							<div class="service-card__footer">
+								<div class="service-card__price">
+									<span class="service-card__price-prefix">от</span>
+									<span class="service-card__price-value">6 000 ₽</span>
+								</div>
+								<a href="#" class="service-card__cta" aria-label="Подробнее">→</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="service-card">
+						<a href="#" class="service-card__media"
+							style="background: linear-gradient(135deg, #f6efe6, #e8dbc8);"
+							aria-label="Подробнее про уходовые процедуры"></a>
+						<div class="service-card__body">
+							<h3 class="service-card__title"><a href="#" class="service-card__title-link">Уходовые
+									процедуры</a></h3>
+							<p class="service-card__description">Профессиональный уход для здоровья и сияния кожи</p>
+							<div class="service-card__footer">
+								<div class="service-card__price">
+									<span class="service-card__price-prefix">от</span>
+									<span class="service-card__price-value">3 500 ₽</span>
+								</div>
+								<a href="#" class="service-card__cta" aria-label="Подробнее">→</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="service-card">
+						<a href="#" class="service-card__media"
+							style="background: linear-gradient(135deg, #d4c2a8, #a8805a);"
+							aria-label="Подробнее про уход за телом"></a>
+						<div class="service-card__body">
+							<h3 class="service-card__title"><a href="#" class="service-card__title-link">Уход за
+									телом</a></h3>
+							<p class="service-card__description">Коррекция фигуры, лифтинг и программы для тела</p>
+							<div class="service-card__footer">
+								<div class="service-card__price">
+									<span class="service-card__price-prefix">от</span>
+									<span class="service-card__price-value">3 500 ₽</span>
+								</div>
+								<a href="#" class="service-card__cta" aria-label="Подробнее">→</a>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= SERVICE PAGE ================= -->
+		<section id="service-page" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Страница услуги</h2>
+
+				<nav aria-label="Хлебные крошки">
+					<ol class="breadcrumbs">
+						<li class="breadcrumbs__item"><a class="breadcrumbs__link" href="#">Главная</a></li>
+						<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><a
+								class="breadcrumbs__link" href="#">Услуги</a></li>
+						<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><span
+								class="breadcrumbs__current" aria-current="page">Биоревитализация</span></li>
+					</ol>
+				</nav>
+
+				<div style="display: grid; grid-template-columns: 1fr; gap: var(--space-8); margin-top: var(--space-6)">
+					<div class="about-block">
+						<div class="about-block__media" style="background: linear-gradient(135deg, #e8dbc8, #c9b89f);">
+						</div>
+						<div class="about-block__body">
+							<div class="text-overline">Инъекционные методики</div>
+							<h1 style="font-family: var(--font-accent); font-size: var(--text-3xl); margin: 0">
+								Биоревитализация</h1>
+							<p>Инъекции гиалуроновой кислоты для глубокого увлажнения и восстановления кожи.</p>
+							<div class="card"
+								style="padding: var(--space-5); background-color: var(--color-bg-primary); border-color: var(--color-border-default)">
+								<div class="ds-row" style="justify-content: space-between">
+									<div>
+										<div class="text-caption">Длительность</div>
+										<div style="font-weight: 600">40–60 мин</div>
+									</div>
+									<div>
+										<div class="text-caption">Эффект</div>
+										<div style="font-weight: 600">до 6 месяцев</div>
+									</div>
+									<div>
+										<div class="text-caption">Цена</div>
+										<div style="font-family: var(--font-accent); font-size: var(--text-xl)">от 6 500
+											₽</div>
+									</div>
+								</div>
+								<button class="btn btn--primary btn--full-width"
+									style="margin-top: var(--space-4)">Записаться</button>
+							</div>
+						</div>
+					</div>
+
+					<div class="tabs">
+						<div class="tabs__list" role="tablist" aria-label="Описание услуги">
+							<button role="tab" id="sp-ta" aria-controls="sp-pa" aria-selected="true" tabindex="0"
+								class="tabs__tab">Описание</button>
+							<button role="tab" id="sp-tb" aria-controls="sp-pb" aria-selected="false" tabindex="-1"
+								class="tabs__tab">Как проходит</button>
+							<button role="tab" id="sp-tc" aria-controls="sp-pc" aria-selected="false" tabindex="-1"
+								class="tabs__tab">Противопоказания</button>
+						</div>
+						<div class="tabs__panel" role="tabpanel" id="sp-pa" aria-labelledby="sp-ta">
+							<p>Биоревитализация восстанавливает упругость, тон и увлажнённость кожи…</p>
+						</div>
+						<div class="tabs__panel" role="tabpanel" id="sp-pb" aria-labelledby="sp-tb" hidden>
+							<p>Процедура занимает 40–60 минут…</p>
+						</div>
+						<div class="tabs__panel" role="tabpanel" id="sp-pc" aria-labelledby="sp-tc" hidden>
+							<p>Беременность и период лактации, инфекционные заболевания…</p>
+						</div>
+					</div>
+
+					<div>
+						<h3
+							style="font-family: var(--font-accent); font-size: var(--text-xl); margin: 0 0 var(--space-5)">
+							Мастера, которые делают эту процедуру</h3>
+						<div class="card-grid card-grid--3">
+							<article class="specialist-card">
+								<div class="specialist-card__photo"
+									style="background: linear-gradient(135deg, #e8dbc8, #c9b89f);"></div>
+								<div class="specialist-card__body">
+									<div class="specialist-card__role">Косметолог</div>
+									<h4 class="specialist-card__name">Елена Воронцова</h4>
+									<div class="specialist-card__experience">Опыт — 12 лет</div>
+									<button class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+								</div>
+							</article>
+							<article class="specialist-card">
+								<div class="specialist-card__photo"
+									style="background: linear-gradient(135deg, #ede3d4, #d4c2a8);"></div>
+								<div class="specialist-card__body">
+									<div class="specialist-card__role">Врач-дерматолог</div>
+									<h4 class="specialist-card__name">Мария Крылова</h4>
+									<div class="specialist-card__experience">Опыт — 8 лет</div>
+									<button class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+								</div>
+							</article>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= SERVICES CATALOG ================= -->
+		<section id="services-catalog" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Каталог услуг</h2>
+
+				<div class="section__header">
+					<div>
+						<h3 style="font-family: var(--font-accent); font-size: var(--text-xl); margin: 0">Все услуги
+						</h3>
+						<p class="text-caption">Показано 12 из 42</p>
+					</div>
+				</div>
+
+				<div class="tabs tabs--pills" style="margin-bottom: var(--space-6)">
+					<div class="tabs__list" role="tablist" aria-label="Категории услуг">
+						<button role="tab" aria-selected="true" tabindex="0" class="tabs__tab">Все</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Аппаратная
+							косметология</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Инъекции</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Уход за лицом</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Уход за телом</button>
+					</div>
+				</div>
+
+				<div class="card-grid card-grid--4">
+					<article class="service-card"><a href="#" class="service-card__media"
+							style="background: linear-gradient(135deg, #e8dbc8, #c9b89f);"
+							aria-label="Подробнее про лазерную шлифовку"></a>
+						<div class="service-card__body">
+							<h3 class="service-card__title"><a href="#" class="service-card__title-link">Лазерная
+									шлифовка</a></h3>
+							<p class="service-card__description">Обновление кожи, удаление рубцов и пигментации</p>
+							<div class="service-card__footer">
+								<div class="service-card__price"><span class="service-card__price-prefix">от</span><span
+										class="service-card__price-value">8 000 ₽</span></div><a href="#"
+									class="service-card__cta" aria-label="Подробнее">→</a>
+							</div>
+						</div>
+					</article>
+					<article class="service-card"><a href="#" class="service-card__media"
+							style="background: linear-gradient(135deg, #ede3d4, #d4c2a8);"
+							aria-label="Подробнее про чистку лица"></a>
+						<div class="service-card__body">
+							<h3 class="service-card__title"><a href="#" class="service-card__title-link">Чистка лица</a>
+							</h3>
+							<p class="service-card__description">Профессиональная чистка с увлажнением</p>
+							<div class="service-card__footer">
+								<div class="service-card__price"><span class="service-card__price-prefix">от</span><span
+										class="service-card__price-value">3 500 ₽</span></div><a href="#"
+									class="service-card__cta" aria-label="Подробнее">→</a>
+							</div>
+						</div>
+					</article>
+					<article class="service-card"><a href="#" class="service-card__media"
+							style="background: linear-gradient(135deg, #f6efe6, #e8dbc8);"
+							aria-label="Подробнее про мезотерапию"></a>
+						<div class="service-card__body">
+							<h3 class="service-card__title"><a href="#" class="service-card__title-link">Мезотерапия</a>
+							</h3>
+							<p class="service-card__description">Коктейли витаминов и микроэлементов</p>
+							<div class="service-card__footer">
+								<div class="service-card__price"><span class="service-card__price-prefix">от</span><span
+										class="service-card__price-value">5 500 ₽</span></div><a href="#"
+									class="service-card__cta" aria-label="Подробнее">→</a>
+							</div>
+						</div>
+					</article>
+					<article class="service-card"><a href="#" class="service-card__media"
+							style="background: linear-gradient(135deg, #d4c2a8, #a8805a);"
+							aria-label="Подробнее про пилинг"></a>
+						<div class="service-card__body">
+							<h3 class="service-card__title"><a href="#" class="service-card__title-link">Пилинг</a></h3>
+							<p class="service-card__description">Деликатное обновление кожи</p>
+							<div class="service-card__footer">
+								<div class="service-card__price"><span class="service-card__price-prefix">от</span><span
+										class="service-card__price-value">4 000 ₽</span></div><a href="#"
+									class="service-card__cta" aria-label="Подробнее">→</a>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= SPECIALIST CARD ================= -->
+		<section id="specialist-card" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Карточка мастера</h2>
+
+				<div class="card-grid card-grid--4">
+					<article class="specialist-card">
+						<div class="specialist-card__photo"
+							style="background: linear-gradient(135deg, #e8dbc8, #c9b89f);"></div>
+						<div class="specialist-card__body">
+							<div class="specialist-card__role">Врач-косметолог</div>
+							<h3 class="specialist-card__name">Елена Воронцова</h3>
+							<div class="specialist-card__experience">Опыт — 12 лет</div>
+							<div class="specialist-card__tags">
+								<span class="chip">Ботокс</span>
+								<span class="chip">Филлеры</span>
+							</div>
+							<button class="btn btn--primary btn--sm specialist-card__cta">Записаться</button>
+						</div>
+					</article>
+					<article class="specialist-card">
+						<div class="specialist-card__photo"
+							style="background: linear-gradient(135deg, #ede3d4, #d4c2a8);"></div>
+						<div class="specialist-card__body">
+							<div class="specialist-card__role">Дерматолог</div>
+							<h3 class="specialist-card__name">Мария Крылова</h3>
+							<div class="specialist-card__experience">Опыт — 8 лет</div>
+							<div class="specialist-card__tags">
+								<span class="chip">Пилинг</span>
+								<span class="chip">Акне</span>
+							</div>
+							<button class="btn btn--primary btn--sm specialist-card__cta">Записаться</button>
+						</div>
+					</article>
+					<article class="specialist-card">
+						<div class="specialist-card__photo"
+							style="background: linear-gradient(135deg, #f6efe6, #e8dbc8);"></div>
+						<div class="specialist-card__body">
+							<div class="specialist-card__role">Эстетист</div>
+							<h3 class="specialist-card__name">Ольга Снегирёва</h3>
+							<div class="specialist-card__experience">Опыт — 6 лет</div>
+							<div class="specialist-card__tags">
+								<span class="chip">Массаж лица</span>
+							</div>
+							<button class="btn btn--primary btn--sm specialist-card__cta">Записаться</button>
+						</div>
+					</article>
+					<article class="specialist-card">
+						<div class="specialist-card__photo"
+							style="background: linear-gradient(135deg, #d4c2a8, #a8805a);"></div>
+						<div class="specialist-card__body">
+							<div class="specialist-card__role">Трихолог</div>
+							<h3 class="specialist-card__name">Анна Петрова</h3>
+							<div class="specialist-card__experience">Опыт — 10 лет</div>
+							<div class="specialist-card__tags">
+								<span class="chip">Волосы</span>
+								<span class="chip">Кожа головы</span>
+							</div>
+							<button class="btn btn--primary btn--sm specialist-card__cta">Записаться</button>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= SPECIALIST PAGE ================= -->
+		<section id="specialist-page" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Страница мастера</h2>
+
+				<nav aria-label="Хлебные крошки">
+					<ol class="breadcrumbs">
+						<li class="breadcrumbs__item"><a class="breadcrumbs__link" href="#">Главная</a></li>
+						<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><a
+								class="breadcrumbs__link" href="#">Мастера</a></li>
+						<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><span
+								class="breadcrumbs__current" aria-current="page">Елена Воронцова</span></li>
+					</ol>
+				</nav>
+
+				<div class="about-block" style="margin-top: var(--space-6)">
+					<div class="about-block__media" style="background: linear-gradient(135deg, #e8dbc8, #c9b89f);">
+					</div>
+					<div class="about-block__body">
+						<div class="text-overline">Врач-косметолог</div>
+						<h1 style="font-family: var(--font-accent); font-size: var(--text-3xl); margin: 0">Елена
+							Воронцова</h1>
+						<p>Специализируется на инъекционных методиках и программах anti-age. 12 лет опыта.</p>
+						<ul class="about-block__bullets">
+							<li class="about-block__bullet">Диплом РНИМУ им. Пирогова, ординатура по дерматовенерологии
+							</li>
+							<li class="about-block__bullet">Международные сертификаты Allergan, Galderma</li>
+							<li class="about-block__bullet">Более 3 000 проведённых процедур</li>
+						</ul>
+						<div class="ds-row">
+							<button class="btn btn--primary">Записаться</button>
+							<button class="btn btn--secondary">Посмотреть услуги</button>
+						</div>
+					</div>
+				</div>
+
+				<h3
+					style="font-family: var(--font-accent); font-size: var(--text-xl); margin: var(--space-10) 0 var(--space-5)">
+					Результаты работ</h3>
+				<div class="card-grid card-grid--4">
+					<div class="skeleton skeleton--rect" style="height: 200px"></div>
+					<div class="skeleton skeleton--rect" style="height: 200px"></div>
+					<div class="skeleton skeleton--rect" style="height: 200px"></div>
+					<div class="skeleton skeleton--rect" style="height: 200px"></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= SPECIALISTS CATALOG ================= -->
+		<section id="specialists-catalog" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Каталог мастеров</h2>
+
+				<div class="section__header">
+					<div>
+						<h3 style="font-family: var(--font-accent); font-size: var(--text-xl); margin: 0">Наши
+							специалисты</h3>
+						<p class="text-caption">Команда из 20+ врачей и мастеров</p>
+					</div>
+				</div>
+
+				<div class="card-grid card-grid--4">
+					<article class="specialist-card">
+						<div class="specialist-card__photo"
+							style="background: linear-gradient(135deg, #e8dbc8, #c9b89f);"></div>
+						<div class="specialist-card__body">
+							<div class="specialist-card__role">Косметолог</div>
+							<h3 class="specialist-card__name">Елена Воронцова</h3>
+							<div class="specialist-card__experience">12 лет</div><button
+								class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+						</div>
+					</article>
+					<article class="specialist-card">
+						<div class="specialist-card__photo"
+							style="background: linear-gradient(135deg, #ede3d4, #d4c2a8);"></div>
+						<div class="specialist-card__body">
+							<div class="specialist-card__role">Дерматолог</div>
+							<h3 class="specialist-card__name">Мария Крылова</h3>
+							<div class="specialist-card__experience">8 лет</div><button
+								class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+						</div>
+					</article>
+					<article class="specialist-card">
+						<div class="specialist-card__photo"
+							style="background: linear-gradient(135deg, #f6efe6, #e8dbc8);"></div>
+						<div class="specialist-card__body">
+							<div class="specialist-card__role">Эстетист</div>
+							<h3 class="specialist-card__name">Ольга Снегирёва</h3>
+							<div class="specialist-card__experience">6 лет</div><button
+								class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+						</div>
+					</article>
+					<article class="specialist-card">
+						<div class="specialist-card__photo"
+							style="background: linear-gradient(135deg, #d4c2a8, #a8805a);"></div>
+						<div class="specialist-card__body">
+							<div class="specialist-card__role">Трихолог</div>
+							<h3 class="specialist-card__name">Анна Петрова</h3>
+							<div class="specialist-card__experience">10 лет</div><button
+								class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= BOOKING FORM ================= -->
+		<section id="booking-form" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Форма записи</h2>
+
+				<div class="card"
+					style="max-width: 640px; padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-5)">
+					<h3 style="font-family: var(--font-accent); font-size: var(--text-xl); margin: 0">Записаться на
+						процедуру</h3>
+					<div class="ds-form-row">
+						<div class="form-field"><label class="form-field__label" for="b-name">Имя<span
+									class="form-field__required">*</span></label><input class="input" id="b-name"
+								type="text" placeholder="Как к вам обращаться?"></div>
+						<div class="form-field"><label class="form-field__label" for="b-phone">Телефон<span
+									class="form-field__required">*</span></label><input class="input" id="b-phone"
+								type="tel" placeholder="+7 (___) ___-__-__"></div>
+						<div class="form-field"><label class="form-field__label" for="b-serv">Услуга<span
+									class="form-field__required">*</span></label><select class="select" id="b-serv">
+								<option>Выберите из списка</option>
+								<option>Биоревитализация</option>
+								<option>Чистка лица</option>
+								<option>Ботокс</option>
+							</select></div>
+						<div class="form-field"><label class="form-field__label" for="b-master">Мастер</label><select
+								class="select" id="b-master">
+								<option>Любой свободный</option>
+								<option>Елена Воронцова</option>
+								<option>Мария Крылова</option>
+							</select></div>
+						<div class="form-field"><label class="form-field__label" for="b-date">Дата<span
+									class="form-field__required">*</span></label><input class="input" id="b-date"
+								type="date"></div>
+						<div class="form-field"><label class="form-field__label" for="b-time">Время</label><select
+								class="select" id="b-time">
+								<option>10:00</option>
+								<option>12:00</option>
+								<option>15:00</option>
+								<option>18:00</option>
+							</select></div>
+						<div class="form-field" style="grid-column: 1 / -1"><label class="form-field__label"
+								for="b-comm">Комментарий</label><textarea class="textarea" id="b-comm"
+								placeholder="Что-то важное, что нам нужно знать?"></textarea></div>
+					</div>
+					<label class="checkbox"><input class="checkbox__input" type="checkbox"><span
+							class="checkbox__box"></span><span class="checkbox__label">Согласен на обработку
+							персональных данных</span></label>
+					<button class="btn btn--primary btn--full-width btn--lg">Записаться</button>
+					<p class="text-caption">Варианты: <code>inline_section</code>, <code>modal</code>,
+						<code>sidebar</code>.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= ABOUT ================= -->
+		<section id="about" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Блок «О салоне»</h2>
+
+				<div class="about-block">
+					<div class="about-block__media" style="background: linear-gradient(135deg, #e8dbc8, #c9b89f);">
+					</div>
+					<div class="about-block__body">
+						<div class="text-overline">О клинике</div>
+						<h3 class="about-block__title">LUMINA — пространство эстетики</h3>
+						<p>Мы сочетаем передовые технологии, медицинский подход и заботу о вашей красоте на каждом
+							этапе.</p>
+						<ul class="about-block__bullets">
+							<li class="about-block__bullet">Современное оборудование</li>
+							<li class="about-block__bullet">Авторские методики</li>
+							<li class="about-block__bullet">Высокие стандарты сервиса</li>
+						</ul>
+						<div class="stats">
+							<div class="stats__item"><span class="stats__value">7+</span><span class="stats__label">лет
+									работы клиники</span></div>
+							<div class="stats__item"><span class="stats__value">15 000+</span><span
+									class="stats__label">довольных клиентов</span></div>
+							<div class="stats__item"><span class="stats__value">20+</span><span
+									class="stats__label">опытных врачей</span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= PROCESS STEPS ================= -->
+		<section id="process-steps" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Шаги процесса</h2>
+
+				<div class="process-steps">
+					<div class="process-step">
+						<span class="process-step__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+								stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+								aria-hidden="true">
+								<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+							</svg></span>
+						<div class="process-step__title">Консультация</div>
+						<div class="process-step__text">Анализируем ваши потребности</div>
+					</div>
+					<div class="process-step">
+						<span class="process-step__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+								stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+								aria-hidden="true">
+								<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+								<path d="M14 2v6h6" />
+							</svg></span>
+						<div class="process-step__title">Планирование</div>
+						<div class="process-step__text">Составляем персональную программу</div>
+					</div>
+					<div class="process-step">
+						<span class="process-step__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+								stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+								aria-hidden="true">
+								<path
+									d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+							</svg></span>
+						<div class="process-step__title">Процедуры</div>
+						<div class="process-step__text">Проводим процедуры с заботой</div>
+					</div>
+					<div class="process-step">
+						<span class="process-step__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+								stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+								aria-hidden="true">
+								<polyline points="20 6 9 17 4 12" />
+							</svg></span>
+						<div class="process-step__title">Результат</div>
+						<div class="process-step__text">Поддерживаем вашу красоту</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= PROMO BANNER ================= -->
+		<section id="promo-banner" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Акционный баннер</h2>
+
+				<div class="promo-card">
+					<div class="promo-card__body">
+						<span class="promo-card__badge">Акция</span>
+						<h3 class="promo-card__title">Дарим 10% на первую процедуру</h3>
+						<p class="promo-card__text">Забота о вашей красоте начинается здесь. Запишитесь и получите
+							персональное предложение.</p>
+						<div><a href="#" class="btn btn--primary">Записаться со скидкой →</a></div>
+					</div>
+					<div class="promo-card__media" style="background: linear-gradient(135deg, #5c4536, #2a1e17);"></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= TESTIMONIALS ================= -->
+		<section id="testimonials" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Отзывы клиентов</h2>
+
+				<div class="card-grid card-grid--3">
+					<article class="testimonial-card">
+						<p class="testimonial-card__text">«Прекрасный сервис и команда. Елена подобрала процедуру,
+							которая подошла именно мне.»</p>
+						<div class="testimonial-card__footer">
+							<span class="avatar avatar--md">АП</span>
+							<div class="testimonial-card__info"><span class="testimonial-card__name">Анна П.</span><span
+									class="testimonial-card__service">Биоревитализация</span></div>
+						</div>
+					</article>
+					<article class="testimonial-card">
+						<p class="testimonial-card__text">«Хожу в LUMINA уже два года — каждый визит как маленький
+							отпуск.»</p>
+						<div class="testimonial-card__footer">
+							<span class="avatar avatar--md">МК</span>
+							<div class="testimonial-card__info"><span class="testimonial-card__name">Мария
+									К.</span><span class="testimonial-card__service">Уход за лицом</span></div>
+						</div>
+					</article>
+					<article class="testimonial-card">
+						<p class="testimonial-card__text">«Естественный результат без „пластмассового“ эффекта — именно
+							то, чего хотела.»</p>
+						<div class="testimonial-card__footer">
+							<span class="avatar avatar--md">ЕВ</span>
+							<div class="testimonial-card__info"><span class="testimonial-card__name">Екатерина
+									В.</span><span class="testimonial-card__service">Инъекции</span></div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= GALLERY ================= -->
+		<section id="gallery" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Галерея</h2>
+				<p class="ds-section__lead">Варианты: grid · masonry · slider · before/after.</p>
+
+				<h3 class="ds-sub-title">Grid</h3>
+				<div class="card-grid card-grid--4">
+					<div class="skeleton skeleton--rect"
+						style="height: 180px; background: linear-gradient(135deg, #e8dbc8, #c9b89f); animation: none">
+					</div>
+					<div class="skeleton skeleton--rect"
+						style="height: 180px; background: linear-gradient(135deg, #ede3d4, #d4c2a8); animation: none">
+					</div>
+					<div class="skeleton skeleton--rect"
+						style="height: 180px; background: linear-gradient(135deg, #f6efe6, #e8dbc8); animation: none">
+					</div>
+					<div class="skeleton skeleton--rect"
+						style="height: 180px; background: linear-gradient(135deg, #d4c2a8, #a8805a); animation: none">
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">Before / After</h3>
+				<div class="ds-grid ds-grid--2">
+					<div class="card">
+						<div
+							style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background-color: var(--color-border-light)">
+							<div
+								style="position: relative; aspect-ratio: 1; background: linear-gradient(135deg, #c9b89f, #a8805a);">
+								<span
+									style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.5);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase">До</span>
+							</div>
+							<div
+								style="position: relative; aspect-ratio: 1; background: linear-gradient(135deg, #f6efe6, #e8dbc8);">
+								<span
+									style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.5);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase">После</span>
+							</div>
+						</div>
+						<div class="card__body">
+							<p class="text-caption">Биоревитализация · 3 процедуры</p>
+						</div>
+					</div>
+					<div class="card">
+						<div
+							style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background-color: var(--color-border-light)">
+							<div
+								style="position: relative; aspect-ratio: 1; background: linear-gradient(135deg, #8a7563, #5c4536);">
+								<span
+									style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.5);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase">До</span>
+							</div>
+							<div
+								style="position: relative; aspect-ratio: 1; background: linear-gradient(135deg, #ede3d4, #d4c2a8);">
+								<span
+									style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.5);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase">После</span>
+							</div>
+						</div>
+						<div class="card__body">
+							<p class="text-caption">Пилинг · 5 процедур</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= CONTACTS ================= -->
+		<section id="contacts" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Контакты</h2>
+
+				<div class="about-block">
+					<div class="about-block__media" style="background: linear-gradient(135deg, #e8dbc8, #c9b89f);">
+						<!-- placeholder для карты -->
+					</div>
+					<div class="about-block__body">
+						<h3 style="font-family: var(--font-accent); font-size: var(--text-xl); margin: 0">Приезжайте в
+							гости</h3>
+						<div class="form-field">
+							<div class="text-caption">Адрес</div>
+							<address>г. Москва, ул. Тверская, 12</address>
+						</div>
+						<div class="form-field">
+							<div class="text-caption">Телефон</div><a href="tel:+74951234567"
+								style="font-weight: 600; font-size: var(--text-md)">+7 (495) 123-45-67</a>
+						</div>
+						<div class="form-field">
+							<div class="text-caption">Email</div><a
+								href="mailto:info@lumina-clinic.ru">info@lumina-clinic.ru</a>
+						</div>
+						<div class="form-field">
+							<div class="text-caption">Часы работы</div>
+							<div>Ежедневно · 09:00–21:00</div>
+						</div>
+						<div class="social">
+							<a href="#" class="social__link" aria-label="Instagram"><svg width="18" height="18"
+									viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+									aria-hidden="true">
+									<rect x="2" y="2" width="20" height="20" rx="5" />
+									<circle cx="12" cy="12" r="4" />
+									<circle cx="17.5" cy="6.5" r="1" />
+								</svg></a>
+							<a href="#" class="social__link" aria-label="Telegram"><svg width="18" height="18"
+									viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+									aria-hidden="true">
+									<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />
+								</svg></a>
+							<a href="#" class="social__link" aria-label="VK"><svg width="18" height="18"
+									viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+									aria-hidden="true">
+									<circle cx="12" cy="12" r="10" />
+								</svg></a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= FAQ ================= -->
+		<section id="faq" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">FAQ</h2>
+
+				<div class="accordion" style="max-width: 720px">
+					<div class="accordion__item">
+						<button type="button" class="accordion__trigger" data-accordion-trigger aria-expanded="true"
+							aria-controls="faq-1"><span>Как записаться на процедуру?</span><svg class="accordion__icon"
+								viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+								aria-hidden="true">
+								<path d="M6 9l6 6 6-6" />
+							</svg></button>
+						<div class="accordion__panel" id="faq-1">Онлайн через форму на сайте, по телефону или в
+							мессенджерах.</div>
+					</div>
+					<div class="accordion__item">
+						<button type="button" class="accordion__trigger" data-accordion-trigger aria-expanded="false"
+							aria-controls="faq-2"><span>Есть ли подарочные сертификаты?</span><svg
+								class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="1.5" aria-hidden="true">
+								<path d="M6 9l6 6 6-6" />
+							</svg></button>
+						<div class="accordion__panel" id="faq-2" hidden>Да, на любую сумму от 3 000 ₽ — оформим в салоне
+							или доставим.</div>
+					</div>
+					<div class="accordion__item">
+						<button type="button" class="accordion__trigger" data-accordion-trigger aria-expanded="false"
+							aria-controls="faq-3"><span>Какая возрастная аудитория ваших услуг?</span><svg
+								class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="1.5" aria-hidden="true">
+								<path d="M6 9l6 6 6-6" />
+							</svg></button>
+						<div class="accordion__panel" id="faq-3" hidden>От 18 лет. Под каждый возраст подбираем
+							индивидуальные программы.</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= PRICE LIST ================= -->
+		<section id="price-list" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Прайс-лист</h2>
+
+				<div class="price-list">
+					<div class="price-list__group">
+						<h3 class="price-list__group-title">Уход за лицом</h3>
+						<div class="price-list__item">
+							<div class="price-list__name">Чистка лица комбинированная <span class="text-caption">· 60
+									мин</span></div>
+							<div class="price-list__dots"></div>
+							<div class="price-list__price">3 500 ₽</div>
+						</div>
+						<div class="price-list__item">
+							<div class="price-list__name">Пилинг миндальный <span class="text-caption">· 40 мин</span>
+							</div>
+							<div class="price-list__dots"></div>
+							<div class="price-list__price">4 000 ₽</div>
+						</div>
+						<div class="price-list__item">
+							<div class="price-list__name">Мезотерапия лица <span class="text-caption">· 45 мин</span>
+							</div>
+							<div class="price-list__dots"></div>
+							<div class="price-list__price">5 500 ₽</div>
+						</div>
+					</div>
+					<div class="price-list__group">
+						<h3 class="price-list__group-title">Инъекционные методики</h3>
+						<div class="price-list__item">
+							<div class="price-list__name">Ботокс (за единицу)</div>
+							<div class="price-list__dots"></div>
+							<div class="price-list__price">350 ₽</div>
+						</div>
+						<div class="price-list__item">
+							<div class="price-list__name">Филлеры (1 мл)</div>
+							<div class="price-list__dots"></div>
+							<div class="price-list__price">18 000 ₽</div>
+						</div>
+					</div>
+				</div>
+
+				<h3 class="ds-sub-title">В виде таблицы</h3>
+				<div class="table-wrap">
+					<table class="table">
+						<caption>Прайс по категории «Уход за лицом»</caption>
+						<thead>
+							<tr>
+								<th scope="col">Услуга</th>
+								<th scope="col">Длительность</th>
+								<th scope="col">Цена</th>
+								<th scope="col" style="text-align:right">Действие</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row" class="table__name">Чистка лица</th>
+								<td>60 мин</td>
+								<td class="table__price">3 500 ₽</td>
+								<td class="table__actions"><button class="btn btn--sm btn--primary">Записаться</button>
+								</td>
+							</tr>
+							<tr>
+								<th scope="row" class="table__name">Пилинг миндальный</th>
+								<td>40 мин</td>
+								<td class="table__price">4 000 ₽</td>
+								<td class="table__actions"><button class="btn btn--sm btn--primary">Записаться</button>
+								</td>
+							</tr>
+							<tr>
+								<th scope="row" class="table__name">Мезотерапия</th>
+								<td>45 мин</td>
+								<td class="table__price">5 500 ₽</td>
+								<td class="table__actions"><button class="btn btn--sm btn--primary">Записаться</button>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= HEADER ================= -->
+		<section id="header" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Шапка сайта</h2>
+			</div>
+
+			<header class="site-header" style="margin-top: var(--space-6)">
+				<div class="container">
+					<div class="site-header__inner">
+						<a href="#" class="site-header__logo">LUMINA<span
+								class="site-header__logo-sub">косметология</span></a>
+						<nav class="site-nav" aria-label="Главное меню">
+							<a href="#" class="site-nav__link" aria-current="page">Услуги</a>
+							<a href="#" class="site-nav__link">Врачи</a>
+							<a href="#" class="site-nav__link">О клинике</a>
+							<a href="#" class="site-nav__link">Цены</a>
+							<a href="#" class="site-nav__link">Акции</a>
+							<a href="#" class="site-nav__link">Контакты</a>
+						</nav>
+						<div class="site-header__actions">
+							<div class="site-header__contact">
+								<a href="tel:+74951234567" class="site-header__phone">+7 (495) 123-45-67</a>
+								<span class="site-header__hours">Ежедневно 09:00–21:00</span>
+							</div>
+							<a href="#" class="btn btn--primary btn--sm">Записаться</a>
+							<button class="site-header__burger" aria-label="Меню"><svg width="18" height="18"
+									viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+									stroke-linecap="round">
+									<path d="M3 6h18M3 12h18M3 18h18" />
+								</svg></button>
+						</div>
+					</div>
+				</div>
+			</header>
+		</section>
+
+		<!-- ================= FOOTER ================= -->
+		<section id="footer" class="ds-section">
+			<div class="container">
+				<div class="ds-section__kicker">Компонент приложения</div>
+				<h2 class="ds-section__title">Футер</h2>
+			</div>
+
+			<footer class="site-footer" style="margin-top: var(--space-6)">
+				<div class="container">
+					<div class="site-footer__grid">
+						<div class="site-footer__col">
+							<a href="#" class="site-header__logo">LUMINA<span
+									class="site-header__logo-sub">косметология</span></a>
+							<p class="text-caption" style="max-width: 280px">Пространство эстетики и профессионализма в
+								самом центре Москвы.</p>
+							<div class="social">
+								<a href="#" class="social__link" aria-label="Instagram"><svg width="16" height="16"
+										viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+										aria-hidden="true">
+										<rect x="2" y="2" width="20" height="20" rx="5" />
+										<circle cx="12" cy="12" r="4" />
+										<circle cx="17.5" cy="6.5" r="1" />
+									</svg></a>
+								<a href="#" class="social__link" aria-label="Telegram"><svg width="16" height="16"
+										viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+										aria-hidden="true">
+										<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />
+									</svg></a>
+							</div>
+						</div>
+						<div class="site-footer__col">
+							<div class="site-footer__title">Услуги</div>
+							<a href="#" class="site-footer__link">Аппаратная косметология</a>
+							<a href="#" class="site-footer__link">Инъекции</a>
+							<a href="#" class="site-footer__link">Уход за лицом</a>
+							<a href="#" class="site-footer__link">Уход за телом</a>
+						</div>
+						<div class="site-footer__col">
+							<div class="site-footer__title">Клиника</div>
+							<a href="#" class="site-footer__link">О клинике</a>
+							<a href="#" class="site-footer__link">Врачи</a>
+							<a href="#" class="site-footer__link">Цены</a>
+							<a href="#" class="site-footer__link">Акции</a>
+						</div>
+						<div class="site-footer__col">
+							<div class="site-footer__title">Контакты</div>
+							<address class="site-footer__link">г. Москва, ул. Тверская, 12</address>
+							<a href="tel:+74951234567" class="site-footer__link">+7 (495) 123-45-67</a>
+							<a href="mailto:info@lumina-clinic.ru" class="site-footer__link">info@lumina-clinic.ru</a>
+							<div style="display: flex; gap: var(--space-2); margin-top: var(--space-3)">
+								<input class="input" type="email" placeholder="Ваш email" style="height: 40px">
+								<button class="btn btn--primary btn--sm">OK</button>
+							</div>
+						</div>
+					</div>
+					<div class="site-footer__bottom">
+						<span>© 2026 LUMINA. Все права защищены.</span>
+						<div style="display: flex; gap: var(--space-4)">
+							<a href="#" class="site-footer__link">Политика конфиденциальности</a>
+							<a href="#" class="site-footer__link">Пользовательское соглашение</a>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</section>
+
+		<footer class="ds-mini-footer">
+			<div class="container">LUMINA — дизайн-система. Готово к сборке прототипов страниц.</div>
+		</footer>
+
+	</main>
+
+	<script type="module" src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Врачи и мастера салона LUMINA — профессионалы с медицинским образованием и большим опытом работы.">
+	<title>Врачи и мастера — LUMINA</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+	<div class="container">
+		<div class="site-header__inner">
+			<a href="home.html" class="site-header__logo">LUMINA<span class="site-header__logo-sub">косметология</span></a>
+			<nav class="site-nav" aria-label="Главное меню">
+				<a href="services.html" class="site-nav__link">Услуги</a>
+				<a href="specialists.html" class="site-nav__link" aria-current="page">Врачи</a>
+				<a href="home.html#about" class="site-nav__link">О клинике</a>
+				<a href="home.html#price" class="site-nav__link">Цены</a>
+				<a href="home.html#promo" class="site-nav__link">Акции</a>
+				<a href="home.html#contacts" class="site-nav__link">Контакты</a>
+			</nav>
+			<div class="site-header__actions">
+				<div class="site-header__contact">
+					<a href="tel:+74951234567" class="site-header__phone">+7 (495) 123-45-67</a>
+					<span class="site-header__hours">Ежедневно 09:00–21:00</span>
+				</div>
+				<button class="btn btn--primary btn--sm" data-modal-open="booking-modal">Записаться</button>
+				<button class="site-header__burger" aria-label="Меню"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+			</div>
+		</div>
+	</div>
+</header>
+
+<main>
+
+	<section aria-label="Хлебные крошки и заголовок">
+		<div class="container">
+			<nav aria-label="Хлебные крошки">
+				<ol class="breadcrumbs">
+					<li class="breadcrumbs__item"><a class="breadcrumbs__link" href="home.html">Главная</a></li>
+					<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><span class="breadcrumbs__current" aria-current="page">Врачи</span></li>
+				</ol>
+			</nav>
+
+			<div class="page-intro">
+				<div class="text-overline">Команда</div>
+				<h1 class="page-title">Наши врачи и мастера</h1>
+				<p class="lead">Команда из 20+ врачей с медицинским образованием и опытом от 5 лет. Все специалисты регулярно проходят международное обучение.</p>
+			</div>
+		</div>
+	</section>
+
+	<section aria-label="Фильтры по специализации">
+		<div class="container">
+			<div class="catalog-filters">
+				<span class="catalog-filters__label">Специализация:</span>
+				<div class="tabs tabs--pills catalog-filters__group">
+					<div class="tabs__list" role="tablist" aria-label="Специализация">
+						<button role="tab" aria-selected="true" tabindex="0" class="tabs__tab">Все</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Косметологи</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Дерматологи</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Эстетисты</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Трихологи</button>
+					</div>
+				</div>
+				<span class="catalog-filters__results">Показано 8 из 24</span>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section--tight specialists-catalog" aria-label="Список врачей">
+		<div class="container">
+			<div class="card-grid card-grid--4">
+				<article class="specialist-card">
+					<div class="specialist-card__photo placeholder--sand" role="img" aria-label="Фото Елены Воронцовой"></div>
+					<div class="specialist-card__body">
+						<div class="specialist-card__role">Врач-косметолог</div>
+						<h2 class="specialist-card__name">Елена Воронцова</h2>
+						<div class="specialist-card__experience">Опыт — 12 лет</div>
+						<div class="specialist-card__tags">
+							<span class="chip chip--soft">Ботокс</span>
+							<span class="chip chip--soft">Филлеры</span>
+						</div>
+						<button class="btn btn--primary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+					</div>
+				</article>
+
+				<article class="specialist-card">
+					<div class="specialist-card__photo placeholder--wheat" role="img" aria-label="Фото Марии Крыловой"></div>
+					<div class="specialist-card__body">
+						<div class="specialist-card__role">Дерматолог</div>
+						<h2 class="specialist-card__name">Мария Крылова</h2>
+						<div class="specialist-card__experience">Опыт — 8 лет</div>
+						<div class="specialist-card__tags">
+							<span class="chip chip--soft">Пилинг</span>
+							<span class="chip chip--soft">Акне</span>
+						</div>
+						<button class="btn btn--primary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+					</div>
+				</article>
+
+				<article class="specialist-card">
+					<div class="specialist-card__photo placeholder--cream" role="img" aria-label="Фото Ольги Снегирёвой"></div>
+					<div class="specialist-card__body">
+						<div class="specialist-card__role">Эстетист</div>
+						<h2 class="specialist-card__name">Ольга Снегирёва</h2>
+						<div class="specialist-card__experience">Опыт — 6 лет</div>
+						<div class="specialist-card__tags">
+							<span class="chip chip--soft">Массаж лица</span>
+							<span class="chip chip--soft">Уходы</span>
+						</div>
+						<button class="btn btn--primary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+					</div>
+				</article>
+
+				<article class="specialist-card">
+					<div class="specialist-card__photo placeholder--bronze" role="img" aria-label="Фото Анны Петровой"></div>
+					<div class="specialist-card__body">
+						<div class="specialist-card__role">Трихолог</div>
+						<h2 class="specialist-card__name">Анна Петрова</h2>
+						<div class="specialist-card__experience">Опыт — 10 лет</div>
+						<div class="specialist-card__tags">
+							<span class="chip chip--soft">Волосы</span>
+							<span class="chip chip--soft">Кожа головы</span>
+						</div>
+						<button class="btn btn--primary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+					</div>
+				</article>
+
+				<article class="specialist-card">
+					<div class="specialist-card__photo placeholder--toasted" role="img" aria-label="Фото Ирины Богдановой"></div>
+					<div class="specialist-card__body">
+						<div class="specialist-card__role">Косметолог</div>
+						<h2 class="specialist-card__name">Ирина Богданова</h2>
+						<div class="specialist-card__experience">Опыт — 15 лет</div>
+						<div class="specialist-card__tags">
+							<span class="chip chip--soft">Anti-age</span>
+							<span class="chip chip--soft">Лифтинг</span>
+						</div>
+						<button class="btn btn--primary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+					</div>
+				</article>
+
+				<article class="specialist-card">
+					<div class="specialist-card__photo placeholder--honey" role="img" aria-label="Фото Екатерины Лебедевой"></div>
+					<div class="specialist-card__body">
+						<div class="specialist-card__role">Дерматолог</div>
+						<h2 class="specialist-card__name">Екатерина Лебедева</h2>
+						<div class="specialist-card__experience">Опыт — 7 лет</div>
+						<div class="specialist-card__tags">
+							<span class="chip chip--soft">Лазеры</span>
+						</div>
+						<button class="btn btn--primary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+					</div>
+				</article>
+
+				<article class="specialist-card">
+					<div class="specialist-card__photo placeholder--dune" role="img" aria-label="Фото Юлии Савельевой"></div>
+					<div class="specialist-card__body">
+						<div class="specialist-card__role">Эстетист</div>
+						<h2 class="specialist-card__name">Юлия Савельева</h2>
+						<div class="specialist-card__experience">Опыт — 5 лет</div>
+						<div class="specialist-card__tags">
+							<span class="chip chip--soft">Чистка лица</span>
+						</div>
+						<button class="btn btn--primary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+					</div>
+				</article>
+
+				<article class="specialist-card">
+					<div class="specialist-card__photo placeholder--sepia" role="img" aria-label="Фото Светланы Ивановой"></div>
+					<div class="specialist-card__body">
+						<div class="specialist-card__role">Косметолог</div>
+						<h2 class="specialist-card__name">Светлана Иванова</h2>
+						<div class="specialist-card__experience">Опыт — 11 лет</div>
+						<div class="specialist-card__tags">
+							<span class="chip chip--soft">Мезотерапия</span>
+							<span class="chip chip--soft">Пилинг</span>
+						</div>
+						<button class="btn btn--primary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+					</div>
+				</article>
+			</div>
+
+			<nav class="pagination-wrap" aria-label="Пагинация">
+				<ol class="pagination">
+					<li class="pagination__item"><a href="#" class="pagination__arrow" aria-disabled="true" aria-label="Предыдущая">←</a></li>
+					<li class="pagination__item"><span class="pagination__current" aria-current="page">1</span></li>
+					<li class="pagination__item"><a href="#" class="pagination__link">2</a></li>
+					<li class="pagination__item"><a href="#" class="pagination__link">3</a></li>
+					<li class="pagination__item"><a href="#" class="pagination__arrow" aria-label="Следующая">→</a></li>
+				</ol>
+			</nav>
+		</div>
+	</section>
+
+</main>
+
+<footer class="site-footer">
+	<div class="container">
+		<div class="site-footer__grid">
+			<div class="site-footer__col">
+				<a href="home.html" class="site-header__logo">LUMINA<span class="site-header__logo-sub">косметология</span></a>
+				<p class="footer-col__text">Пространство эстетики и профессионализма в центре Москвы.</p>
+			</div>
+			<div class="site-footer__col">
+				<div class="site-footer__title">Услуги</div>
+				<a href="services.html" class="site-footer__link">Все процедуры</a>
+			</div>
+			<div class="site-footer__col">
+				<div class="site-footer__title">Клиника</div>
+				<a href="home.html#about" class="site-footer__link">О клинике</a>
+				<a href="specialists.html" class="site-footer__link">Врачи</a>
+			</div>
+			<div class="site-footer__col">
+				<div class="site-footer__title">Контакты</div>
+				<address class="site-footer__link">г. Москва, ул. Тверская, 12</address>
+				<a href="tel:+74951234567" class="site-footer__link">+7 (495) 123-45-67</a>
+			</div>
+		</div>
+		<div class="site-footer__bottom">
+			<span>© 2026 LUMINA. Все права защищены.</span>
+		</div>
+	</div>
+</footer>
+
+<div id="booking-modal" class="modal-overlay" hidden>
+	<div class="modal modal--md" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" tabindex="-1">
+		<div class="modal__header">
+			<h2 id="booking-modal-title" class="modal__title">Записаться</h2>
+			<button type="button" class="modal__close" data-modal-close aria-label="Закрыть">✕</button>
+		</div>
+		<div class="modal__body">
+			<form class="stack" action="#" method="post" novalidate>
+				<div class="form-field"><label class="form-field__label" for="bm-name">Имя<span class="form-field__required">*</span></label><input class="input" id="bm-name" type="text" name="name" required></div>
+				<div class="form-field"><label class="form-field__label" for="bm-phone">Телефон<span class="form-field__required">*</span></label><input class="input" id="bm-phone" type="tel" name="phone" placeholder="+7 (___) ___-__-__" required></div>
+				<label class="checkbox"><input class="checkbox__input" type="checkbox" required><span class="checkbox__box"></span><span class="checkbox__label">Согласен на обработку персональных данных</span></label>
+			</form>
+		</div>
+		<div class="modal__footer">
+			<button class="btn btn--ghost" data-modal-close>Отмена</button>
+			<button class="btn btn--primary">Отправить заявку</button>
+		</div>
+	</div>
+</div>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+{
+	"app_components": {
+		"meta": {
+			"type": "beauty_salon",
+			"description": "Сайт салона красоты / косметологии: витрина услуг, мастера, запись на процедуру, информация о салоне"
+		},
+
+		"hero": {
+			"description": "Главный экран на главной странице — крупное фото, заголовок, подзаголовок, CTA записи и вторичная ссылка",
+			"parts": {
+				"image": { "aspectRatio": "", "position": "" },
+				"headline": { "size": "", "weight": null, "lines": null },
+				"subheadline": { "size": "", "lines": null },
+				"primary_cta": { "text": "", "variant": "", "size": "" },
+				"secondary_cta": { "text": "", "variant": "", "icon": null }
+			}
+		},
+
+		"advantages_block": {
+			"description": "Горизонтальный ряд карточек с иконкой и кратким описанием преимущества салона",
+			"parts": {
+				"item": {
+					"icon": { "size": "", "background": "" },
+					"title": { "size": "", "weight": null },
+					"text": { "size": "", "color": "" }
+				},
+				"columns": { "mobile": null, "tablet": null, "desktop": null }
+			}
+		},
+
+		"service_card": {
+			"description": "Карточка услуги / процедуры для сетки на главной и в каталоге",
+			"variants": [],
+			"parts": {
+				"image": {
+					"aspectRatio": "",
+					"borderRadius": "",
+					"hover": ""
+				},
+				"category_tag": { "size": "", "color": "" },
+				"title": { "size": "", "weight": null, "lines": null },
+				"description": { "size": "", "lines": null },
+				"price": {
+					"prefix": "от",
+					"value": { "size": "", "weight": null, "color": "" },
+					"currency": ""
+				},
+				"cta": {
+					"type": "arrow | button | link",
+					"variant": "",
+					"size": ""
+				}
+			},
+			"states": []
+		},
+
+		"service_page": {
+			"description": "Страница конкретной услуги — подробное описание, цена, ход процедуры, запись",
+			"parts": {
+				"breadcrumbs": null,
+				"hero": {
+					"image": { "aspectRatio": "" },
+					"title": { "tag": "h1" },
+					"short_description": null
+				},
+				"info_block": {
+					"duration": null,
+					"price": { "from": null, "to": null },
+					"effect": null,
+					"book_cta": {
+						"text": "Записаться",
+						"variant": "",
+						"fullWidth": null
+					}
+				},
+				"description_section": {
+					"headline": null,
+					"rich_text": null,
+					"images": null
+				},
+				"process_steps": {
+					"description": "Как проходит процедура — шаги",
+					"items": []
+				},
+				"contraindications": null,
+				"specialists_for_service": {
+					"description": "Список мастеров, которые делают эту процедуру",
+					"card": "specialist_card"
+				},
+				"related_services": {
+					"description": "Похожие процедуры",
+					"card": "service_card"
+				}
+			}
+		},
+
+		"services_catalog_page": {
+			"description": "Каталог услуг с группировкой по категориям",
+			"parts": {
+				"header": {
+					"title": null,
+					"breadcrumbs": null,
+					"intro_text": null
+				},
+				"categories_filter": {
+					"type": "tabs | chips | sidebar",
+					"items": []
+				},
+				"layout": {
+					"service_grid": {
+						"columns": { "mobile": null, "tablet": null, "desktop": null }
+					}
+				}
+			}
+		},
+
+		"specialist_card": {
+			"description": "Карточка мастера / косметолога / врача",
+			"parts": {
+				"photo": {
+					"aspectRatio": "",
+					"borderRadius": "",
+					"shape": "square | portrait | circle"
+				},
+				"name": { "size": "", "weight": null },
+				"role": { "size": "", "color": "" },
+				"experience": { "label": "", "value": null },
+				"specializations_tags": [],
+				"cta": {
+					"text": "Записаться",
+					"variant": "",
+					"size": ""
+				}
+			}
+		},
+
+		"specialist_page": {
+			"description": "Страница мастера — биография, опыт, услуги, фото работ, запись",
+			"parts": {
+				"breadcrumbs": null,
+				"hero": {
+					"photo": null,
+					"name": { "tag": "h1" },
+					"role": null,
+					"experience": null,
+					"education": null,
+					"book_cta": null
+				},
+				"bio_section": null,
+				"services_list": {
+					"description": "Услуги, которые оказывает мастер",
+					"card": "service_card"
+				},
+				"works_gallery": {
+					"description": "Фотографии результатов работ (до/после)",
+					"columns": { "mobile": null, "tablet": null, "desktop": null }
+				},
+				"reviews_block": null
+			}
+		},
+
+		"specialists_catalog_page": {
+			"description": "Страница со списком всех мастеров салона",
+			"parts": {
+				"header": {
+					"title": null,
+					"intro_text": null
+				},
+				"grid": {
+					"columns": { "mobile": null, "tablet": null, "desktop": null }
+				}
+			}
+		},
+
+		"booking_form": {
+			"description": "Форма записи на процедуру — имя, телефон, услуга, мастер, дата/время, комментарий",
+			"variants": ["inline_section", "modal", "sidebar"],
+			"ui": {
+				"layout": "single_column | two_column",
+				"fields": {
+					"name": { "type": "text", "required": true },
+					"phone": { "type": "tel", "required": true, "mask": "" },
+					"service_select": { "type": "select", "source": "services" },
+					"specialist_select": { "type": "select", "source": "specialists", "optional": true },
+					"date": { "type": "date", "required": true },
+					"time": { "type": "time | select" },
+					"comment": { "type": "textarea", "optional": true },
+					"agreement": { "type": "checkbox", "text": "" }
+				},
+				"submit": {
+					"text": "Записаться",
+					"variant": "",
+					"size": "",
+					"fullWidth": null
+				},
+				"success_state": { "icon": null, "text": "" }
+			}
+		},
+
+		"about_block": {
+			"description": "Блок о салоне с фото интерьера, описанием, списком преимуществ и цифрами",
+			"parts": {
+				"image": { "aspectRatio": "", "borderRadius": "" },
+				"headline": { "size": "", "weight": null },
+				"text": { "size": "" },
+				"bullets": [],
+				"stats": {
+					"description": "Цифры: лет работы, довольных клиентов, специалистов",
+					"items": []
+				}
+			}
+		},
+
+		"process_steps_block": {
+			"description": "Горизонтальная цепочка шагов (консультация → план → процедура → результат)",
+			"parts": {
+				"connector": { "type": "line | arrow" },
+				"item": {
+					"icon": { "size": "", "background": "" },
+					"title": null,
+					"text": null
+				}
+			}
+		},
+
+		"promo_banner": {
+			"description": "Акционный баннер со скидкой или специальным предложением",
+			"variants": ["image_right", "image_left", "full_bleed"],
+			"parts": {
+				"image": null,
+				"badge": { "text": "", "color": "" },
+				"headline": null,
+				"text": null,
+				"cta": { "text": "", "variant": "" }
+			}
+		},
+
+		"testimonials_block": {
+			"description": "Отзывы клиентов — карусель или сетка",
+			"parts": {
+				"item": {
+					"photo": null,
+					"name": null,
+					"service": null,
+					"rating": null,
+					"text": null,
+					"date": null
+				},
+				"controls": {
+					"arrows": null,
+					"dots": null
+				}
+			}
+		},
+
+		"gallery_block": {
+			"description": "Галерея фото салона / портфолио работ (до/после)",
+			"variants": ["grid", "masonry", "slider", "before_after"],
+			"parts": {
+				"item": {
+					"image": null,
+					"caption": null
+				},
+				"lightbox": null
+			}
+		},
+
+		"contacts_block": {
+			"description": "Контакты салона: адрес, телефон, часы работы, карта",
+			"parts": {
+				"address": null,
+				"phone": null,
+				"email": null,
+				"work_hours": null,
+				"map": {
+					"provider": "yandex | osm | static_image"
+				},
+				"social_links": []
+			}
+		},
+
+		"faq_block": {
+			"description": "Часто задаваемые вопросы — список аккордеонов",
+			"parts": {
+				"item": {
+					"question": null,
+					"answer": null,
+					"toggle_icon": null
+				}
+			}
+		},
+
+		"price_list": {
+			"description": "Прайс-лист услуг — таблица или сгруппированный список по категориям",
+			"parts": {
+				"category_group": {
+					"title": null,
+					"item": {
+						"name": null,
+						"description": null,
+						"price": null,
+						"duration": null,
+						"book_cta": null
+					}
+				}
+			}
+		},
+
+		"header": {
+			"description": "",
+			"parts": {
+				"logo": null,
+				"navigation": {
+					"type": "horizontal",
+					"items": []
+				},
+				"contacts": {
+					"phone": null,
+					"work_hours": null
+				},
+				"book_cta": {
+					"text": "Записаться",
+					"variant": "",
+					"size": ""
+				},
+				"sticky": null
+			},
+			"mobile": {
+				"burger_menu": null,
+				"bottom_sticky_cta": null
+			}
+		},
+
+		"footer": {
+			"parts": {
+				"logo_description": null,
+				"nav_columns": {
+					"count": null,
+					"example": []
+				},
+				"contacts": {
+					"phone": null,
+					"email": null,
+					"address": null,
+					"work_hours": null
+				},
+				"social_links": [],
+				"booking_form": {
+					"description": "Мини-форма записи в футере",
+					"fields": []
+				},
+				"copyright": null,
+				"legal_links": []
+			}
+		},
+
+		"breadcrumbs": {
+			"description": "Хлебные крошки на внутренних страницах",
+			"parts": {
+				"separator": "",
+				"item": { "size": "", "color": "" }
+			}
+		},
+
+		"empty_states": {
+			"description": "Пустые состояния (нет услуг в категории, нет отзывов и т.п.)",
+			"variants": []
+		},
+
+		"cookie_banner": {
+			"position": "",
+			"parts": []
+		}
+	}
+}

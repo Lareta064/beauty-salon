@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Полный каталог услуг и процедур LUMINA — косметология, инъекции, уход за лицом и телом с ценами и описанием.">
+	<title>Услуги и процедуры — LUMINA</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+	<div class="container">
+		<div class="site-header__inner">
+			<a href="home.html" class="site-header__logo">LUMINA<span class="site-header__logo-sub">косметология</span></a>
+			<nav class="site-nav" aria-label="Главное меню">
+				<a href="services.html" class="site-nav__link" aria-current="page">Услуги</a>
+				<a href="specialists.html" class="site-nav__link">Врачи</a>
+				<a href="home.html#about" class="site-nav__link">О клинике</a>
+				<a href="home.html#price" class="site-nav__link">Цены</a>
+				<a href="home.html#promo" class="site-nav__link">Акции</a>
+				<a href="home.html#contacts" class="site-nav__link">Контакты</a>
+			</nav>
+			<div class="site-header__actions">
+				<div class="site-header__contact">
+					<a href="tel:+74951234567" class="site-header__phone">+7 (495) 123-45-67</a>
+					<span class="site-header__hours">Ежедневно 09:00–21:00</span>
+				</div>
+				<button class="btn btn--primary btn--sm" data-modal-open="booking-modal">Записаться</button>
+				<button class="site-header__burger" aria-label="Меню"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+			</div>
+		</div>
+	</div>
+</header>
+
+<main>
+
+	<section aria-label="Хлебные крошки и заголовок">
+		<div class="container">
+			<nav aria-label="Хлебные крошки">
+				<ol class="breadcrumbs">
+					<li class="breadcrumbs__item"><a class="breadcrumbs__link" href="home.html">Главная</a></li>
+					<li class="breadcrumbs__item"><span class="breadcrumbs__sep">/</span><span class="breadcrumbs__current" aria-current="page">Услуги</span></li>
+				</ol>
+			</nav>
+
+			<div class="page-intro">
+				<div class="text-overline">Каталог</div>
+				<h1 class="page-title">Услуги и процедуры</h1>
+				<p class="lead">Более 40 процедур: от ежедневного ухода до серьёзных anti-age программ. Запишитесь на бесплатную консультацию, чтобы подобрать оптимальный подход.</p>
+			</div>
+		</div>
+	</section>
+
+	<section aria-label="Фильтры">
+		<div class="container">
+			<div class="catalog-filters">
+				<span class="catalog-filters__label">Категория:</span>
+				<div class="tabs tabs--pills catalog-filters__group">
+					<div class="tabs__list" role="tablist" aria-label="Категории услуг">
+						<button role="tab" aria-selected="true" tabindex="0" class="tabs__tab">Все</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Аппаратная косметология</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Инъекции</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Уход за лицом</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Уход за телом</button>
+						<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Эпиляция</button>
+					</div>
+				</div>
+				<span class="catalog-filters__results">Показано 12 из 42</span>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section--tight services-catalog" aria-label="Каталог услуг">
+		<div class="container">
+			<div class="card-grid card-grid--4">
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--sand" aria-label="Биоревитализация"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Биоревитализация</a></h3>
+						<p class="service-card__description">Инъекции гиалуроновой кислоты для глубокого увлажнения</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">6 500 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про Биоревитализацию">→</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--wheat" aria-label="Ботокс"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Ботулинотерапия</a></h3>
+						<p class="service-card__description">Разглаживание мимических морщин, естественный эффект</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">350 ₽/ед.</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про Ботулинотерапию">→</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--cream" aria-label="Чистка лица"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Чистка лица комбинированная</a></h3>
+						<p class="service-card__description">Ультразвук + ручная техника, увлажняющая маска</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">3 500 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про Чистку лица">→</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--bronze" aria-label="Мезотерапия"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Мезотерапия лица</a></h3>
+						<p class="service-card__description">Витаминные коктейли для питания и восстановления</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">5 500 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про Мезотерапию">→</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--toasted" aria-label="Лазерная шлифовка"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Лазерная шлифовка</a></h3>
+						<p class="service-card__description">Обновление кожи, удаление рубцов и пигментации</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">8 000 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про Лазерную шлифовку">→</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--honey" aria-label="Пилинг"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Пилинг миндальный</a></h3>
+						<p class="service-card__description">Деликатное обновление кожи, подходит для чувствительной</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">4 000 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про Пилинг">→</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--dune" aria-label="Филлеры"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Контурная пластика филлерами</a></h3>
+						<p class="service-card__description">Коррекция овала лица, губ, скул</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">18 000 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про Контурную пластику">→</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--sepia" aria-label="Массаж лица"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Массаж лица</a></h3>
+						<p class="service-card__description">Моделирующий массаж для подтяжки контура</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">3 000 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про Массаж лица">→</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--amber" aria-label="RF-лифтинг"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">RF-лифтинг</a></h3>
+						<p class="service-card__description">Радиочастотный лифтинг для упругости кожи</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">7 500 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про RF-лифтинг">→</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--terracotta" aria-label="LPG-массаж"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">LPG-массаж тела</a></h3>
+						<p class="service-card__description">Коррекция фигуры и уменьшение целлюлита</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">4 500 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про LPG-массаж">→</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--sandstone" aria-label="Лазерная эпиляция"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Лазерная эпиляция</a></h3>
+						<p class="service-card__description">Александритовый лазер для всех типов кожи</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">1 500 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про Лазерную эпиляцию">→</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="service-card">
+					<a href="service.html" class="service-card__media placeholder--walnut" aria-label="Карбокситерапия"></a>
+					<div class="service-card__body">
+						<h3 class="service-card__title"><a href="service.html" class="service-card__title-link">Карбокситерапия</a></h3>
+						<p class="service-card__description">Насыщение кожи углекислым газом для омоложения</p>
+						<div class="service-card__footer">
+							<div class="service-card__price"><span class="service-card__price-prefix">от</span><span class="service-card__price-value">3 800 ₽</span></div>
+							<a href="service.html" class="service-card__cta" aria-label="Подробнее про Карбокситерапию">→</a>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<nav class="pagination-wrap" aria-label="Пагинация">
+				<ol class="pagination">
+					<li class="pagination__item"><a href="#" class="pagination__arrow" aria-label="Предыдущая" aria-disabled="true">←</a></li>
+					<li class="pagination__item"><span class="pagination__current" aria-current="page">1</span></li>
+					<li class="pagination__item"><a href="#" class="pagination__link">2</a></li>
+					<li class="pagination__item"><a href="#" class="pagination__link">3</a></li>
+					<li class="pagination__item"><span class="pagination__dots">…</span></li>
+					<li class="pagination__item"><a href="#" class="pagination__link">4</a></li>
+					<li class="pagination__item"><a href="#" class="pagination__arrow" aria-label="Следующая">→</a></li>
+				</ol>
+			</nav>
+		</div>
+	</section>
+
+</main>
+
+<footer class="site-footer">
+	<div class="container">
+		<div class="site-footer__grid">
+			<div class="site-footer__col">
+				<a href="home.html" class="site-header__logo">LUMINA<span class="site-header__logo-sub">косметология</span></a>
+				<p class="footer-col__text">Пространство эстетики и профессионализма в центре Москвы.</p>
+			</div>
+			<div class="site-footer__col">
+				<div class="site-footer__title">Услуги</div>
+				<a href="services.html" class="site-footer__link">Аппаратная косметология</a>
+				<a href="services.html" class="site-footer__link">Инъекции</a>
+				<a href="services.html" class="site-footer__link">Уход за лицом</a>
+				<a href="services.html" class="site-footer__link">Уход за телом</a>
+			</div>
+			<div class="site-footer__col">
+				<div class="site-footer__title">Клиника</div>
+				<a href="home.html#about" class="site-footer__link">О клинике</a>
+				<a href="specialists.html" class="site-footer__link">Врачи</a>
+				<a href="home.html#promo" class="site-footer__link">Акции</a>
+			</div>
+			<div class="site-footer__col">
+				<div class="site-footer__title">Контакты</div>
+				<address class="site-footer__link">г. Москва, ул. Тверская, 12</address>
+				<a href="tel:+74951234567" class="site-footer__link">+7 (495) 123-45-67</a>
+				<a href="mailto:info@lumina-clinic.ru" class="site-footer__link">info@lumina-clinic.ru</a>
+			</div>
+		</div>
+		<div class="site-footer__bottom">
+			<span>© 2026 LUMINA. Все права защищены.</span>
+			<div class="footer-legal">
+				<a href="#" class="site-footer__link">Политика конфиденциальности</a>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<div id="booking-modal" class="modal-overlay" hidden>
+	<div class="modal modal--md" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" tabindex="-1">
+		<div class="modal__header">
+			<h2 id="booking-modal-title" class="modal__title">Записаться на процедуру</h2>
+			<button type="button" class="modal__close" data-modal-close aria-label="Закрыть">✕</button>
+		</div>
+		<div class="modal__body">
+			<form class="stack" action="#" method="post" novalidate>
+				<div class="form-field"><label class="form-field__label" for="bm-name">Имя<span class="form-field__required">*</span></label><input class="input" id="bm-name" type="text" name="name" required></div>
+				<div class="form-field"><label class="form-field__label" for="bm-phone">Телефон<span class="form-field__required">*</span></label><input class="input" id="bm-phone" type="tel" name="phone" placeholder="+7 (___) ___-__-__" required></div>
+				<div class="form-field"><label class="form-field__label" for="bm-serv">Услуга</label><select class="select" id="bm-serv" name="service"><option value="">Выберите</option><option>Биоревитализация</option><option>Ботокс</option><option>Чистка лица</option></select></div>
+				<label class="checkbox"><input class="checkbox__input" type="checkbox" required><span class="checkbox__box"></span><span class="checkbox__label">Согласен на обработку персональных данных</span></label>
+			</form>
+		</div>
+		<div class="modal__footer">
+			<button class="btn btn--ghost" data-modal-close>Отмена</button>
+			<button class="btn btn--primary">Отправить заявку</button>
+		</div>
+	</div>
+</div>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

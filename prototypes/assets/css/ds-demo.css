@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Design-system page demo helpers.
+   Эти классы используются только в prototypes/ui-design-system.html — реальные
+   страницы их не подключают. Назначение — демонстрировать токены (цвета,
+   радиусы, тени, размеры текста) без инлайн-стилей.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Color swatches — подсветка конкретного цветового токена
+-------------------------------------------------------------------------- */
+.ds-swatch--bg-primary        { background-color: var(--color-bg-primary); }
+.ds-swatch--bg-secondary      { background-color: var(--color-bg-secondary); }
+.ds-swatch--bg-tertiary       { background-color: var(--color-bg-tertiary); }
+
+.ds-swatch--text-primary      { background-color: var(--color-text-primary); }
+.ds-swatch--text-secondary    { background-color: var(--color-text-secondary); }
+.ds-swatch--text-muted        { background-color: var(--color-text-muted); }
+.ds-swatch--text-inverse      { background-color: var(--color-text-inverse); }
+.ds-swatch--text-accent       { background-color: var(--color-text-accent); }
+
+.ds-swatch--accent-primary    { background-color: var(--color-accent-primary); }
+.ds-swatch--accent-hover      { background-color: var(--color-accent-hover); }
+.ds-swatch--accent-light      { background-color: var(--color-accent-light); }
+
+.ds-swatch--secondary-primary { background-color: var(--color-secondary-primary); }
+.ds-swatch--secondary-hover   { background-color: var(--color-secondary-hover); }
+.ds-swatch--secondary-light   { background-color: var(--color-secondary-light); }
+
+.ds-swatch--success           { background-color: var(--color-success); }
+.ds-swatch--success-bg        { background-color: var(--color-success-bg); }
+.ds-swatch--warning           { background-color: var(--color-warning); }
+.ds-swatch--warning-bg        { background-color: var(--color-warning-bg); }
+.ds-swatch--error             { background-color: var(--color-error); }
+.ds-swatch--error-bg          { background-color: var(--color-error-bg); }
+.ds-swatch--info              { background-color: var(--color-info); }
+.ds-swatch--info-bg           { background-color: var(--color-info-bg); }
+
+.ds-swatch--border-light      { background-color: var(--color-border-light); }
+.ds-swatch--border-default    { background-color: var(--color-border-default); }
+.ds-swatch--border-strong     { background-color: var(--color-border-strong); }
+
+.ds-swatch--sale              { background-color: var(--color-sale); }
+.ds-swatch--new               { background-color: var(--color-new); }
+.ds-swatch--hit               { background-color: var(--color-hit); }
+.ds-swatch--out               { background-color: var(--color-out-of-stock); }
+
+/* --------------------------------------------------------------------------
+   Spacing bars — демонстрация ширины токена отступа
+-------------------------------------------------------------------------- */
+.ds-space-bar--0  { width: 0; }
+.ds-space-bar--1  { width: 4px; }
+.ds-space-bar--2  { width: 8px; }
+.ds-space-bar--3  { width: 12px; }
+.ds-space-bar--4  { width: 16px; }
+.ds-space-bar--5  { width: 20px; }
+.ds-space-bar--6  { width: 24px; }
+.ds-space-bar--8  { width: 32px; }
+.ds-space-bar--10 { width: 40px; }
+.ds-space-bar--12 { width: 48px; }
+.ds-space-bar--16 { width: 64px; }
+.ds-space-bar--20 { width: 80px; }
+.ds-space-bar--24 { width: 96px; }
+
+/* --------------------------------------------------------------------------
+   Radius demos — конкретное значение border-radius
+-------------------------------------------------------------------------- */
+.ds-radius-demo--none   { border-radius: 0; }
+.ds-radius-demo--sm     { border-radius: 4px; }
+.ds-radius-demo--md     { border-radius: 8px; }
+.ds-radius-demo--lg     { border-radius: 12px; }
+.ds-radius-demo--xl     { border-radius: 16px; }
+.ds-radius-demo--2xl    { border-radius: 24px; }
+.ds-radius-demo--full   { border-radius: 999px; }
+.ds-radius-demo--button { border-radius: var(--radius-button); }
+.ds-radius-demo--card   { border-radius: var(--radius-card); }
+.ds-radius-demo--badge  { border-radius: var(--radius-badge); }
+.ds-radius-demo--input  { border-radius: var(--radius-input); }
+.ds-radius-demo--image  { border-radius: var(--radius-image); }
+
+.ds-radius-wrap { text-align: center; }
+
+/* --------------------------------------------------------------------------
+   Shadows
+-------------------------------------------------------------------------- */
+.ds-shadow-demo--xs   { box-shadow: var(--shadow-xs); }
+.ds-shadow-demo--sm   { box-shadow: var(--shadow-sm); }
+.ds-shadow-demo--md   { box-shadow: var(--shadow-md); }
+.ds-shadow-demo--lg   { box-shadow: var(--shadow-lg); }
+.ds-shadow-demo--xl   { box-shadow: var(--shadow-xl); }
+.ds-shadow-demo--card { box-shadow: var(--shadow-card); }
+
+/* --------------------------------------------------------------------------
+   Transitions — hover-эффект разной скорости (CSS :hover вместо inline JS)
+-------------------------------------------------------------------------- */
+.ds-trans-btn           { transition-property: transform; }
+.ds-trans-btn--fast     { transition-duration: 150ms; transition-timing-function: ease; }
+.ds-trans-btn--normal   { transition-duration: 250ms; transition-timing-function: ease; }
+.ds-trans-btn--slow     { transition-duration: 400ms; transition-timing-function: ease; }
+.ds-trans-btn:hover     { transform: translateY(-2px); }
+
+/* --------------------------------------------------------------------------
+   Button state demos — показ hover/active-варианта статически
+-------------------------------------------------------------------------- */
+.btn--demo-hover  { background-color: var(--color-accent-hover) !important; }
+.btn--demo-active { transform: translateY(1px); }
+
+/* --------------------------------------------------------------------------
+   Typography demos
+-------------------------------------------------------------------------- */
+.ds-font-demo-primary {
+	font-family: var(--font-primary);
+	font-size: 28px;
+}
+
+.ds-font-demo-accent {
+	font-family: var(--font-accent);
+	font-size: 32px;
+}
+
+.ds-font-demo-secondary {
+	font-family: var(--font-secondary);
+	letter-spacing: var(--ls-wider);
+	text-transform: uppercase;
+	font-size: 14px;
+}
+
+.ds-text-demo--xs   { font-size: var(--text-xs);   line-height: var(--lh-xs); }
+.ds-text-demo--sm   { font-size: var(--text-sm);   line-height: var(--lh-sm); }
+.ds-text-demo--base { font-size: var(--text-base); line-height: var(--lh-base); }
+.ds-text-demo--md   { font-size: var(--text-md);   line-height: var(--lh-md); }
+.ds-text-demo--lg   { font-size: var(--text-lg);   line-height: var(--lh-lg); font-family: var(--font-accent); }
+.ds-text-demo--xl   { font-size: var(--text-xl);   line-height: var(--lh-xl); font-family: var(--font-accent); }
+.ds-text-demo--2xl  { font-size: var(--text-2xl);  line-height: var(--lh-2xl); font-family: var(--font-accent); }
+.ds-text-demo--3xl  { font-size: var(--text-3xl);  line-height: var(--lh-3xl); font-family: var(--font-accent); }
+.ds-text-demo--4xl  { font-size: var(--text-4xl);  line-height: var(--lh-4xl); font-family: var(--font-accent); }
+
+.ds-weight-sample      { font-size: 20px; }
+.ds-weight-sample--400 { font-weight: 400; }
+.ds-weight-sample--500 { font-weight: 500; }
+.ds-weight-sample--600 { font-weight: 600; }
+.ds-weight-sample--700 { font-weight: 700; }
+
+.ds-ls--tight  { letter-spacing: var(--ls-tight); }
+.ds-ls--normal { letter-spacing: var(--ls-normal); }
+.ds-ls--wide   { letter-spacing: var(--ls-wide); }
+.ds-ls--wider  { letter-spacing: var(--ls-wider); }
+
+/* --------------------------------------------------------------------------
+   Column stack (для меток letter-spacing и т.п.)
+-------------------------------------------------------------------------- */
+.ds-stack-col {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   Row size variants (внутри ds-row)
+-------------------------------------------------------------------------- */
+.ds-row--gap-lg { gap: var(--space-10); }
+
+/* --------------------------------------------------------------------------
+   Chip demo — демонстрация chip-ов на белом фоне карточки
+-------------------------------------------------------------------------- */
+.ds-chip-demo-bg {
+	padding: var(--space-4);
+	background-color: var(--color-bg-secondary);
+	border: 1px solid var(--color-border-light);
+	border-radius: var(--radius-card);
+}
+
+/* --------------------------------------------------------------------------
+   Icon demo — обёртка для демонстрации размеров иконок
+-------------------------------------------------------------------------- */
+.ds-icon-demo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--color-accent-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Modal demo triggers
+-------------------------------------------------------------------------- */
+.ds-modal-triggers { gap: var(--space-3); flex-wrap: wrap; }
+
+/* --------------------------------------------------------------------------
+   Toast container demo (без position:fixed для показа в контенте)
+-------------------------------------------------------------------------- */
+.ds-toast-stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	max-width: 420px;
+}
+
+.ds-alert-stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+/* --------------------------------------------------------------------------
+   Skeleton gallery / before-after demo
+-------------------------------------------------------------------------- */
+.ds-skeleton-grid-item {
+	height: 180px;
+	animation: none;
+	border-radius: var(--radius-md);
+}
+
+.ds-skeleton-grid-item--sand   { background: linear-gradient(135deg, #e8dbc8, #c9b89f); }
+.ds-skeleton-grid-item--wheat  { background: linear-gradient(135deg, #ede3d4, #d4c2a8); }
+.ds-skeleton-grid-item--cream  { background: linear-gradient(135deg, #f6efe6, #e8dbc8); }
+.ds-skeleton-grid-item--bronze { background: linear-gradient(135deg, #d4c2a8, #a8805a); }
+
+.ds-skeleton--rect-tall { height: 200px; }
+.ds-skeleton--rect-sm   { height: 160px; border-radius: 0; }
+
+/* --------------------------------------------------------------------------
+   Skeleton card parts helpers
+-------------------------------------------------------------------------- */
+.ds-skeleton-row {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.ds-skeleton--w-60  { width: 60%; }
+.ds-skeleton--w-70  { width: 70%; }
+.ds-skeleton--w-40  { width: 40%; margin-bottom: var(--space-3); }
+
+/* --------------------------------------------------------------------------
+   Login / Register / Forgot card demo
+-------------------------------------------------------------------------- */
+.ds-auth-card {
+	padding: var(--space-6);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.ds-auth-card__title {
+	font-family: var(--font-accent);
+	font-size: var(--text-xl);
+	margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Service page demo helpers
+-------------------------------------------------------------------------- */
+.ds-service-page-h1 {
+	font-family: var(--font-accent);
+	font-size: var(--text-3xl);
+	margin: 0;
+}
+
+.ds-service-info {
+	padding: var(--space-5);
+	background-color: var(--color-bg-primary);
+	border-color: var(--color-border-default);
+}
+
+.ds-service-info__row {
+	justify-content: space-between;
+}
+
+.ds-service-info__btn {
+	margin-top: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   Section header title inside demo
+-------------------------------------------------------------------------- */
+.ds-section-header-title {
+	font-family: var(--font-accent);
+	font-size: var(--text-xl);
+	margin: 0;
+}
+
+.ds-section-header-title--with-margin {
+	margin: var(--space-10) 0 var(--space-5);
+}
+
+/* --------------------------------------------------------------------------
+   Form row inside demo (как form grid)
+-------------------------------------------------------------------------- */
+.ds-form-row {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+	.ds-form-row { grid-template-columns: 1fr 1fr; }
+}
+
+.ds-form-row__full { grid-column: 1 / -1; }
+
+/* --------------------------------------------------------------------------
+   About-block variant in demo (уменьшенный max-width для подписей)
+-------------------------------------------------------------------------- */
+.ds-about-wrap {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--space-8);
+}
+
+/* --------------------------------------------------------------------------
+   Before/after gallery mock
+-------------------------------------------------------------------------- */
+.ds-ba-side--sand     { background: linear-gradient(135deg, #c9b89f, #a8805a); }
+.ds-ba-side--cream    { background: linear-gradient(135deg, #f6efe6, #e8dbc8); }
+.ds-ba-side--mahogany { background: linear-gradient(135deg, #8a7563, #5c4536); }
+.ds-ba-side--wheat    { background: linear-gradient(135deg, #ede3d4, #d4c2a8); }
+
+/* --------------------------------------------------------------------------
+   Social buttons mini — в блоке контактов демо
+-------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   Note text under demos
+-------------------------------------------------------------------------- */
+.ds-note--top {
+	margin-top: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   Caption with ident (для имени мастера + роли в превью)
+-------------------------------------------------------------------------- */
+.ds-phone-link {
+	font-weight: var(--fw-semibold);
+	font-size: var(--text-md);
+}

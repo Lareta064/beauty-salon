@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Block: table — таблицы (прайс-листы, админ-интерфейс)
+   ========================================================================== */
+
+.table-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--color-border-light);
+	border-radius: var(--radius-card);
+	background-color: var(--color-bg-secondary);
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--text-base);
+	color: var(--color-text-primary);
+}
+
+.table caption {
+	padding: var(--space-4);
+	font-size: var(--text-sm);
+	color: var(--color-text-muted);
+	text-align: left;
+	border-bottom: 1px solid var(--color-border-light);
+	background-color: var(--color-bg-tertiary);
+}
+
+.table thead th {
+	padding: var(--space-4) var(--space-5);
+	font-size: var(--text-xs);
+	font-weight: var(--fw-semibold);
+	text-transform: uppercase;
+	letter-spacing: var(--ls-wider);
+	color: var(--color-text-muted);
+	text-align: left;
+	background-color: var(--color-bg-tertiary);
+	border-bottom: 1px solid var(--color-border-default);
+}
+
+.table tbody td,
+.table tbody th {
+	padding: var(--space-4) var(--space-5);
+	border-bottom: 1px solid var(--color-border-light);
+	text-align: left;
+	font-weight: var(--fw-regular);
+	vertical-align: middle;
+}
+
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+	border-bottom: none;
+}
+
+.table tbody tr:hover {
+	background-color: var(--color-bg-primary);
+}
+
+.table--compact thead th,
+.table--compact tbody td,
+.table--compact tbody th {
+	padding: var(--space-2) var(--space-4);
+}
+
+.table--striped tbody tr:nth-child(odd) {
+	background-color: var(--color-bg-primary);
+}
+
+/* Cell variants */
+.table__price {
+	font-family: var(--font-accent);
+	font-size: var(--text-md);
+	color: var(--color-text-primary);
+	white-space: nowrap;
+	font-variant: lining-nums;
+}
+
+.table__name {
+	font-weight: var(--fw-medium);
+}
+
+.table__col-thumb {
+	width: 60px;
+}
+
+.table__actions {
+	display: flex;
+	gap: var(--space-2);
+	justify-content: flex-end;
+}
+
+/* Price list grouped */
+.price-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-8);
+}
+
+.price-list__group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.price-list__group-title {
+	font-family: var(--font-accent);
+	font-size: var(--text-xl);
+	color: var(--color-text-primary);
+	padding-bottom: var(--space-3);
+	border-bottom: 1px solid var(--color-border-default);
+}
+
+.price-list__item {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-3);
+	padding: var(--space-3) 0;
+	border-bottom: 1px dashed var(--color-border-light);
+}
+
+.price-list__item:last-child {
+	border-bottom: none;
+}
+
+.price-list__name {
+	flex: 1;
+	font-size: var(--text-base);
+	color: var(--color-text-primary);
+}
+
+.price-list__dots {
+	flex: 1;
+	border-bottom: 1px dotted var(--color-border-default);
+	min-width: 20px;
+	transform: translateY(-4px);
+}
+
+.price-list__price {
+	font-family: var(--font-accent);
+	font-size: var(--text-lg);
+	color: var(--color-text-primary);
+	white-space: nowrap;
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Управление записями клиентов LUMINA — фильтры, статусы, подтверждение.">
+	<title>Записи клиентов — LUMINA Admin</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="admin">
+
+<div class="admin__layout">
+
+	<aside class="admin-sidebar">
+		<a href="dashboard.html" class="admin-sidebar__logo">LUMINA<span class="admin-sidebar__logo-sub">админ-панель</span></a>
+		<nav class="admin-nav" aria-label="Боковое меню">
+			<a href="dashboard.html" class="admin-nav__link">
+				<svg class="admin-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+				Дашборд
+			</a>
+			<a href="bookings.html" class="admin-nav__link" aria-current="page">
+				<svg class="admin-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+				Записи
+			</a>
+			<a href="services.html" class="admin-nav__link">
+				<svg class="admin-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+				Услуги
+			</a>
+			<a href="#" class="admin-nav__link">
+				<svg class="admin-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>
+				Мастера
+			</a>
+			<a href="#" class="admin-nav__link">
+				<svg class="admin-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+				Клиенты
+			</a>
+		</nav>
+		<div class="admin-sidebar__footer">
+			<span class="avatar avatar--md" aria-hidden="true">АЛ</span>
+			<div class="admin-sidebar__user">
+				<span class="admin-sidebar__user-name">Анна Л.</span>
+				<span class="admin-sidebar__user-role">Администратор</span>
+			</div>
+		</div>
+	</aside>
+
+	<section class="admin__content">
+		<header class="admin__topbar">
+			<div>
+				<h1 class="admin__topbar-title">Записи клиентов</h1>
+				<p class="admin__page-subtitle">Все заявки с сайта, по телефону и мессенджерам</p>
+			</div>
+			<a href="login.html" class="btn btn--ghost btn--sm">Выйти</a>
+		</header>
+
+		<main class="admin__page">
+
+			<div class="tabs tabs--pills bookings-status-tabs">
+				<div class="tabs__list" role="tablist" aria-label="Статус">
+					<button role="tab" aria-selected="true" tabindex="0" class="tabs__tab">Все <span class="counter-badge admin-counter-chip admin-counter-chip--dark">42</span></button>
+					<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Новые <span class="counter-badge admin-counter-chip">5</span></button>
+					<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Подтверждённые <span class="counter-badge admin-counter-chip admin-counter-chip--success">28</span></button>
+					<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Выполненные</button>
+					<button role="tab" aria-selected="false" tabindex="-1" class="tabs__tab">Отменённые</button>
+				</div>
+			</div>
+
+			<div class="filter-bar">
+				<div class="form-field filter-bar__search">
+					<input class="input" type="search" placeholder="Поиск по имени, телефону...">
+				</div>
+				<div class="form-field filter-bar__date">
+					<input class="input" type="date" value="2026-12-14">
+				</div>
+				<select class="select filter-bar__select">
+					<option>Все мастера</option>
+					<option>Елена Воронцова</option>
+					<option>Мария Крылова</option>
+					<option>Ольга Снегирёва</option>
+				</select>
+				<select class="select filter-bar__select">
+					<option>Все услуги</option>
+					<option>Биоревитализация</option>
+					<option>Ботулинотерапия</option>
+					<option>Чистка лица</option>
+				</select>
+			</div>
+
+			<div class="table-wrap">
+				<table class="table">
+					<thead>
+						<tr>
+							<th scope="col">Дата / время</th>
+							<th scope="col">Клиент</th>
+							<th scope="col">Услуга</th>
+							<th scope="col">Мастер</th>
+							<th scope="col">Источник</th>
+							<th scope="col">Статус</th>
+							<th scope="col" class="text-right">Действия</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><strong>14 дек · 10:00</strong></td>
+							<td class="table__name">Анна Петрова<br><span class="text-caption">+7 (925) 111-22-33</span></td>
+							<td>Биоревитализация</td>
+							<td>Елена Воронцова</td>
+							<td><span class="chip">Сайт</span></td>
+							<td><span class="badge badge--success">Подтверждено</span></td>
+							<td class="table__actions">
+								<button class="btn btn--sm btn--ghost">Открыть</button>
+							</td>
+						</tr>
+						<tr>
+							<td><strong>14 дек · 11:30</strong></td>
+							<td class="table__name">Мария Козлова<br><span class="text-caption">+7 (916) 444-55-66</span></td>
+							<td>Чистка лица</td>
+							<td>Ольга Снегирёва</td>
+							<td><span class="chip">Телефон</span></td>
+							<td><span class="badge badge--warning">Ожидает</span></td>
+							<td class="table__actions">
+								<button class="btn btn--sm btn--primary">Подтвердить</button>
+							</td>
+						</tr>
+						<tr>
+							<td><strong>14 дек · 13:00</strong></td>
+							<td class="table__name">Екатерина Волкова<br><span class="text-caption">+7 (903) 777-88-99</span></td>
+							<td>Ботулинотерапия</td>
+							<td>Елена Воронцова</td>
+							<td><span class="chip">Telegram</span></td>
+							<td><span class="badge badge--success">Подтверждено</span></td>
+							<td class="table__actions"><button class="btn btn--sm btn--ghost">Открыть</button></td>
+						</tr>
+						<tr>
+							<td><strong>14 дек · 15:00</strong></td>
+							<td class="table__name">Ирина Лебедева<br><span class="text-caption">+7 (985) 123-45-67</span></td>
+							<td>Мезотерапия</td>
+							<td>Анна Петрова</td>
+							<td><span class="chip">Сайт</span></td>
+							<td><span class="badge badge--info">Новая</span></td>
+							<td class="table__actions"><button class="btn btn--sm btn--primary">Подтвердить</button></td>
+						</tr>
+						<tr>
+							<td><strong>14 дек · 17:30</strong></td>
+							<td class="table__name">Алиса Королёва<br><span class="text-caption">+7 (999) 222-33-44</span></td>
+							<td>Пилинг миндальный</td>
+							<td>Мария Крылова</td>
+							<td><span class="chip">Сайт</span></td>
+							<td><span class="badge badge--error">Отменена</span></td>
+							<td class="table__actions"><button class="btn btn--sm btn--ghost">Открыть</button></td>
+						</tr>
+						<tr>
+							<td><strong>15 дек · 09:30</strong></td>
+							<td class="table__name">Ольга Иванова<br><span class="text-caption">+7 (926) 555-66-77</span></td>
+							<td>Биоревитализация</td>
+							<td>Елена Воронцова</td>
+							<td><span class="chip">Instagram</span></td>
+							<td><span class="badge badge--info">Новая</span></td>
+							<td class="table__actions"><button class="btn btn--sm btn--primary">Подтвердить</button></td>
+						</tr>
+						<tr>
+							<td><strong>15 дек · 12:00</strong></td>
+							<td class="table__name">Татьяна Сидорова<br><span class="text-caption">+7 (906) 888-99-00</span></td>
+							<td>Лазерная эпиляция</td>
+							<td>Екатерина Лебедева</td>
+							<td><span class="chip">Сайт</span></td>
+							<td><span class="badge badge--success">Подтверждено</span></td>
+							<td class="table__actions"><button class="btn btn--sm btn--ghost">Открыть</button></td>
+						</tr>
+						<tr>
+							<td><strong>15 дек · 16:00</strong></td>
+							<td class="table__name">Светлана Орлова<br><span class="text-caption">+7 (917) 333-44-55</span></td>
+							<td>RF-лифтинг</td>
+							<td>Ирина Богданова</td>
+							<td><span class="chip">Телефон</span></td>
+							<td><span class="badge badge--warning">Ожидает</span></td>
+							<td class="table__actions"><button class="btn btn--sm btn--primary">Подтвердить</button></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<nav class="pagination-wrap pagination-wrap--sm" aria-label="Пагинация">
+				<ol class="pagination">
+					<li class="pagination__item"><a href="#" class="pagination__arrow" aria-disabled="true" aria-label="Предыдущая">←</a></li>
+					<li class="pagination__item"><span class="pagination__current" aria-current="page">1</span></li>
+					<li class="pagination__item"><a href="#" class="pagination__link">2</a></li>
+					<li class="pagination__item"><a href="#" class="pagination__link">3</a></li>
+					<li class="pagination__item"><span class="pagination__dots">…</span></li>
+					<li class="pagination__item"><a href="#" class="pagination__link">6</a></li>
+					<li class="pagination__item"><a href="#" class="pagination__arrow" aria-label="Следующая">→</a></li>
+				</ol>
+			</nav>
+		</main>
+	</section>
+</div>
+
+<script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>

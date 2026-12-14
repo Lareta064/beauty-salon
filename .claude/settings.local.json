@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /Users/yurij_1/Desktop/project -name *.md)",
+      "Bash(find ~/.claude -name *phase*)",
+      "Read(//var/log/apache2/**)",
+      "Read(//usr/local/var/log/httpd/**)",
+      "Read(//Users/yurij_1/Library/Logs/httpd/**)"
+    ]
+  }
+}

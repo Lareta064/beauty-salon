@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Вход в административную панель LUMINA.">
+	<title>Вход — LUMINA Admin</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+
+<main class="auth-page">
+	<form class="auth-card" action="dashboard.html" method="post" novalidate>
+		<div class="auth-card__logo">LUMINA</div>
+		<h1 class="auth-card__title">Вход в админку</h1>
+		<p class="auth-card__sub">Введите email и пароль администратора</p>
+
+		<div class="form-field">
+			<label class="form-field__label" for="l-email">Email<span class="form-field__required">*</span></label>
+			<input class="input" id="l-email" type="email" name="email" autocomplete="email" required>
+		</div>
+
+		<div class="form-field">
+			<label class="form-field__label" for="l-pass">Пароль<span class="form-field__required">*</span></label>
+			<input class="input" id="l-pass" type="password" name="password" autocomplete="current-password" required>
+		</div>
+
+		<label class="checkbox">
+			<input class="checkbox__input" type="checkbox" name="remember">
+			<span class="checkbox__box"></span>
+			<span class="checkbox__label">Запомнить меня</span>
+		</label>
+
+		<button type="submit" class="btn btn--primary btn--full-width btn--lg">Войти</button>
+
+		<a href="#" class="btn btn--link auth-card__center">Забыли пароль?</a>
+
+		<div class="divider--labeled">или</div>
+
+		<a href="../home.html" class="btn btn--secondary btn--full-width">← Вернуться на сайт</a>
+	</form>
+</main>
+
+<script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>
