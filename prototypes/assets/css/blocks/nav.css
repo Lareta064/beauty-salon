@@ -220,6 +220,11 @@
 	overflow-x: auto;
 }
 
+/* На тонированной подложке border-light сливается с фоном — уплотняем */
+.bg-tertiary .tabs__list {
+	border-bottom-color: var(--color-border-default);
+}
+
 .tabs__tab {
 	display: inline-flex;
 	align-items: center;
