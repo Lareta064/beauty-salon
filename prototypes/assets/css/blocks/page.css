@@ -47,6 +47,21 @@
 	text-align: center;
 }
 
+/* Tinted band — тёплая бежевая подложка на секциях без класса .section.
+   Для чередования фонов между соседними секциями. */
+.band-tinted {
+	background-color: var(--color-bg-tertiary);
+	padding: var(--space-8) 0;
+}
+
+/* Внутри тонированной полосы разделители от catalog-filters не нужны —
+   контраст даёт сама подложка. */
+.band-tinted .catalog-filters {
+	padding: 0;
+	border-bottom: none;
+	margin-bottom: 0;
+}
+
 .section__intro {
 	text-align: center;
 	margin-bottom: var(--space-10);
