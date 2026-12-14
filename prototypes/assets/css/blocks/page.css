@@ -7,8 +7,9 @@
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-2);
+	min-height: 300px;
 }
-
+.page-intro .lead{padding-top: 16px;}
 .page-title {
 	font-family: var(--font-accent);
 	font-size: clamp(32px, 4vw, 48px);
@@ -51,7 +52,9 @@
    Для чередования фонов между соседними секциями. */
 .band-tinted {
 	background-color: var(--color-bg-tertiary);
-	padding: var(--space-8) 0;
+	padding: var(--space-4) 0;
+	overflow-x: hidden; /* fallback */
+	overflow-x: clip;   /* не даём full-bleed-ленте пушить страницу вправо */
 }
 
 /* Внутри тонированной полосы разделители от catalog-filters не нужны —
