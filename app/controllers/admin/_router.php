@@ -1,12 +1,42 @@
 <?php
 
-require ROOT . 'app/models/product.php';
-require ROOT . 'app/models/product-image.php';
-require ROOT . 'app/services/image-upload.php';
+/**
+ * Admin section router.
+ * Диспетчер URL /admin/*.
+ *
+ * Публичные (без auth):
+ *   /admin/login
+ *   /admin/logout  (POST, но проверка метода внутри контроллера)
+ *
+ * Защищённые (requireAuth):
+ *   /admin                → dashboard
+ *   /admin/dashboard
+ *   /admin/services/*
+ *   /admin/bookings/*
+ */
 
 $adminSection = $segments[1] ?? 'dashboard';
 
+// Публичные экшны
+if ($adminSection === 'login') {
+    require ROOT . 'app/controllers/auth/login.php';
+    return;
+}
+
+if ($adminSection === 'logout') {
+    require ROOT . 'app/controllers/auth/logout.php';
+    return;
+}
+
+// Всё, что ниже — только для авторизованного админа
+requireAuth();
+
 match ($adminSection) {
-    'products' => require ROOT . 'app/controllers/admin/products.php',
-    default    => require ROOT . 'app/controllers/admin/dashboard.php',
+    'services'  => require ROOT . 'app/controllers/admin/services.php',
+    'bookings'  => require ROOT . 'app/controllers/admin/bookings.php',
+    'dashboard' => require ROOT . 'app/controllers/admin/dashboard.php',
+    default     => (function () {
+        http_response_code(404);
+        require ROOT . 'app/controllers/not-found.php';
+    })(),
 };

@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Section: filters — верхняя панель фильтров на странице каталога
+   ========================================================================== */
+
+.catalog-filters {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--space-3);
+	padding: var(--space-5) 0;
+	border-bottom: 1px solid var(--color-border-light);
+	margin-bottom: var(--space-8);
+	min-width: 0;
+}
+
+.catalog-filters__group {
+	width: 100%;
+	min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Full-bleed справа: лента пилюль упирается слева в контейнер и тянется
+   до правого края экрана. Включаем на планшетах и мобильных.
+-------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+	.catalog-filters .tabs__list {
+		width: calc(50% + 50vw);
+		max-width: none;
+		padding-right: var(--container-padding);
+	}
+}
+
+.catalog-filters__label {
+	font-size: var(--text-sm);
+	color: var(--color-text-muted);
+	text-transform: uppercase;
+	letter-spacing: var(--ls-wide);
+}
+
+.catalog-filters__results {
+	margin-left: auto;
+	font-size: var(--text-sm);
+	color: var(--color-text-muted);
+}

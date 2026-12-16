@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Base: html, body, typography, links, images
+   ========================================================================== */
+
+html {
+	font-size: 16px;
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	font-family: var(--font-primary);
+	font-size: var(--text-base);
+	line-height: var(--lh-base);
+	font-weight: var(--fw-regular);
+	color: var(--color-text-primary);
+	background-color: var(--color-bg-primary);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	min-height: 100vh;
+	font-variant:lining-nums ;
+}
+
+/* Headings — serifed accent font */
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-accent);
+	font-weight: var(--fw-regular);
+	color: var(--color-text-primary);
+	line-height: var(--lh-2xl);
+	letter-spacing: var(--ls-tight);
+}
+
+h1 {
+	font-size: clamp(32px, 5vw, var(--text-4xl));
+	line-height: var(--lh-4xl);
+}
+
+h2 {
+	font-size: clamp(26px, 3.5vw, var(--text-3xl));
+	line-height: var(--lh-3xl);
+}
+
+h3 {
+	font-size: clamp(20px, 2.2vw, var(--text-xl));
+	line-height: var(--lh-xl);
+}
+
+h4 {
+	font-size: var(--text-lg);
+	line-height: var(--lh-lg);
+}
+
+h5 {
+	font-size: var(--text-md);
+	line-height: var(--lh-md);
+	font-family: var(--font-primary);
+	font-weight: var(--fw-semibold);
+}
+
+h6 {
+	font-size: var(--text-base);
+	line-height: var(--lh-base);
+	font-family: var(--font-primary);
+	font-weight: var(--fw-semibold);
+	text-transform: uppercase;
+	letter-spacing: var(--ls-wider);
+}
+
+p {
+	margin-bottom: 0;
+	color: var(--color-text-secondary);
+}
+
+p + p {
+	margin-top: var(--space-4);
+}
+
+/* Links */
+a {
+	color: var(--color-text-accent);
+	transition: color var(--transition-fast);
+}
+
+a:hover {
+	color: var(--color-accent-hover);
+}
+
+a:focus-visible {
+	outline: 2px solid var(--color-accent-primary);
+	outline-offset: 2px;
+	border-radius: var(--radius-sm);
+}
+
+/* Lists in content */
+ul, ol {
+	padding-left: 0;
+}
+
+/* Media */
+img, svg, video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+/* Selection */
+::selection {
+	background-color: var(--color-accent-primary);
+	color: var(--color-text-inverse);
+}
+
+/* Focus outline reset — we'll handle focus states per-component */
+:focus {
+	outline: none;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-accent-primary);
+	outline-offset: 2px;
+}
+
+/* Container */
+.container {
+	width: 100%;
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 0 var(--container-padding);
+}
+
+/* Section */
+.section {
+	padding: var(--space-16) 0;
+}
+
+@media (min-width: 768px) {
+	.section {
+		padding: var(--space-20) 0;
+	}
+}
+
+@media (min-width: 1024px) {
+	.section {
+		padding: var(--space-24) 0;
+	}
+}
+
+.section__title {
+	font-family: var(--font-accent);
+	font-size: clamp(24px, 3vw, var(--text-2xl));
+	line-height: var(--lh-2xl);
+	color: var(--color-text-primary);
+	margin-bottom: var(--space-8);
+}
+
+.section__header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-bottom: var(--space-8);
+	flex-wrap: wrap;
+}
+
+.section__header .section__title {
+	margin-bottom: 0;
+}

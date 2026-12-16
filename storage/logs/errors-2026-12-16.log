@@ -1,0 +1,236 @@
+[2026-12-16 12:26:44] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_render-test.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin
+
+[2026-12-16 12:27:02] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_render-test.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/login
+
+[2026-12-16 12:27:03] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_render-test.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin
+
+[2026-12-16 12:27:03] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_render-test.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin
+
+[2026-12-16 12:27:04] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_render-test.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services
+
+[2026-12-16 12:27:04] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_render-test.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services/create
+
+[2026-12-16 12:27:04] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_render-test.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services/1/edit
+
+[2026-12-16 12:27:05] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_render-test.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services/999/edit
+
+[2026-12-16 12:27:05] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_render-test.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/bookings
+
+[2026-12-16 12:27:06] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_render-test.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /foobar
+
+[2026-12-16 12:27:43] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_post-test.php on line 12) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/login
+
+[2026-12-16 12:27:43] [PHP Warning/Notice] session_regenerate_id(): Session ID cannot be regenerated after headers have already been sent 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\controllers\auth\login.php:30
+  Method: POST /admin/login
+
+[2026-12-16 12:27:43] [PHP Warning/Notice] Cannot modify header information - headers already sent by (output started at C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_post-test.php:47) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\helpers.php:49
+  Method: POST /admin/login
+
+[2026-12-16 12:27:44] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_post-test.php on line 12) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/login
+
+[2026-12-16 12:27:44] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_post-test.php on line 12) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/create
+
+[2026-12-16 12:27:44] [PHP Warning/Notice] Cannot modify header information - headers already sent by (output started at C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_post-test.php:62) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\helpers.php:49
+  Method: POST /admin/services/create
+
+[2026-12-16 12:27:45] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_post-test.php on line 12) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/create
+
+[2026-12-16 12:27:45] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_post-test.php on line 12) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/logout
+
+[2026-12-16 12:27:45] [PHP Warning/Notice] Cannot modify header information - headers already sent by (output started at C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_post-test.php:113) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\controllers\auth\logout.php:14
+  Method: POST /admin/logout
+
+[2026-12-16 12:27:45] [PHP Warning/Notice] Cannot modify header information - headers already sent by (output started at C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_post-test.php:113) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\helpers.php:49
+  Method: POST /admin/logout
+
+[2026-12-16 12:28:17] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_post-create.php on line 22) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/create
+
+[2026-12-16 12:30:01] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin
+
+[2026-12-16 12:30:02] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/login
+
+[2026-12-16 12:30:03] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/login
+
+[2026-12-16 12:30:04] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/login
+
+[2026-12-16 12:30:05] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin
+
+[2026-12-16 12:30:06] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services
+
+[2026-12-16 12:30:06] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services/create
+
+[2026-12-16 12:30:07] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services/1/edit
+
+[2026-12-16 12:30:08] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services/999/edit
+
+[2026-12-16 12:30:09] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/bookings
+
+[2026-12-16 12:30:10] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /foobar
+
+[2026-12-16 12:30:11] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/create
+
+[2026-12-16 12:30:11] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/create
+
+[2026-12-16 12:30:12] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/11/delete
+
+[2026-12-16 12:30:13] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_run-request.php on line 17) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/99999/delete
+
+[2026-12-16 12:30:48] [PHP Warning/Notice] Constant ROOT already defined 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:3
+  Method: POST /admin/services/12/delete
+
+[2026-12-16 12:30:48] [PHP Warning/Notice] Constant HOST already defined 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:4
+  Method: POST /admin/services/12/delete
+
+[2026-12-16 12:30:48] [PHP Warning/Notice] Constant ADMIN_LOGIN already defined 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:9
+  Method: POST /admin/services/12/delete
+
+[2026-12-16 12:30:48] [PHP Warning/Notice] Constant ADMIN_PASSWORD_HASH already defined 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:10
+  Method: POST /admin/services/12/delete
+
+[2026-12-16 12:30:48] [PHP Warning/Notice] Constant ADMIN_EMAIL already defined 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:13
+  Method: POST /admin/services/12/delete
+
+[2026-12-16 12:30:48] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php on line 15) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/12/delete
+
+[2026-12-16 12:30:48] [PHP Warning/Notice] Constant DB_PATH already defined 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\database.php:3
+  Method: POST /admin/services/12/delete
+
+[2026-12-16 12:30:48] [Fatal Error] Cannot redeclare getDB() (previously declared in C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\db.php:3) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\db.php:3
+  Method: POST /admin/services/12/delete
+
+[2026-12-16 12:30:48] [PHP Warning/Notice] http_response_code(): Cannot set response code - headers already sent (output started at C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_debug-delete.php:23) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\error-logger.php:25
+  Method: POST /admin/services/12/delete
+
+[2026-12-16 12:31:22] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/create
+
+[2026-12-16 12:31:23] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 16) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/13/delete
+
+[2026-12-16 12:31:48] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services/999/edit
+
+[2026-12-16 12:31:49] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /foobar
+
+[2026-12-16 12:31:50] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/99999/delete
+
+[2026-12-16 12:31:51] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin
+
+[2026-12-16 12:31:52] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services
+
+[2026-12-16 12:31:53] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/login
+
+[2026-12-16 12:32:21] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services/999/edit
+
+[2026-12-16 12:32:22] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /foobar
+
+[2026-12-16 12:32:23] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: POST /admin/services/99999/delete
+
+[2026-12-16 12:32:23] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin
+
+[2026-12-16 12:32:24] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/services
+
+[2026-12-16 12:32:25] [PHP Warning/Notice] session_start(): Ignoring session_start() because a session is already active (started from C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\_runner.php on line 6) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\app.php:15
+  Method: GET /admin/login
+

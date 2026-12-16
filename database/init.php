@@ -1,0 +1,59 @@
+<?php
+
+/**
+ * database/init.php
+ *
+ * Одноразовый скрипт инициализации БД.
+ * Создаёт SQLite-файл заново (удаляет существующий, если есть),
+ * применяет schema.sql и seeds.sql.
+ *
+ * Запуск из командной строки:
+ *   php database/init.php
+ *
+ * Запуск из браузера:
+ *   http://localhost/database/init.php
+ */
+
+require __DIR__ . '/../config/app.php';
+require __DIR__ . '/../config/database.php';
+
+$dbPath = ROOT . 'database/database.sqlite';
+
+// Удаляем старую БД, если есть
+if (file_exists($dbPath)) {
+    unlink($dbPath);
+    echo "Удалена существующая БД: {$dbPath}\n";
+}
+
+// Создаём новую БД
+$pdo = new PDO('sqlite:' . $dbPath, null, null, [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+]);
+
+$pdo->exec('PRAGMA foreign_keys = ON');
+
+// Применяем схему
+$schema = file_get_contents(__DIR__ . '/schema.sql');
+if ($schema === false) {
+    exit("Не удалось прочитать schema.sql\n");
+}
+$pdo->exec($schema);
+echo "Схема применена (schema.sql)\n";
+
+// Применяем сиды
+$seeds = file_get_contents(__DIR__ . '/seeds.sql');
+if ($seeds === false) {
+    exit("Не удалось прочитать seeds.sql\n");
+}
+$pdo->exec($seeds);
+echo "Демо-данные загружены (seeds.sql)\n";
+
+// Небольшая сводка
+$servicesCount = (int)$pdo->query('SELECT COUNT(*) FROM services')->fetchColumn();
+$bookingsCount = (int)$pdo->query('SELECT COUNT(*) FROM bookings')->fetchColumn();
+
+echo "\nИтог:\n";
+echo "  services: {$servicesCount} записей\n";
+echo "  bookings: {$bookingsCount} записей\n";
+echo "\nГотово. БД: {$dbPath}\n";

@@ -1,58 +1,87 @@
 <?php
 
+/**
+ * Image upload service — для фото услуг.
+ * Файлы сохраняются в uploads/services/
+ */
+
+const SERVICE_IMAGE_MAX_SIZE = 5 * 1024 * 1024; // 5 MB
+const SERVICE_IMAGE_DIR      = 'uploads/services/';
+
+/**
+ * Валидация загруженного файла.
+ * Возвращает null — если ок, или строку с ошибкой.
+ */
 function validateUploadedImage(array $file): ?string
 {
-    $allowedMime = ['image/jpeg', 'image/png'];
-    $maxSize     = 5 * 1024 * 1024; // 5 MB
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+        return 'Файл не загружен';
+    }
 
     if ($file['error'] !== UPLOAD_ERR_OK) {
         return 'Ошибка загрузки файла (код ' . (int)$file['error'] . ')';
     }
-    if ($file['size'] > $maxSize) {
-        return 'Файл слишком большой. Максимум 5 МБ';
+
+    if (($file['size'] ?? 0) <= 0) {
+        return 'Файл пустой';
     }
 
-    $finfo    = new finfo(FILEINFO_MIME_TYPE);
-    $mimeType = $finfo->file($file['tmp_name']);
+    if ($file['size'] > SERVICE_IMAGE_MAX_SIZE) {
+        return 'Файл слишком большой (максимум 5 МБ)';
+    }
 
-    if (!in_array($mimeType, $allowedMime, true)) {
-        return 'Допускаются только изображения JPG и PNG';
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime  = $finfo->file($file['tmp_name']);
+
+    $allowed = ['image/jpeg', 'image/png'];
+    if (!in_array($mime, $allowed, true)) {
+        return 'Поддерживаются только JPG и PNG';
     }
 
     return null;
 }
 
-function sanitizeImageFilename(string $originalName): string
+/**
+ * Сохраняет файл в uploads/services/ с безопасным именем.
+ * Возвращает имя сохранённого файла или false при ошибке.
+ */
+function saveServiceImage(array $file, int $serviceId): string|false
 {
-    $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-    if (!in_array($ext, ['jpg', 'jpeg', 'png'], true)) {
-        $ext = 'jpg';
-    }
-    return uniqid('img_', true) . '.' . $ext;
-}
+    $uploadDir = ROOT . SERVICE_IMAGE_DIR;
 
-function saveProductImage(array $file, int $productId): string|false
-{
-    $dir = ROOT . 'uploads/products/' . $productId . '/';
-
-    if (!is_dir($dir) && !mkdir($dir, 0755, true)) {
+    if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true) && !is_dir($uploadDir)) {
         return false;
     }
 
-    $filename = sanitizeImageFilename($file['name']);
-    $dest     = $dir . $filename;
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, ['jpg', 'jpeg', 'png'], true)) {
+        $ext = 'jpg';
+    }
 
-    if (!move_uploaded_file($file['tmp_name'], $dest)) {
+    $filename = 'service-' . $serviceId . '-' . bin2hex(random_bytes(6)) . '.' . $ext;
+    $target   = $uploadDir . $filename;
+
+    if (!move_uploaded_file($file['tmp_name'], $target)) {
         return false;
     }
 
     return $filename;
 }
 
-function deleteProductImageFile(int $productId, string $filename): void
+/**
+ * Удаляет файл фото из uploads/services/
+ */
+function deleteServiceImageFile(?string $filename): void
 {
-    $path = ROOT . 'uploads/products/' . $productId . '/' . $filename;
-    if (file_exists($path)) {
-        unlink($path);
+    if ($filename === null || $filename === '') {
+        return;
+    }
+
+    // Защита от выхода из каталога через ../
+    $filename = basename($filename);
+
+    $target = ROOT . SERVICE_IMAGE_DIR . $filename;
+    if (is_file($target)) {
+        @unlink($target);
     }
 }

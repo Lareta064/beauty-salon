@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Block: button
+   ========================================================================== */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	height: 48px;
+	padding: 0 var(--space-6);
+	font-family: var(--font-primary);
+	font-size: var(--text-base);
+	font-weight: var(--fw-medium);
+	line-height: 1;
+	letter-spacing: var(--ls-normal);
+	color: var(--color-text-inverse);
+	background-color: var(--color-accent-primary);
+	border: 1px solid transparent;
+	border-radius: var(--radius-button);
+	cursor: pointer;
+	transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+	text-decoration: none;
+	white-space: nowrap;
+	user-select: none;
+}
+
+.btn:hover {
+	background-color: var(--color-accent-hover);
+	color: var(--color-text-inverse);
+}
+
+.btn:focus-visible {
+	outline: 2px solid var(--color-accent-primary);
+	outline-offset: 2px;
+}
+
+.btn:active {
+	transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+	background-color: var(--color-border-strong);
+	color: var(--color-text-muted);
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+/* Sizes */
+.btn--sm {
+	height: 36px;
+	padding: 0 var(--space-4);
+	font-size: var(--text-sm);
+}
+
+.btn--md {
+	height: 48px;
+	padding: 0 var(--space-6);
+	font-size: var(--text-base);
+}
+
+.btn--lg {
+	height: 56px;
+	padding: 0 var(--space-8);
+	font-size: var(--text-md);
+}
+
+/* Types */
+.btn--primary {
+	background-color: var(--color-accent-primary);
+	color: var(--color-text-inverse);
+	border-color: transparent;
+}
+
+.btn--primary:hover {
+	background-color: var(--color-accent-hover);
+}
+
+.btn--secondary {
+	background-color: var(--color-bg-secondary);
+	color: var(--color-text-primary);
+	border-color: var(--color-border-default);
+}
+
+.btn--secondary:hover {
+	background-color: var(--color-accent-light);
+	color: var(--color-text-primary);
+	border-color: var(--color-border-strong);
+}
+
+.btn--ghost {
+	background-color: transparent;
+	color: var(--color-text-primary);
+	border-color: transparent;
+}
+
+.btn--ghost:hover {
+	background-color: var(--color-accent-light);
+	color: var(--color-text-primary);
+}
+
+.btn--danger {
+	background-color: var(--color-error);
+	color: var(--color-text-inverse);
+	border-color: transparent;
+}
+
+.btn--danger:hover {
+	background-color: #9b3e32;
+}
+
+.btn--link {
+	background-color: transparent;
+	color: var(--color-accent-primary);
+	border-color: transparent;
+	padding: 0;
+	height: auto;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.btn--link:hover {
+	background-color: transparent;
+	color: var(--color-accent-hover);
+}
+
+/* On dark panel */
+.btn--on-dark {
+	background-color: var(--color-accent-primary);
+	color: var(--color-text-inverse);
+}
+
+.btn--on-dark.btn--secondary {
+	background-color: transparent;
+	color: var(--color-text-inverse);
+	border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn--on-dark.btn--secondary:hover {
+	background-color: rgba(255, 255, 255, 0.1);
+	border-color: var(--color-text-inverse);
+}
+
+/* Modifiers */
+.btn--full-width {
+	width: 100%;
+}
+
+.btn--icon-only {
+	width: 48px;
+	padding: 0;
+}
+
+.btn--icon-only.btn--sm {
+	width: 36px;
+}
+
+.btn--icon-only.btn--lg {
+	width: 56px;
+}
+
+/* Loading state */
+.btn[aria-busy="true"] {
+	cursor: wait;
+	opacity: 0.7;
+}
+
+.btn[aria-busy="true"]::after {
+	content: "";
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	margin-left: var(--space-2);
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: btn-spin 0.6s linear infinite;
+}
+
+@keyframes btn-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* Icon inside button */
+.btn__icon {
+	display: inline-flex;
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+}
+
+.btn--sm .btn__icon {
+	width: 16px;
+	height: 16px;
+}
+
+.btn--lg .btn__icon {
+	width: 24px;
+	height: 24px;
+}

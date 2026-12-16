@@ -1,8 +1,12 @@
 <?php
 
-$pdo          = getDB();
-$productCount = (int)$pdo->query('SELECT COUNT(*) FROM products')->fetchColumn();
+require ROOT . 'app/models/service.php';
+require ROOT . 'app/models/booking.php';
+
+$servicesCount = countServices();
+$bookingsCount = countBookings();
 
 renderTemplate('pages/admin/dashboard.tpl', [
-    'productCount' => $productCount,
+    'servicesCount' => $servicesCount,
+    'bookingsCount' => $bookingsCount,
 ]);

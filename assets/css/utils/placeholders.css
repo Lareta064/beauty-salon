@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Placeholders — временные градиенты вместо фото для прототипов.
+   Используются на .*-media, .*-photo и других контейнерах-изображениях.
+   После подключения реальных фото эти классы можно удалить.
+   ========================================================================== */
+
+.placeholder--sand        { background: linear-gradient(135deg, #e8dbc8, #c9b89f); }
+.placeholder--wheat       { background: linear-gradient(135deg, #ede3d4, #d4c2a8); }
+.placeholder--cream       { background: linear-gradient(135deg, #f6efe6, #e8dbc8); }
+.placeholder--bronze      { background: linear-gradient(135deg, #d4c2a8, #a8805a); }
+.placeholder--toasted     { background: linear-gradient(135deg, #e8dbc8, #d4c2a8); }
+.placeholder--honey       { background: linear-gradient(135deg, #ede3d4, #c9b89f); }
+.placeholder--dune        { background: linear-gradient(135deg, #f6efe6, #d4c2a8); }
+.placeholder--sepia       { background: linear-gradient(135deg, #d4c2a8, #8a7563); }
+.placeholder--amber       { background: linear-gradient(135deg, #e8dbc8, #a8805a); }
+.placeholder--terracotta  { background: linear-gradient(135deg, #ede3d4, #a8805a); }
+.placeholder--sandstone   { background: linear-gradient(135deg, #f6efe6, #c9b89f); }
+.placeholder--walnut      { background: linear-gradient(135deg, #d4c2a8, #5c4536); }
+.placeholder--chocolate   { background: linear-gradient(135deg, #5c4536, #2a1e17); }
+.placeholder--mahogany    { background: linear-gradient(135deg, #8a7563, #5c4536); }
+.placeholder--hero        { background: linear-gradient(135deg, #e8dbc8 0%, #c9b89f 50%, #a8805a 100%); }

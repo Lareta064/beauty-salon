@@ -1,0 +1,86 @@
+<?php
+/**
+ * Admin header partial.
+ * Ожидает:
+ *   $pageTitle  — заголовок вкладки
+ *   $activeNav  — ключ активного пункта меню: 'dashboard' | 'services' | 'bookings'
+ *   $topbarTitle (optional) — заголовок в топбаре (если не задан — $pageTitle)
+ *   $topbarSubtitle (optional) — подзаголовок в топбаре
+ */
+$activeNav      = $activeNav      ?? 'dashboard';
+$topbarTitle    = $topbarTitle    ?? ($pageTitle ?? 'Админ-панель');
+$topbarSubtitle = $topbarSubtitle ?? '';
+?>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Админ-панель LUMINA">
+	<title><?= e($pageTitle ?? 'Админ-панель') ?> — LUMINA Admin</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="<?= HOST ?>assets/css/main.css">
+</head>
+<body class="admin">
+
+<div class="admin__layout">
+
+	<aside class="admin-sidebar">
+		<a href="<?= HOST ?>admin" class="admin-sidebar__logo">LUMINA<span class="admin-sidebar__logo-sub">админ-панель</span></a>
+
+		<nav class="admin-nav" aria-label="Боковое меню">
+			<a href="<?= HOST ?>admin" class="admin-nav__link"<?= $activeNav === 'dashboard' ? ' aria-current="page"' : '' ?>>
+				<svg class="admin-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+				Дашборд
+			</a>
+			<a href="<?= HOST ?>admin/bookings" class="admin-nav__link"<?= $activeNav === 'bookings' ? ' aria-current="page"' : '' ?>>
+				<svg class="admin-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+				Записи
+			</a>
+			<a href="<?= HOST ?>admin/services" class="admin-nav__link"<?= $activeNav === 'services' ? ' aria-current="page"' : '' ?>>
+				<svg class="admin-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+				Услуги
+			</a>
+		</nav>
+
+		<div class="admin-sidebar__footer">
+			<span class="avatar avatar--md" aria-hidden="true">А</span>
+			<div class="admin-sidebar__user">
+				<span class="admin-sidebar__user-name">Администратор</span>
+				<span class="admin-sidebar__user-role">LUMINA</span>
+			</div>
+		</div>
+	</aside>
+
+	<section class="admin__content">
+		<header class="admin__topbar">
+			<div>
+				<h1 class="admin__topbar-title"><?= e($topbarTitle) ?></h1>
+				<?php if ($topbarSubtitle !== ''): ?>
+					<p class="admin__page-subtitle"><?= e($topbarSubtitle) ?></p>
+				<?php endif; ?>
+			</div>
+			<form action="<?= HOST ?>admin/logout" method="post" class="row">
+				<button type="submit" class="btn btn--ghost btn--sm">Выйти</button>
+			</form>
+		</header>
+
+		<main class="admin__page">
+			<?php
+			$flashSuccess = getFlash('success');
+			$flashError   = getFlash('error');
+			?>
+			<?php if ($flashSuccess !== null): ?>
+				<div class="alert alert--success" role="status">
+					<svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+					<div class="alert__content"><div class="alert__text"><?= e($flashSuccess) ?></div></div>
+				</div>
+			<?php endif; ?>
+			<?php if ($flashError !== null): ?>
+				<div class="alert alert--error" role="alert">
+					<svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+					<div class="alert__content"><div class="alert__text"><?= e($flashError) ?></div></div>
+				</div>
+			<?php endif; ?>

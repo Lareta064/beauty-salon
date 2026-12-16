@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Block: page-intro, page-title, lead — заголовочные блоки внутренних страниц
+   ========================================================================== */
+
+.page-intro {
+	padding: var(--space-4) 0 var(--space-6);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	min-height: 300px;
+}
+.page-intro .lead{padding-top: 16px;}
+.page-title {
+	font-family: var(--font-accent);
+	font-size: clamp(32px, 4vw, 48px);
+	line-height: 1.15;
+	margin: 0;
+	text-transform: uppercase;
+	letter-spacing: var(--ls-wide);
+	color: var(--color-text-primary);
+}
+
+.page-title--plain {
+	text-transform: none;
+	letter-spacing: var(--ls-tight);
+}
+
+.lead {
+	max-width: 640px;
+	font-size: var(--text-md);
+	line-height: var(--lh-md);
+	color: var(--color-text-secondary);
+}
+
+.lead--narrow {
+	max-width: 440px;
+}
+
+/* ==========================================================================
+   Section helpers — ограничения по вертикали и выравнивание
+   ========================================================================== */
+
+.section--tight {
+	padding-top: 0;
+}
+
+.section--center {
+	text-align: center;
+}
+
+/* Tinted band — тёплая бежевая подложка на секциях без класса .section.
+   Для чередования фонов между соседними секциями. */
+.band-tinted {
+	background-color: var(--color-bg-tertiary);
+	padding: var(--space-4) 0;
+	overflow-x: hidden; /* fallback */
+	overflow-x: clip;   /* не даём full-bleed-ленте пушить страницу вправо */
+}
+
+/* Внутри тонированной полосы разделители от catalog-filters не нужны —
+   контраст даёт сама подложка. */
+.band-tinted .catalog-filters {
+	padding: 0;
+	border-bottom: none;
+	margin-bottom: 0;
+}
+
+.section__intro {
+	text-align: center;
+	margin-bottom: var(--space-10);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	align-items: center;
+}
+
+
+/* ==========================================================================
+   Stack — колонка с одинаковыми отступами между детьми
+   ========================================================================== */
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.stack--sm { gap: var(--space-2); }
+.stack--md { gap: var(--space-4); }
+.stack--lg { gap: var(--space-6); }
+.stack--xl { gap: var(--space-8); }
+
+/* ==========================================================================
+   Row — flex в строку
+   ========================================================================== */
+
+.row {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.row--sm { gap: var(--space-2); }
+.row--md { gap: var(--space-4); }
+.row--between { justify-content: space-between; }
+.row--end { justify-content: flex-end; }
+.row--center { justify-content: center; }
+.row--wrap { flex-wrap: wrap; }
+
+/* ==========================================================================
+   Pagination wrapper — flex-центровка пагинации под сеткой
+   ========================================================================== */
+
+.pagination-wrap {
+	display: flex;
+	justify-content: center;
+	margin-top: var(--space-10);
+}
+
+.pagination-wrap--sm {
+	margin-top: var(--space-6);
+}
+
+/* ==========================================================================
+   Service page — info box с длительностью, эффектом, ценой
+   ========================================================================== */
+
+.service-meta {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--space-4);
+}
+
+.service-meta__item {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.service-meta__label {
+	font-size: var(--text-xs);
+	color: var(--color-text-muted);
+	text-transform: uppercase;
+	letter-spacing: var(--ls-wide);
+}
+
+.service-meta__value {
+	font-size: var(--text-md);
+	font-weight: var(--fw-semibold);
+	color: var(--color-text-primary);
+}
+
+.service-meta__value--price {
+	font-family: var(--font-accent);
+	font-size: var(--text-xl);
+	font-weight: var(--fw-regular);
+}
+
+.service-info-card {
+	padding: var(--space-5);
+	background-color: var(--color-bg-primary);
+	border: 1px solid var(--color-border-default);
+	border-radius: var(--radius-card);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.service-safety-note {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-size: var(--text-xs);
+	color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Footer helpers
+   ========================================================================== */
+
+.footer-col__text {
+	max-width: 280px;
+	font-size: var(--text-xs);
+	color: var(--color-text-muted);
+}
+
+.footer-booking-btn {
+	margin-top: var(--space-3);
+	align-self: flex-start;
+}
+
+.footer-legal {
+	display: flex;
+	gap: var(--space-4);
+	flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Filter bar — панель фильтров (поиск + селекты) на листингах админки
+   ========================================================================== */
+
+.filter-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	background-color: var(--color-bg-secondary);
+	border: 1px solid var(--color-border-light);
+	border-radius: var(--radius-card);
+	margin-bottom: var(--space-6);
+}
+
+.filter-bar__search {
+	flex: 1 1 240px;
+	min-width: 240px;
+}
+
+.filter-bar__select {
+	width: auto;
+	min-width: 180px;
+}
+
+.filter-bar__select--sm {
+	min-width: 160px;
+}
+
+.filter-bar__date {
+	min-width: 160px;
+}
+
+.bookings-status-tabs {
+	margin-bottom: var(--space-5);
+}
+
+/* ==========================================================================
+   Service icon-grid — ряд круглых иконок клинических гарантий
+   ========================================================================== */
+
+.service-form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--space-4);
+}
+
+@media (max-width: 480px) {
+	.service-form-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Progress — горизонтальный прогресс-бар (загрузка мастеров и т.п.)
+   ========================================================================== */
+
+.progress {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.progress__head {
+	display: flex;
+	justify-content: space-between;
+	font-size: var(--text-sm);
+}
+
+.progress__track {
+	height: 8px;
+	background-color: var(--color-border-light);
+	border-radius: var(--radius-full);
+	overflow: hidden;
+}
+
+.progress__bar {
+	height: 100%;
+	background-color: var(--color-accent-primary);
+	border-radius: var(--radius-full);
+}
+
+.progress__bar--success { background-color: var(--color-success); }
+.progress__bar--warning { background-color: var(--color-warning); }
+.progress__bar--error   { background-color: var(--color-error); }
+
+/* Static demo widths (prototype placeholder) — в проде задаётся PHP/JS */
+.progress__bar--40  { width: 40%; }
+.progress__bar--50  { width: 50%; }
+.progress__bar--72  { width: 72%; }
+.progress__bar--83  { width: 83%; }
+.progress__bar--100 { width: 100%; }
+
+/* ==========================================================================
+   Admin dashboard — grid columns
+   ========================================================================== */
+
+.admin-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--space-6);
+}
+
+.admin-card__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding: var(--space-5) var(--space-6) 0;
+	margin-bottom: var(--space-3);
+}
+
+.admin-card__head-title {
+	font-family: var(--font-accent);
+	font-size: var(--text-xl);
+	margin: 0;
+	color: var(--color-text-primary);
+}
+
+.admin-card__table-wrap {
+	border: none;
+	border-radius: 0;
+	border-top: 1px solid var(--color-border-light);
+}
+
+.admin-card__body {
+	padding: var(--space-5) var(--space-6);
+}
+
+.admin__topbar-title {
+	font-size: var(--text-xl);
+	margin: 0;
+}
+
+.admin-counter-chip {
+	margin-left: var(--space-2);
+}
+
+.admin-counter-chip--dark { background-color: var(--color-text-primary); }
+.admin-counter-chip--success { background-color: var(--color-success); }
+
+/* ==========================================================================
+   Auth — вертикальная кнопка возврата
+   ========================================================================== */
+
+.auth-card__center {
+	text-align: center;
+	align-self: center;
+}
+
+/* ==========================================================================
+   Gallery before/after для прототипа (в проде — реальные фото)
+   ========================================================================== */
+
+.ba-card__pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1px;
+	background-color: var(--color-border-light);
+}
+
+.ba-card__side {
+	position: relative;
+	aspect-ratio: 1;
+}
+
+.ba-card__label {
+	position: absolute;
+	top: var(--space-2);
+	left: var(--space-2);
+	padding: 2px var(--space-2);
+	font-size: 11px;
+	letter-spacing: var(--ls-wider);
+	text-transform: uppercase;
+	color: var(--color-text-inverse);
+	background-color: rgba(0, 0, 0, 0.5);
+	border-radius: var(--radius-sm);
+}

@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Design tokens — beauty salon
+   Palette: тёплый бежево-золотой + тёмный шоколад + кремовый фон
+   ========================================================================== */
+
+:root {
+	/* ----------------------------------------------------------------------
+	   Typography — шрифты
+	---------------------------------------------------------------------- */
+	--font-primary: "Inter", "Manrope", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	--font-accent: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+	--font-secondary: "Inter", system-ui, sans-serif;
+
+	/* ----------------------------------------------------------------------
+	   Typography — размеры и line-heights
+	---------------------------------------------------------------------- */
+	--text-xs: 12px;
+	--text-sm: 14px;
+	--text-base: 16px;
+	--text-md: 18px;
+	--text-lg: 20px;
+	--text-xl: 24px;
+	--text-2xl: 32px;
+	--text-3xl: 40px;
+	--text-4xl: 54px;
+
+	--lh-xs: 1.4;
+	--lh-sm: 1.5;
+	--lh-base: 1.6;
+	--lh-md: 1.55;
+	--lh-lg: 1.4;
+	--lh-xl: 1.3;
+	--lh-2xl: 1.2;
+	--lh-3xl: 1.15;
+	--lh-4xl: 1.1;
+
+	/* ----------------------------------------------------------------------
+	   Typography — насыщенность и трекинг
+	---------------------------------------------------------------------- */
+	--fw-regular: 400;
+	--fw-medium: 500;
+	--fw-semibold: 600;
+	--fw-bold: 700;
+
+	--ls-tight: -0.01em;
+	--ls-normal: 0;
+	--ls-wide: 0.04em;
+	--ls-wider: 0.08em;
+
+	/* ----------------------------------------------------------------------
+	   Colors — основная палитра (light theme)
+	---------------------------------------------------------------------- */
+	/* Background */
+	--color-bg-primary: #f6efe6;       /* кремово-молочный — основной фон */
+	--color-bg-secondary: #ffffff;     /* белый — фон карточек */
+	--color-bg-tertiary: #ede3d4;      /* бежевая подложка под секции */
+
+	/* Text */
+	--color-text-primary: #2a1e17;     /* глубокий тёмно-коричневый */
+	--color-text-secondary: #4a3a2e;   /* чуть светлее для вторичного */
+	--color-text-muted: #7d6b5e;       /* приглушённый серо-коричневый */
+	--color-text-inverse: #ffffff;     /* текст на тёмном фоне */
+	--color-text-accent: #a8805a;      /* золотистая латунь — ссылки */
+
+	/* Accent — золотистый (primary CTA) */
+	--color-accent-primary: #a8805a;
+	--color-accent-hover: #926d49;
+	--color-accent-light: #e8dbc8;     /* светлый тёплый пергамент */
+
+	/* Secondary accent — тёмный шоколад (обложка/футер) */
+	--color-secondary-primary: #3b2a20;
+	--color-secondary-hover: #2a1e17;
+	--color-secondary-light: #5c4536;
+
+	/* Semantic — статусы */
+	--color-success: #6b8a5a;
+	--color-success-bg: #eef3e9;
+	--color-warning: #c88a3b;
+	--color-warning-bg: #fbf1e2;
+	--color-error: #b74a3b;
+	--color-error-bg: #fbe8e5;
+	--color-info: #5a7b8a;
+	--color-info-bg: #e9f0f3;
+
+	/* Borders */
+	--color-border-light: #f0e6d6;
+	--color-border-default: #e6dacb;
+	--color-border-strong: #c9b89f;
+
+	/* Panel — тёмная плашка (используется в hero-обложке и футере) */
+	--color-panel-bg: #3b2a20;
+	--color-panel-text: #f6efe6;
+	--color-panel-accent: #a8805a;
+	--color-panel-muted: #a69583;
+
+	/* Product-like статусы (акции, новинки) */
+	--color-sale: #b74a3b;
+	--color-sale-bg: #fbe8e5;
+	--color-new: #6b8a5a;
+	--color-new-bg: #eef3e9;
+	--color-hit: #a8805a;
+	--color-hit-bg: #f5ead7;
+	--color-out-of-stock: #7d6b5e;
+	--color-out-of-stock-bg: #ede3d4;
+
+	/* ----------------------------------------------------------------------
+	   Spacing — 4px base
+	---------------------------------------------------------------------- */
+	--space-0: 0;
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-8: 32px;
+	--space-10: 40px;
+	--space-12: 48px;
+	--space-16: 64px;
+	--space-20: 80px;
+	--space-24: 96px;
+
+	/* Aliases for gap utility (sp-*) */
+	--sp-1: 4px;
+	--sp-2: 8px;
+	--sp-3: 12px;
+	--sp-4: 16px;
+	--sp-5: 20px;
+	--sp-6: 24px;
+	--sp-8: 32px;
+
+	/* ----------------------------------------------------------------------
+	   Border radius
+	---------------------------------------------------------------------- */
+	--radius-none: 0;
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+	--radius-xl: 16px;
+	--radius-2xl: 24px;
+	--radius-full: 999px;
+
+	/* Semantic radii */
+	--radius-button: 999px;   /* pill */
+	--radius-card: 12px;
+	--radius-badge: 6px;
+	--radius-input: 8px;
+	--radius-image: 12px;
+
+	/* ----------------------------------------------------------------------
+	   Shadows
+	---------------------------------------------------------------------- */
+	--shadow-xs: 0 1px 2px rgba(43, 30, 23, 0.04);
+	--shadow-sm: 0 2px 4px rgba(43, 30, 23, 0.06);
+	--shadow-md: 0 4px 8px rgba(43, 30, 23, 0.08);
+	--shadow-lg: 0 8px 16px rgba(43, 30, 23, 0.1);
+	--shadow-xl: 0 16px 32px rgba(43, 30, 23, 0.12);
+	--shadow-card: 0 2px 8px rgba(43, 30, 23, 0.05);
+
+	/* ----------------------------------------------------------------------
+	   Transitions
+	---------------------------------------------------------------------- */
+	--transition-fast: 150ms ease;
+	--transition-normal: 250ms ease;
+	--transition-slow: 400ms ease;
+
+	/* ----------------------------------------------------------------------
+	   Z-index
+	---------------------------------------------------------------------- */
+	--z-dropdown: 100;
+	--z-sticky: 200;
+	--z-overlay: 500;
+	--z-modal: 1000;
+	--z-toast: 1100;
+
+	/* ----------------------------------------------------------------------
+	   Breakpoints (reference values)
+	---------------------------------------------------------------------- */
+	--bp-xs: 320px;
+	--bp-sm: 480px;
+	--bp-md: 768px;
+	--bp-lg: 1024px;
+	--bp-xl: 1280px;
+	--bp-2xl: 1440px;
+
+	/* ----------------------------------------------------------------------
+	   Grid / Container
+	---------------------------------------------------------------------- */
+	--container-max: 1200px;
+	--container-padding: 20px;
+	--grid-gutter: 24px;
+}
