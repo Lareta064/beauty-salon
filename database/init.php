@@ -50,10 +50,14 @@ $pdo->exec($seeds);
 echo "Демо-данные загружены (seeds.sql)\n";
 
 // Небольшая сводка
-$servicesCount = (int)$pdo->query('SELECT COUNT(*) FROM services')->fetchColumn();
-$bookingsCount = (int)$pdo->query('SELECT COUNT(*) FROM bookings')->fetchColumn();
+$servicesCount          = (int)$pdo->query('SELECT COUNT(*) FROM services')->fetchColumn();
+$bookingsCount          = (int)$pdo->query('SELECT COUNT(*) FROM bookings')->fetchColumn();
+$specialistsCount       = (int)$pdo->query('SELECT COUNT(*) FROM specialists')->fetchColumn();
+$serviceSpecialistLinks = (int)$pdo->query('SELECT COUNT(*) FROM service_specialists')->fetchColumn();
 
 echo "\nИтог:\n";
-echo "  services: {$servicesCount} записей\n";
-echo "  bookings: {$bookingsCount} записей\n";
+echo "  services:            {$servicesCount} записей\n";
+echo "  bookings:             {$bookingsCount} записей\n";
+echo "  specialists:          {$specialistsCount} записей\n";
+echo "  service_specialists:  {$serviceSpecialistLinks} связей\n";
 echo "\nГотово. БД: {$dbPath}\n";

@@ -1,0 +1,16 @@
+[2026-12-17 11:50:20] [PHP Warning/Notice] mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\services\mail.php:45
+  Method: POST /booking
+
+[2026-12-17 15:26:22] [PHP Warning/Notice] mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\services\mail.php:45
+  Method: POST /booking
+
+[2026-12-17 15:26:24] [PHP Warning/Notice] mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\services\mail.php:45
+  Method: POST /booking
+
+[2026-12-17 15:26:26] [PHP Warning/Notice] mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\services\mail.php:45
+  Method: POST /booking
+

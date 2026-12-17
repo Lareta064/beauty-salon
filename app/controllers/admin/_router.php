@@ -32,10 +32,11 @@ if ($adminSection === 'logout') {
 requireAuth();
 
 match ($adminSection) {
-    'services'  => require ROOT . 'app/controllers/admin/services.php',
-    'bookings'  => require ROOT . 'app/controllers/admin/bookings.php',
-    'dashboard' => require ROOT . 'app/controllers/admin/dashboard.php',
-    default     => (function () {
+    'services'    => require ROOT . 'app/controllers/admin/services.php',
+    'specialists' => require ROOT . 'app/controllers/admin/specialists.php',
+    'bookings'    => require ROOT . 'app/controllers/admin/bookings.php',
+    'dashboard'   => require ROOT . 'app/controllers/admin/dashboard.php',
+    default       => (function () {
         http_response_code(404);
         require ROOT . 'app/controllers/not-found.php';
     })(),

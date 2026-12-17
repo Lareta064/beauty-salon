@@ -11,6 +11,7 @@
  */
 
 require ROOT . 'app/models/service.php';
+require ROOT . 'app/models/specialist.php';
 require ROOT . 'app/validators/service.php';
 require ROOT . 'app/services/image-upload.php';
 
@@ -72,22 +73,28 @@ if ($rawAction === 'create') {
                 }
             }
 
+            setServiceSpecialists($newId, $_POST['specialist_ids'] ?? []);
+
             setFlash('success', 'Услуга «' . $title . '» добавлена');
             redirectTo('admin/services');
         }
 
         renderTemplate('pages/admin/services/form.tpl', [
-            'service' => null,
-            'errors'  => $errors,
-            'input'   => $_POST,
+            'service'               => null,
+            'errors'                => $errors,
+            'input'                 => $_POST,
+            'allSpecialists'        => getAllSpecialists(),
+            'selectedSpecialistIds' => array_map('intval', $_POST['specialist_ids'] ?? []),
         ]);
         return;
     }
 
     renderTemplate('pages/admin/services/form.tpl', [
-        'service' => null,
-        'errors'  => [],
-        'input'   => [],
+        'service'               => null,
+        'errors'                => [],
+        'input'                 => [],
+        'allSpecialists'        => getAllSpecialists(),
+        'selectedSpecialistIds' => [],
     ]);
     return;
 }
@@ -142,22 +149,28 @@ if ($rawAction === 'edit') {
                 'sort_order'   => (int)($_POST['sort_order'] ?? 0),
             ]);
 
+            setServiceSpecialists($serviceId, $_POST['specialist_ids'] ?? []);
+
             setFlash('success', 'Услуга «' . $title . '» обновлена');
             redirectTo('admin/services');
         }
 
         renderTemplate('pages/admin/services/form.tpl', [
-            'service' => $service,
-            'errors'  => $errors,
-            'input'   => $_POST,
+            'service'               => $service,
+            'errors'                => $errors,
+            'input'                 => $_POST,
+            'allSpecialists'        => getAllSpecialists(),
+            'selectedSpecialistIds' => array_map('intval', $_POST['specialist_ids'] ?? []),
         ]);
         return;
     }
 
     renderTemplate('pages/admin/services/form.tpl', [
-        'service' => $service,
-        'errors'  => [],
-        'input'   => [],
+        'service'               => $service,
+        'errors'                => [],
+        'input'                 => [],
+        'allSpecialists'        => getAllSpecialists(),
+        'selectedSpecialistIds' => getSpecialistIdsByServiceId($serviceId),
     ]);
     return;
 }

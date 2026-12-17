@@ -3,6 +3,7 @@ import { initTabs } from './modules/tabs.js';
 import { initAccordion } from './modules/accordion.js';
 import { initReviewsSlider } from './modules/reviews-slider.js';
 import { initMobileMenu } from './modules/mobile-menu.js';
+import { initBookingModal } from './modules/booking-modal.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initModal();
@@ -10,4 +11,5 @@ document.addEventListener('DOMContentLoaded', () => {
 	initAccordion();
 	initReviewsSlider();
 	initMobileMenu();
+	initBookingModal();
 });

@@ -1,0 +1,52 @@
+<?php
+
+/**
+ * Mail service — отправка писем администратору.
+ *
+ * Для локальной разработки mail() часто не настроен — тогда письмо
+ * логируется в storage/mail-log/ через helpers/mail-logger.php (logEmail).
+ */
+
+/**
+ * Отправляет уведомление администратору о новой заявке.
+ * Возвращает true, если письмо отправлено или залогировано.
+ */
+function sendBookingNotification(array $booking, ?array $service): bool
+{
+    $to      = ADMIN_EMAIL;
+    $subject = '=?UTF-8?B?' . base64_encode('Новая заявка с сайта LUMINA') . '?=';
+
+    $serviceTitle = $service['title'] ?? '— не выбрана —';
+    $serviceLine  = $service !== null
+        ? $service['title'] . ' (ID ' . (int)$service['id'] . ')'
+        : 'не выбрана';
+
+    $comment = trim((string)($booking['comment'] ?? ''));
+    if ($comment === '') {
+        $comment = '—';
+    }
+
+    $createdAt = $booking['created_at'] ?? date('Y-m-d H:i:s');
+
+    $body  = "Новая заявка через сайт LUMINA\n";
+    $body .= str_repeat('=', 40) . "\n\n";
+    $body .= "Имя:       " . $booking['name'] . "\n";
+    $body .= "Телефон:   " . $booking['phone'] . "\n";
+    $body .= "Услуга:    " . $serviceLine . "\n";
+    $body .= "Создана:   " . $createdAt . "\n";
+    $body .= "\nКомментарий клиента:\n" . $comment . "\n";
+    $body .= "\n" . str_repeat('-', 40) . "\n";
+    $body .= "Открыть в админке: " . HOST . "admin/bookings\n";
+
+    $headers  = 'From: LUMINA <no-reply@' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . ">\r\n";
+    $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    $headers .= "MIME-Version: 1.0\r\n";
+
+    $sent = @mail($to, $subject, $body, $headers);
+
+    if (!$sent) {
+        logEmail($to, 'Новая заявка с сайта LUMINA', $body, $headers);
+    }
+
+    return true;
+}

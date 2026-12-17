@@ -13,6 +13,11 @@ include ROOT . 'templates/partials/admin-header.tpl';
 					<a href="<?= HOST ?>admin/services" class="stat-card__delta">Открыть →</a>
 				</div>
 				<div class="stat-card">
+					<span class="stat-card__label">Мастеров</span>
+					<span class="stat-card__value"><?= (int)$specialistsCount ?></span>
+					<a href="<?= HOST ?>admin/specialists" class="stat-card__delta">Открыть →</a>
+				</div>
+				<div class="stat-card">
 					<span class="stat-card__label">Заявок всего</span>
 					<span class="stat-card__value"><?= (int)$bookingsCount ?></span>
 					<a href="<?= HOST ?>admin/bookings" class="stat-card__delta">Все заявки →</a>

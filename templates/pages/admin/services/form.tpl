@@ -120,6 +120,32 @@ include ROOT . 'templates/partials/admin-header.tpl';
 					<?php endif; ?>
 				</div>
 
+				<fieldset class="form-field">
+					<legend class="form-field__label">Кто делает эту услугу</legend>
+					<?php if (empty($allSpecialists)): ?>
+						<p class="form-field__hint">Сначала добавьте мастеров в разделе <a href="<?= HOST ?>admin/specialists">«Мастера»</a>.</p>
+					<?php else: ?>
+						<div class="stack stack--tight">
+							<?php foreach ($allSpecialists as $sp): ?>
+								<?php
+								$spId      = (int)$sp['id'];
+								$isChecked = in_array($spId, $selectedSpecialistIds ?? [], true);
+								?>
+								<label class="checkbox">
+									<input class="checkbox__input" type="checkbox"
+									       name="specialist_ids[]" value="<?= $spId ?>"
+									       <?= $isChecked ? 'checked' : '' ?>>
+									<span class="checkbox__box"></span>
+									<span class="checkbox__label">
+										<?= e($sp['name']) ?>
+										<span class="form-field__hint"><?= e($sp['role']) ?></span>
+									</span>
+								</label>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
+				</fieldset>
+
 				<label class="toggle">
 					<input class="toggle__input" type="checkbox" name="is_visible" value="1"<?= $valIsVisible ? ' checked' : '' ?>>
 					<span class="toggle__track"></span>

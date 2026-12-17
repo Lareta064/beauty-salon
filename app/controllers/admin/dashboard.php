@@ -2,11 +2,14 @@
 
 require ROOT . 'app/models/service.php';
 require ROOT . 'app/models/booking.php';
+require ROOT . 'app/models/specialist.php';
 
-$servicesCount = countServices();
-$bookingsCount = countBookings();
+$servicesCount    = countServices();
+$bookingsCount    = countBookings();
+$specialistsCount = countSpecialists();
 
 renderTemplate('pages/admin/dashboard.tpl', [
-    'servicesCount' => $servicesCount,
-    'bookingsCount' => $bookingsCount,
+    'servicesCount'    => $servicesCount,
+    'specialistsCount' => $specialistsCount,
+    'bookingsCount'    => $bookingsCount,
 ]);

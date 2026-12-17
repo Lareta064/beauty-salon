@@ -84,7 +84,7 @@
 	overflow-y: auto;
 	color: var(--color-text-secondary);
 }
-
+.modal__body >*+*{margin-top: 12px;}
 .modal__footer {
 	display: flex;
 	align-items: center;
