@@ -1,0 +1,114 @@
+[2026-12-18 01:31:11] [PHP Warning/Notice] Undefined array key "slug" 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\home.tpl:116
+  Method: GET /
+
+[2026-12-18 01:31:11] [Exception] e(): Argument #1 ($value) must be of type string, null given, called in C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\home.tpl on line 116 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\helpers.php:42
+  Method: GET /
+  Trace:
+  #0 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\home.tpl(116): e(NULL)
+  #1 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\renderer.php(12): include('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\templates\\pages\\home.tpl')
+  #2 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\controllers\home.php(14): renderTemplate('pages/home.tpl', Array)
+  #3 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\routes.php(16): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\app\\controllers\\home.php')
+  #4 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\index.php(15): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\config\\routes.php')
+  #5 {main}
+
+[2026-12-18 01:31:11] [PHP Warning/Notice] http_response_code(): Cannot set response code - headers already sent (output started at C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\partials\header.tpl:15) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\error-logger.php:16
+  Method: GET /
+
+[2026-12-18 01:31:12] [PHP Warning/Notice] Undefined array key "slug" 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\services\show.tpl:84
+  Method: GET /services/biorevitalizaciya
+
+[2026-12-18 01:31:12] [Exception] e(): Argument #1 ($value) must be of type string, null given, called in C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\services\show.tpl on line 84 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\helpers.php:42
+  Method: GET /services/biorevitalizaciya
+  Trace:
+  #0 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\services\show.tpl(84): e(NULL)
+  #1 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\renderer.php(12): include('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\templates\\pages\\services\\show.tpl')
+  #2 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\controllers\services.php(32): renderTemplate('pages/services/show.tpl', Array)
+  #3 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\routes.php(16): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\app\\controllers\\services.php')
+  #4 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\index.php(15): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\config\\routes.php')
+  #5 {main}
+
+[2026-12-18 01:31:12] [PHP Warning/Notice] http_response_code(): Cannot set response code - headers already sent (output started at C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\partials\header.tpl:15) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\error-logger.php:16
+  Method: GET /services/biorevitalizaciya
+
+[2026-12-18 01:31:13] [PHP Warning/Notice] Undefined array key "slug" 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl:54
+  Method: GET /specialists
+
+[2026-12-18 01:31:13] [Exception] e(): Argument #1 ($value) must be of type string, null given, called in C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl on line 54 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\helpers.php:42
+  Method: GET /specialists
+  Trace:
+  #0 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl(54): e(NULL)
+  #1 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\renderer.php(12): include('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\templates\\pages\\specialists\\list.tpl')
+  #2 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\controllers\specialists.php(24): renderTemplate('pages/specialists/list.tpl', Array)
+  #3 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\routes.php(16): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\app\\controllers\\specialists.php')
+  #4 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\index.php(15): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\config\\routes.php')
+  #5 {main}
+
+[2026-12-18 01:31:13] [PHP Warning/Notice] http_response_code(): Cannot set response code - headers already sent (output started at C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\partials\header.tpl:15) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\error-logger.php:16
+  Method: GET /specialists
+
+[2026-12-18 01:31:44] [PHP Warning/Notice] Undefined array key "slug" 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl:54
+  Method: GET /specialists
+
+[2026-12-18 01:31:44] [Exception] e(): Argument #1 ($value) must be of type string, null given, called in C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl on line 54 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\helpers.php:42
+  Method: GET /specialists
+  Trace:
+  #0 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl(54): e(NULL)
+  #1 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\renderer.php(12): include('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\templates\\pages\\specialists\\list.tpl')
+  #2 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\controllers\specialists.php(24): renderTemplate('pages/specialists/list.tpl', Array)
+  #3 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\routes.php(16): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\app\\controllers\\specialists.php')
+  #4 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\index.php(15): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\config\\routes.php')
+  #5 {main}
+
+[2026-12-18 01:31:44] [PHP Warning/Notice] http_response_code(): Cannot set response code - headers already sent (output started at C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\partials\header.tpl:15) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\error-logger.php:16
+  Method: GET /specialists
+
+[2026-12-18 01:32:02] [PHP Warning/Notice] Undefined array key "slug" 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl:54
+  Method: GET /specialists
+
+[2026-12-18 01:32:02] [Exception] e(): Argument #1 ($value) must be of type string, null given, called in C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl on line 54 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\helpers.php:42
+  Method: GET /specialists
+  Trace:
+  #0 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl(54): e(NULL)
+  #1 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\renderer.php(12): include('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\templates\\pages\\specialists\\list.tpl')
+  #2 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\controllers\specialists.php(24): renderTemplate('pages/specialists/list.tpl', Array)
+  #3 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\routes.php(16): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\app\\controllers\\specialists.php')
+  #4 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\index.php(15): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\config\\routes.php')
+  #5 {main}
+
+[2026-12-18 01:32:02] [PHP Warning/Notice] http_response_code(): Cannot set response code - headers already sent (output started at C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\partials\header.tpl:15) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\error-logger.php:16
+  Method: GET /specialists
+
+[2026-12-18 01:32:09] [PHP Warning/Notice] Undefined array key "slug" 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl:54
+  Method: GET /specialists
+
+[2026-12-18 01:32:09] [Exception] e(): Argument #1 ($value) must be of type string, null given, called in C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl on line 54 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\helpers.php:42
+  Method: GET /specialists
+  Trace:
+  #0 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\pages\specialists\list.tpl(54): e(NULL)
+  #1 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\renderer.php(12): include('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\templates\\pages\\specialists\\list.tpl')
+  #2 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\controllers\specialists.php(24): renderTemplate('pages/specialists/list.tpl', Array)
+  #3 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\routes.php(16): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\app\\controllers\\specialists.php')
+  #4 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\index.php(15): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\config\\routes.php')
+  #5 {main}
+
+[2026-12-18 01:32:09] [PHP Warning/Notice] http_response_code(): Cannot set response code - headers already sent (output started at C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\templates\partials\header.tpl:15) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\error-logger.php:16
+  Method: GET /specialists
+

@@ -113,12 +113,12 @@ include ROOT . 'templates/partials/header.tpl';
 					$placeholder = $teamPlaceholders[$i % count($teamPlaceholders)];
 				?>
 					<article class="specialist-card">
-						<div class="specialist-card__photo<?= $photo ? '' : ' ' . $placeholder ?>"
-						     role="img" aria-label="Фото <?= e($sp['name']) ?>"
-						     <?= $photo ? 'style="background-image:url(' . HOST . 'uploads/specialists/' . e($photo) . ');background-size:cover;background-position:center;"' : '' ?>></div>
+						<a href="<?= HOST ?>specialists/<?= e($sp['slug']) ?>" class="specialist-card__photo<?= $photo ? '' : ' ' . $placeholder ?>"
+						     aria-label="Подробнее про <?= e($sp['name']) ?>"
+						     <?= $photo ? 'style="background-image:url(' . HOST . 'uploads/specialists/' . e($photo) . ');background-size:cover;background-position:center;"' : '' ?>></a>
 						<div class="specialist-card__body">
 							<div class="specialist-card__role"><?= e($sp['role']) ?></div>
-							<h3 class="specialist-card__name"><?= e($sp['name']) ?></h3>
+							<h3 class="specialist-card__name"><a class="service-card__title-link" href="<?= HOST ?>specialists/<?= e($sp['slug']) ?>"><?= e($sp['name']) ?></a></h3>
 							<div class="specialist-card__experience">Опыт — <?= (int)$sp['experience_years'] ?> лет</div>
 							<button class="btn btn--secondary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
 						</div>

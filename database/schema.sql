@@ -40,6 +40,7 @@ CREATE INDEX IF NOT EXISTS idx_bookings_created_at ON bookings(created_at);
 CREATE TABLE IF NOT EXISTS specialists (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
     name             TEXT    NOT NULL,
+    slug             TEXT    NOT NULL UNIQUE,
     role             TEXT    NOT NULL DEFAULT '',
     experience_years INTEGER NOT NULL DEFAULT 0,
     bio              TEXT    NULL,

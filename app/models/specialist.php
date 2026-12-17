@@ -21,7 +21,7 @@ function getVisibleSpecialists(): array
 {
     $pdo = getDB();
     $stmt = $pdo->query('
-        SELECT id, name, role, experience_years, bio, photo, sort_order
+        SELECT id, name, slug, role, experience_years, bio, photo, sort_order
         FROM specialists
         WHERE is_visible = 1
         ORDER BY sort_order ASC, id ASC
@@ -33,7 +33,7 @@ function getPopularSpecialists(int $limit = 4): array
 {
     $pdo = getDB();
     $stmt = $pdo->prepare('
-        SELECT id, name, role, experience_years, bio, photo
+        SELECT id, name, slug, role, experience_years, bio, photo
         FROM specialists
         WHERE is_visible = 1
         ORDER BY sort_order ASC, id ASC
@@ -52,6 +52,14 @@ function getSpecialistById(int $id): array|false
     return $stmt->fetch();
 }
 
+function getSpecialistBySlug(string $slug): array|false
+{
+    $pdo = getDB();
+    $stmt = $pdo->prepare('SELECT * FROM specialists WHERE slug = :slug AND is_visible = 1');
+    $stmt->execute([':slug' => $slug]);
+    return $stmt->fetch();
+}
+
 function countSpecialists(): int
 {
     $pdo = getDB();
@@ -63,14 +71,15 @@ function createSpecialist(array $data): int
     $pdo = getDB();
     $stmt = $pdo->prepare('
         INSERT INTO specialists
-            (name, role, experience_years, bio, photo, is_visible, sort_order,
+            (name, slug, role, experience_years, bio, photo, is_visible, sort_order,
              created_at, updated_at)
         VALUES
-            (:name, :role, :experience_years, :bio, :photo, :is_visible, :sort_order,
+            (:name, :slug, :role, :experience_years, :bio, :photo, :is_visible, :sort_order,
              datetime("now"), datetime("now"))
     ');
     $stmt->execute([
         ':name'             => $data['name'],
+        ':slug'             => $data['slug'],
         ':role'             => $data['role'],
         ':experience_years' => $data['experience_years'],
         ':bio'              => $data['bio']   ?? null,
@@ -87,6 +96,7 @@ function updateSpecialist(int $id, array $data): void
     $stmt = $pdo->prepare('
         UPDATE specialists SET
             name             = :name,
+            slug             = :slug,
             role             = :role,
             experience_years = :experience_years,
             bio              = :bio,
@@ -99,6 +109,7 @@ function updateSpecialist(int $id, array $data): void
     $stmt->execute([
         ':id'               => $id,
         ':name'             => $data['name'],
+        ':slug'             => $data['slug'],
         ':role'             => $data['role'],
         ':experience_years' => $data['experience_years'],
         ':bio'              => $data['bio']   ?? null,
@@ -122,7 +133,7 @@ function getSpecialistsByServiceId(int $serviceId): array
 {
     $pdo = getDB();
     $stmt = $pdo->prepare('
-        SELECT s.id, s.name, s.role, s.experience_years, s.bio, s.photo
+        SELECT s.id, s.name, s.slug, s.role, s.experience_years, s.bio, s.photo
         FROM specialists s
         INNER JOIN service_specialists ss ON ss.specialist_id = s.id
         WHERE ss.service_id = :sid AND s.is_visible = 1
@@ -186,5 +197,66 @@ function setServiceSpecialists(int $serviceId, array $specialistIds): void
     } catch (\Throwable $e) {
         $pdo->rollBack();
         throw $e;
+    }
+}
+
+/**
+ * Возвращает видимые услуги, которые проводит мастер.
+ */
+function getServicesBySpecialistId(int $specialistId): array
+{
+    $pdo = getDB();
+    $stmt = $pdo->prepare('
+        SELECT s.id, s.title, s.slug, s.category, s.price_from, s.duration_min,
+               s.description, s.image
+        FROM services s
+        INNER JOIN service_specialists ss ON ss.service_id = s.id
+        WHERE ss.specialist_id = :pid AND s.is_visible = 1
+        ORDER BY s.sort_order ASC, s.id ASC
+    ');
+    $stmt->execute([':pid' => $specialistId]);
+    return $stmt->fetchAll();
+}
+
+/**
+ * Генератор slug из имени мастера. Транслит кириллицы + дефисы.
+ */
+function generateSpecialistSlug(string $name): string
+{
+    $map = [
+        'а'=>'a','б'=>'b','в'=>'v','г'=>'g','д'=>'d','е'=>'e','ё'=>'yo','ж'=>'zh',
+        'з'=>'z','и'=>'i','й'=>'y','к'=>'k','л'=>'l','м'=>'m','н'=>'n','о'=>'o',
+        'п'=>'p','р'=>'r','с'=>'s','т'=>'t','у'=>'u','ф'=>'f','х'=>'h','ц'=>'c',
+        'ч'=>'ch','ш'=>'sh','щ'=>'sch','ъ'=>'','ы'=>'y','ь'=>'','э'=>'e','ю'=>'yu','я'=>'ya',
+    ];
+    $slug = mb_strtolower(trim($name));
+    $slug = strtr($slug, $map);
+    $slug = preg_replace('~[^a-z0-9]+~', '-', $slug);
+    $slug = trim($slug, '-');
+    return $slug === '' ? 'specialist' : $slug;
+}
+
+/**
+ * Гарантирует уникальность slug: если уже занят — добавляет -2, -3 и т.д.
+ */
+function makeUniqueSpecialistSlug(string $base, ?int $excludeId = null): string
+{
+    $pdo = getDB();
+    $slug = $base;
+    $suffix = 2;
+
+    while (true) {
+        if ($excludeId === null) {
+            $stmt = $pdo->prepare('SELECT COUNT(*) FROM specialists WHERE slug = :slug');
+            $stmt->execute([':slug' => $slug]);
+        } else {
+            $stmt = $pdo->prepare('SELECT COUNT(*) FROM specialists WHERE slug = :slug AND id != :id');
+            $stmt->execute([':slug' => $slug, ':id' => $excludeId]);
+        }
+        if ((int)$stmt->fetchColumn() === 0) {
+            return $slug;
+        }
+        $slug = $base . '-' . $suffix;
+        $suffix++;
     }
 }

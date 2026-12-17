@@ -46,8 +46,13 @@ if ($rawAction === 'create') {
         }
 
         if (empty($errors)) {
+            $name     = trim($_POST['name']);
+            $slugBase = generateSpecialistSlug($name);
+            $slug     = makeUniqueSpecialistSlug($slugBase);
+
             $data = [
-                'name'             => trim($_POST['name']),
+                'name'             => $name,
+                'slug'             => $slug,
                 'role'             => trim($_POST['role']),
                 'experience_years' => (int)$_POST['experience_years'],
                 'bio'              => trim($_POST['bio'] ?? '') !== '' ? trim($_POST['bio']) : null,
@@ -65,7 +70,7 @@ if ($rawAction === 'create') {
                 }
             }
 
-            setFlash('success', 'Мастер «' . $data['name'] . '» добавлен');
+            setFlash('success', 'Мастер «' . $name . '» добавлен');
             redirectTo('admin/specialists');
         }
 
@@ -118,11 +123,14 @@ if ($rawAction === 'edit') {
                 }
             }
 
-            $name = trim($_POST['name']);
-            $bio  = trim($_POST['bio'] ?? '');
+            $name     = trim($_POST['name']);
+            $bio      = trim($_POST['bio'] ?? '');
+            $slugBase = generateSpecialistSlug($name);
+            $slug     = makeUniqueSpecialistSlug($slugBase, $specialistId);
 
             updateSpecialist($specialistId, [
                 'name'             => $name,
+                'slug'             => $slug,
                 'role'             => trim($_POST['role']),
                 'experience_years' => (int)$_POST['experience_years'],
                 'bio'              => $bio !== '' ? $bio : null,
