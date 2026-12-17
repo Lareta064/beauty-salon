@@ -97,6 +97,38 @@ include ROOT . 'templates/partials/header.tpl';
 	</section>
 	<?php endif; ?>
 
+	<?php if (!empty($popularSpecialists)): ?>
+	<section class="section our-specialists" aria-labelledby="team-title">
+		<div class="container">
+			<div class="section__header">
+				<h2 class="section__title" id="team-title">Наша команда</h2>
+				<a href="<?= HOST ?>specialists" class="btn btn--link">Все врачи →</a>
+			</div>
+
+			<div class="card-grid card-grid--4">
+				<?php
+				$teamPlaceholders = ['placeholder--sand', 'placeholder--wheat', 'placeholder--cream', 'placeholder--bronze'];
+				foreach ($popularSpecialists as $i => $sp):
+					$photo       = $sp['photo'] ?? null;
+					$placeholder = $teamPlaceholders[$i % count($teamPlaceholders)];
+				?>
+					<article class="specialist-card">
+						<div class="specialist-card__photo<?= $photo ? '' : ' ' . $placeholder ?>"
+						     role="img" aria-label="Фото <?= e($sp['name']) ?>"
+						     <?= $photo ? 'style="background-image:url(' . HOST . 'uploads/specialists/' . e($photo) . ');background-size:cover;background-position:center;"' : '' ?>></div>
+						<div class="specialist-card__body">
+							<div class="specialist-card__role"><?= e($sp['role']) ?></div>
+							<h3 class="specialist-card__name"><?= e($sp['name']) ?></h3>
+							<div class="specialist-card__experience">Опыт — <?= (int)$sp['experience_years'] ?> лет</div>
+							<button class="btn btn--secondary btn--sm specialist-card__cta" data-modal-open="booking-modal">Записаться</button>
+						</div>
+					</article>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</section>
+	<?php endif; ?>
+
 	<section class="section about-clinic bg-secondary" id="about" aria-labelledby="about-title">
 		<div class="container">
 			<div class="about-block">

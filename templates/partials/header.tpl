@@ -39,6 +39,7 @@ $useSwiper       = $useSwiper       ?? false;
 					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
 				</button>
 				<a href="<?= HOST ?>services" class="site-nav__link"<?= $activeNav === 'services' ? ' aria-current="page"' : '' ?>>Услуги</a>
+				<a href="<?= HOST ?>specialists" class="site-nav__link"<?= $activeNav === 'specialists' ? ' aria-current="page"' : '' ?>>Врачи</a>
 				<a href="<?= HOST ?>#about" class="site-nav__link">О клинике</a>
 				<a href="<?= HOST ?>#promo" class="site-nav__link">Акции</a>
 				<a href="<?= HOST ?>#contacts" class="site-nav__link">Контакты</a>

@@ -17,6 +17,7 @@
 			<div class="site-footer__col">
 				<div class="site-footer__title">Клиника</div>
 				<a href="<?= HOST ?>#about" class="site-footer__link">О клинике</a>
+				<a href="<?= HOST ?>specialists" class="site-footer__link">Врачи</a>
 				<a href="<?= HOST ?>#promo" class="site-footer__link">Акции</a>
 			</div>
 			<div class="site-footer__col">

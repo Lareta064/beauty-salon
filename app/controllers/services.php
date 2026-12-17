@@ -9,6 +9,7 @@
  */
 
 require ROOT . 'app/models/service.php';
+require ROOT . 'app/models/specialist.php';
 
 $slug = $segments[1] ?? null;
 
@@ -29,9 +30,10 @@ $service = getServiceBySlug($slug);
 requireFound($service);
 
 renderTemplate('pages/services/show.tpl', [
-    'service'         => $service,
-    'services'        => getVisibleServices(),
-    'pageTitle'       => $service['title'] . ' — LUMINA',
-    'pageDescription' => mb_substr(trim((string)$service['description']), 0, 160),
-    'activeNav'       => 'services',
+    'service'            => $service,
+    'services'           => getVisibleServices(),
+    'serviceSpecialists' => getSpecialistsByServiceId((int)$service['id']),
+    'pageTitle'          => $service['title'] . ' — LUMINA',
+    'pageDescription'    => mb_substr(trim((string)$service['description']), 0, 160),
+    'activeNav'          => 'services',
 ]);

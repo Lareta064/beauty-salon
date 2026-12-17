@@ -4,11 +4,12 @@ $segments = parseRoute();
 $module   = $segments[0] ?? '/';
 
 $routes = [
-    '/'        => ROOT . 'app/controllers/home.php',
-    'services' => ROOT . 'app/controllers/services.php',
-    'booking'  => ROOT . 'app/controllers/booking.php',
-    'admin'    => ROOT . 'app/controllers/admin/_router.php',
-    '404'      => ROOT . 'app/controllers/not-found.php',
+    '/'           => ROOT . 'app/controllers/home.php',
+    'services'    => ROOT . 'app/controllers/services.php',
+    'specialists' => ROOT . 'app/controllers/specialists.php',
+    'booking'     => ROOT . 'app/controllers/booking.php',
+    'admin'       => ROOT . 'app/controllers/admin/_router.php',
+    '404'         => ROOT . 'app/controllers/not-found.php',
 ];
 
 if (isset($routes[$module]) && file_exists($routes[$module])) {
