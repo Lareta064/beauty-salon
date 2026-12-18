@@ -37,6 +37,7 @@ match ($adminSection) {
     'specializations' => require ROOT . 'app/controllers/admin/specializations.php',
     'categories'      => require ROOT . 'app/controllers/admin/categories.php',
     'bookings'        => require ROOT . 'app/controllers/admin/bookings.php',
+    'inquiries'       => require ROOT . 'app/controllers/admin/inquiries.php',
     'dashboard'       => require ROOT . 'app/controllers/admin/dashboard.php',
     default           => (function () {
         http_response_code(404);

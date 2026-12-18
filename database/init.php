@@ -57,6 +57,7 @@ $specialistsCount             = (int)$pdo->query('SELECT COUNT(*) FROM specialis
 $serviceSpecialistLinks       = (int)$pdo->query('SELECT COUNT(*) FROM service_specialists')->fetchColumn();
 $specializationsCount         = (int)$pdo->query('SELECT COUNT(*) FROM specializations')->fetchColumn();
 $specialistSpecializationLinks = (int)$pdo->query('SELECT COUNT(*) FROM specialist_specializations')->fetchColumn();
+$inquiriesCount               = (int)$pdo->query('SELECT COUNT(*) FROM inquiries')->fetchColumn();
 
 echo "\nИтог:\n";
 echo "  service_categories:          {$categoriesCount} записей\n";
@@ -66,4 +67,5 @@ echo "  specialists:                 {$specialistsCount} записей\n";
 echo "  service_specialists:         {$serviceSpecialistLinks} связей\n";
 echo "  specializations:             {$specializationsCount} записей\n";
 echo "  specialist_specializations:  {$specialistSpecializationLinks} связей\n";
+echo "  inquiries:                   {$inquiriesCount} записей\n";
 echo "\nГотово. БД: {$dbPath}\n";

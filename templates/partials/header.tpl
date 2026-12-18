@@ -42,7 +42,7 @@ $useSwiper       = $useSwiper       ?? false;
 				<a href="<?= HOST ?>specialists" class="site-nav__link"<?= $activeNav === 'specialists' ? ' aria-current="page"' : '' ?>>Врачи</a>
 				<a href="<?= HOST ?>#about" class="site-nav__link">О клинике</a>
 				<a href="<?= HOST ?>#promo" class="site-nav__link">Акции</a>
-				<a href="<?= HOST ?>#contacts" class="site-nav__link">Контакты</a>
+				<a href="<?= HOST ?>contacts" class="site-nav__link"<?= $activeNav === 'contacts' ? ' aria-current="page"' : '' ?>>Контакты</a>
 				<div class="site-nav__footer">
 					<a href="tel:+74951234567" class="site-nav__phone">+7 (495) 123-45-67</a>
 					<span class="site-nav__hours">Ежедневно 09:00–21:00</span>

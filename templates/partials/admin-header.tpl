@@ -39,6 +39,10 @@ $topbarSubtitle = $topbarSubtitle ?? '';
 				<svg class="admin-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
 				Записи
 			</a>
+			<a href="<?= HOST ?>admin/inquiries" class="admin-nav__link"<?= $activeNav === 'inquiries' ? ' aria-current="page"' : '' ?>>
+				<svg class="admin-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H5.17L4 17.17V4z"/><path d="M8 9h8M8 12h6"/></svg>
+				Обращения
+			</a>
 			<a href="<?= HOST ?>admin/services" class="admin-nav__link"<?= $activeNav === 'services' ? ' aria-current="page"' : '' ?>>
 				<svg class="admin-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
 				Услуги

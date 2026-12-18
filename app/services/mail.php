@@ -50,3 +50,40 @@ function sendBookingNotification(array $booking, ?array $service): bool
 
     return true;
 }
+
+/**
+ * Отправляет уведомление администратору о новом обращении через /contacts.
+ */
+function sendInquiryNotification(array $inquiry): bool
+{
+    $to      = ADMIN_EMAIL;
+    $subject = '=?UTF-8?B?' . base64_encode('Новое обращение с сайта LUMINA') . '?=';
+
+    $subjectLine = trim((string)($inquiry['subject'] ?? ''));
+    if ($subjectLine === '') {
+        $subjectLine = '— без темы —';
+    }
+    $createdAt = $inquiry['created_at'] ?? date('Y-m-d H:i:s');
+
+    $body  = "Новое обращение через форму на сайте LUMINA\n";
+    $body .= str_repeat('=', 40) . "\n\n";
+    $body .= "Имя:     " . $inquiry['name'] . "\n";
+    $body .= "Email:   " . $inquiry['email'] . "\n";
+    $body .= "Тема:    " . $subjectLine . "\n";
+    $body .= "Создано: " . $createdAt . "\n";
+    $body .= "\nСообщение:\n" . $inquiry['message'] . "\n";
+    $body .= "\n" . str_repeat('-', 40) . "\n";
+    $body .= "Открыть в админке: " . HOST . "admin/inquiries\n";
+
+    $headers  = 'From: LUMINA <no-reply@' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . ">\r\n";
+    $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    $headers .= "MIME-Version: 1.0\r\n";
+
+    $sent = @mail($to, $subject, $body, $headers);
+
+    if (!$sent) {
+        logEmail($to, 'Новое обращение с сайта LUMINA', $body, $headers);
+    }
+
+    return true;
+}

@@ -7,6 +7,7 @@ $routes = [
     '/'           => ROOT . 'app/controllers/home.php',
     'services'    => ROOT . 'app/controllers/services.php',
     'specialists' => ROOT . 'app/controllers/specialists.php',
+    'contacts'    => ROOT . 'app/controllers/contacts.php',
     'booking'     => ROOT . 'app/controllers/booking.php',
     'admin'       => ROOT . 'app/controllers/admin/_router.php',
     '404'         => ROOT . 'app/controllers/not-found.php',

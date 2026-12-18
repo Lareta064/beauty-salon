@@ -429,7 +429,15 @@
 	background-color: var(--color-accent-primary);
 	border-radius: 50%;
 }
-
+.contacts-form-section__row{
+	display: flex;
+	column-gap: var(--space-8);
+}
+.contacts-form-section__row .cf-block{
+	flex-grow: 1;
+	max-width: 600px;
+	margin-left: auto;
+}
 .stats {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
