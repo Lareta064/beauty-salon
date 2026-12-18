@@ -375,6 +375,25 @@
 					</div>
 				</div>
 
+				<h3 class="ds-sub-title">Leaf — ботаническая зелень</h3>
+				<div class="ds-grid">
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#EEF2EC"></div>
+						<div class="ds-color__name">leaf / bg</div>
+						<div class="ds-color__value">#EEF2EC</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#4A6B53"></div>
+						<div class="ds-color__name">leaf / accent</div>
+						<div class="ds-color__value">#4A6B53</div>
+					</div>
+					<div class="ds-color">
+						<div class="ds-color__swatch" style="background:#3A4D39"></div>
+						<div class="ds-color__name">leaf / dark</div>
+						<div class="ds-color__value">#3A4D39</div>
+					</div>
+				</div>
+
 				<h3 class="ds-sub-title">Secondary accent — шоколад</h3>
 				<div class="ds-grid">
 					<div class="ds-color">
@@ -774,7 +793,7 @@
 				<div class="ds-section__kicker">Общие элементы</div>
 				<h2 class="ds-section__title">Кнопки</h2>
 				<p class="ds-section__lead">Primary — pill-кнопка цвета латуни. Secondary — белая с границей. Ghost —
-					без фона. Danger для деструктивных действий.</p>
+					без фона. Danger для деструктивных действий. Gold / Rose / Sage — расширенная CTA-палитра.</p>
 
 				<h3 class="ds-sub-title">Типы</h3>
 				<div class="ds-row">
@@ -783,6 +802,13 @@
 					<button class="btn btn--ghost">Отмена</button>
 					<button class="btn btn--danger">Удалить запись</button>
 					<a href="#" class="btn btn--link">Все услуги →</a>
+				</div>
+
+				<h3 class="ds-sub-title">Дополнительная CTA-палитра</h3>
+				<div class="ds-row">
+					<button class="btn btn--gold">Активировать акцию</button>
+					<button class="btn btn--rose">Подробнее мягко</button>
+					<button class="btn btn--sage">Записаться</button>
 				</div>
 
 				<h3 class="ds-sub-title">Размеры</h3>
@@ -1094,6 +1120,15 @@
 					<span class="chip chip--soft">Биоревитализация</span>
 					<span class="chip chip--soft">Филлеры</span>
 					<span class="chip chip--soft chip--interactive">Мезотерапия</span>
+				</div>
+
+				<p class="ds-note">Вариант <code>chip--leaf</code> с ботанической зелёной заливкой — для карточек
+					мастера и услуг wellness-направления, где нужен свежий природный акцент:</p>
+				<div class="ds-row"
+					style="padding: var(--space-4); background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-light); border-radius: var(--radius-card)">
+					<span class="chip chip--leaf">Инъекционные методики</span>
+					<span class="chip chip--leaf">Anti-age</span>
+					<span class="chip chip--leaf chip--interactive">Пилинги</span>
 				</div>
 
 				<h3 class="ds-sub-title">Counter badge</h3>
@@ -1943,7 +1978,7 @@
 									<div class="specialist-card__role">Косметолог</div>
 									<h4 class="specialist-card__name">Елена Воронцова</h4>
 									<div class="specialist-card__experience">Опыт — 12 лет</div>
-									<button class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+									<button class="btn btn--sage btn--sm specialist-card__cta">Записаться</button>
 								</div>
 							</article>
 							<article class="specialist-card">
@@ -1953,7 +1988,7 @@
 									<div class="specialist-card__role">Врач-дерматолог</div>
 									<h4 class="specialist-card__name">Мария Крылова</h4>
 									<div class="specialist-card__experience">Опыт — 8 лет</div>
-									<button class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+									<button class="btn btn--sage btn--sm specialist-card__cta">Записаться</button>
 								</div>
 							</article>
 						</div>
@@ -2062,10 +2097,10 @@
 							<h3 class="specialist-card__name">Елена Воронцова</h3>
 							<div class="specialist-card__experience">Опыт — 12 лет</div>
 							<div class="specialist-card__tags">
-								<span class="chip">Ботокс</span>
-								<span class="chip">Филлеры</span>
+								<span class="chip chip--leaf">Ботокс</span>
+								<span class="chip chip--leaf">Филлеры</span>
 							</div>
-							<button class="btn btn--primary btn--sm specialist-card__cta">Записаться</button>
+							<button class="btn btn--sage btn--sm specialist-card__cta">Записаться</button>
 						</div>
 					</article>
 					<article class="specialist-card">
@@ -2076,10 +2111,10 @@
 							<h3 class="specialist-card__name">Мария Крылова</h3>
 							<div class="specialist-card__experience">Опыт — 8 лет</div>
 							<div class="specialist-card__tags">
-								<span class="chip">Пилинг</span>
-								<span class="chip">Акне</span>
+								<span class="chip chip--leaf">Пилинг</span>
+								<span class="chip chip--leaf">Акне</span>
 							</div>
-							<button class="btn btn--primary btn--sm specialist-card__cta">Записаться</button>
+							<button class="btn btn--sage btn--sm specialist-card__cta">Записаться</button>
 						</div>
 					</article>
 					<article class="specialist-card">
@@ -2090,9 +2125,9 @@
 							<h3 class="specialist-card__name">Ольга Снегирёва</h3>
 							<div class="specialist-card__experience">Опыт — 6 лет</div>
 							<div class="specialist-card__tags">
-								<span class="chip">Массаж лица</span>
+								<span class="chip chip--leaf">Массаж лица</span>
 							</div>
-							<button class="btn btn--primary btn--sm specialist-card__cta">Записаться</button>
+							<button class="btn btn--sage btn--sm specialist-card__cta">Записаться</button>
 						</div>
 					</article>
 					<article class="specialist-card">
@@ -2103,10 +2138,10 @@
 							<h3 class="specialist-card__name">Анна Петрова</h3>
 							<div class="specialist-card__experience">Опыт — 10 лет</div>
 							<div class="specialist-card__tags">
-								<span class="chip">Волосы</span>
-								<span class="chip">Кожа головы</span>
+								<span class="chip chip--leaf">Волосы</span>
+								<span class="chip chip--leaf">Кожа головы</span>
 							</div>
-							<button class="btn btn--primary btn--sm specialist-card__cta">Записаться</button>
+							<button class="btn btn--sage btn--sm specialist-card__cta">Записаться</button>
 						</div>
 					</article>
 				</div>
@@ -2184,7 +2219,7 @@
 							<div class="specialist-card__role">Косметолог</div>
 							<h3 class="specialist-card__name">Елена Воронцова</h3>
 							<div class="specialist-card__experience">12 лет</div><button
-								class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+								class="btn btn--sage btn--sm specialist-card__cta">Записаться</button>
 						</div>
 					</article>
 					<article class="specialist-card">
@@ -2194,7 +2229,7 @@
 							<div class="specialist-card__role">Дерматолог</div>
 							<h3 class="specialist-card__name">Мария Крылова</h3>
 							<div class="specialist-card__experience">8 лет</div><button
-								class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+								class="btn btn--sage btn--sm specialist-card__cta">Записаться</button>
 						</div>
 					</article>
 					<article class="specialist-card">
@@ -2204,7 +2239,7 @@
 							<div class="specialist-card__role">Эстетист</div>
 							<h3 class="specialist-card__name">Ольга Снегирёва</h3>
 							<div class="specialist-card__experience">6 лет</div><button
-								class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+								class="btn btn--sage btn--sm specialist-card__cta">Записаться</button>
 						</div>
 					</article>
 					<article class="specialist-card">
@@ -2214,7 +2249,7 @@
 							<div class="specialist-card__role">Трихолог</div>
 							<h3 class="specialist-card__name">Анна Петрова</h3>
 							<div class="specialist-card__experience">10 лет</div><button
-								class="btn btn--secondary btn--sm specialist-card__cta">Записаться</button>
+								class="btn btn--sage btn--sm specialist-card__cta">Записаться</button>
 						</div>
 					</article>
 				</div>

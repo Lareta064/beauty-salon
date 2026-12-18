@@ -22,6 +22,11 @@ include ROOT . 'templates/partials/admin-header.tpl';
 					<span class="stat-card__value"><?= (int)$bookingsCount ?></span>
 					<a href="<?= HOST ?>admin/bookings" class="stat-card__delta">Все заявки →</a>
 				</div>
+				<div class="stat-card">
+					<span class="stat-card__label">Новых заявок <span class="badge badge--warning">new</span></span>
+					<span class="stat-card__value" style="color: var(--color-accent-gold)"><?= (int)$newBookingsCount ?></span>
+					<a href="<?= HOST ?>admin/bookings?status=new" class="stat-card__delta">Открыть →</a>
+				</div>
 			</div>
 
 <?php include ROOT . 'templates/partials/admin-footer.tpl'; ?>

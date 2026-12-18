@@ -112,3 +112,21 @@
   File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\core\error-logger.php:16
   Method: GET /specialists
 
+[2026-12-18 11:52:10] [Exception] SQLSTATE[HY000]: General error: 1 no such column: s.category 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\models\specialist.php:209
+  Method: GET /specialists/elena-voroncova
+  Trace:
+  #0 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\models\specialist.php(209): PDO->prepare('\n        SELECT s.id, s.title, s.slug, s.category, s.price_from, s.duration_min,\n               s.description, s.image\n        FROM services s\n        INNER JOIN service_specialists ss ON ss.service_id = s.id\n        WHERE ss.specialist_id = :pid AND s.is_visible = 1\n        ORDER BY s.sort_order ASC, s.id ASC\n    ')
+  #1 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\controllers\specialists.php(38): getServicesBySpecialistId(1)
+  #2 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\config\routes.php(16): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\app\\controllers\\specialists.php')
+  #3 C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\index.php(15): require('C:\\Users\\laret\\Desktop\\PROJECTS\\Vibe-Code\\beauty-salon\\config\\routes.php')
+  #4 {main}
+
+[2026-12-18 15:06:32] [PHP Warning/Notice] mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\services\mail.php:45
+  Method: POST /booking
+
+[2026-12-18 20:51:49] [PHP Warning/Notice] mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\services\mail.php:45
+  Method: POST /booking
+

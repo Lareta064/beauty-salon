@@ -4,12 +4,24 @@
 -- Phase 2 — Specialists and service↔specialist links
 -- ============================================================================
 
+-- Service categories (справочник категорий)
+CREATE TABLE IF NOT EXISTS service_categories (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    name       TEXT    NOT NULL,
+    slug       TEXT    NOT NULL UNIQUE,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_service_categories_sort_order ON service_categories(sort_order);
+
 -- Services (процедуры салона)
 CREATE TABLE IF NOT EXISTS services (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     title        TEXT    NOT NULL,
     slug         TEXT    NOT NULL UNIQUE,
-    category     TEXT    NOT NULL DEFAULT '',
+    category_id  INTEGER NULL,
     price_from   INTEGER NOT NULL DEFAULT 0,
     duration_min INTEGER NOT NULL DEFAULT 0,
     description  TEXT    NOT NULL DEFAULT '',
@@ -17,11 +29,13 @@ CREATE TABLE IF NOT EXISTS services (
     is_visible   INTEGER NOT NULL DEFAULT 1,
     sort_order   INTEGER NOT NULL DEFAULT 0,
     created_at   TEXT    NOT NULL DEFAULT (datetime('now')),
-    updated_at   TEXT    NOT NULL DEFAULT (datetime('now'))
+    updated_at   TEXT    NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (category_id) REFERENCES service_categories(id) ON DELETE SET NULL
 );
 
-CREATE INDEX IF NOT EXISTS idx_services_is_visible ON services(is_visible);
-CREATE INDEX IF NOT EXISTS idx_services_sort_order ON services(sort_order);
+CREATE INDEX IF NOT EXISTS idx_services_is_visible  ON services(is_visible);
+CREATE INDEX IF NOT EXISTS idx_services_sort_order  ON services(sort_order);
+CREATE INDEX IF NOT EXISTS idx_services_category_id ON services(category_id);
 
 -- Bookings (заявки клиентов на запись)
 CREATE TABLE IF NOT EXISTS bookings (
@@ -30,11 +44,13 @@ CREATE TABLE IF NOT EXISTS bookings (
     phone      TEXT    NOT NULL,
     service_id INTEGER NULL,
     comment    TEXT    NULL,
+    status     TEXT    NOT NULL DEFAULT 'new',
     created_at TEXT    NOT NULL DEFAULT (datetime('now')),
     FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE SET NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_bookings_created_at ON bookings(created_at);
+CREATE INDEX IF NOT EXISTS idx_bookings_status ON bookings(status);
 
 -- Specialists (мастера / врачи клиники)
 CREATE TABLE IF NOT EXISTS specialists (
@@ -64,3 +80,26 @@ CREATE TABLE IF NOT EXISTS service_specialists (
 );
 
 CREATE INDEX IF NOT EXISTS idx_service_specialists_specialist ON service_specialists(specialist_id);
+
+-- Specializations (справочник специализаций мастеров)
+CREATE TABLE IF NOT EXISTS specializations (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    name       TEXT    NOT NULL,
+    slug       TEXT    NOT NULL UNIQUE,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_specializations_sort_order ON specializations(sort_order);
+
+-- Specialist ↔ Specialization (многие-ко-многим)
+CREATE TABLE IF NOT EXISTS specialist_specializations (
+    specialist_id     INTEGER NOT NULL,
+    specialization_id INTEGER NOT NULL,
+    PRIMARY KEY (specialist_id, specialization_id),
+    FOREIGN KEY (specialist_id)     REFERENCES specialists(id)     ON DELETE CASCADE,
+    FOREIGN KEY (specialization_id) REFERENCES specializations(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_specialist_specializations_specialization ON specialist_specializations(specialization_id);

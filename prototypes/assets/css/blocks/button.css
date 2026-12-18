@@ -110,6 +110,40 @@
 	background-color: #9b3e32;
 }
 
+/* Extra CTA palette */
+.btn--gold {
+	background-color: var(--color-accent-gold);
+	color: var(--color-text-inverse);
+	border-color: transparent;
+}
+
+.btn--gold:hover {
+	background-color: var(--color-accent-gold-hover);
+	color: var(--color-text-inverse);
+}
+
+.btn--rose {
+	background-color: var(--color-accent-rose);
+	color: var(--color-text-primary);
+	border-color: transparent;
+}
+
+.btn--rose:hover {
+	background-color: var(--color-accent-rose-hover);
+	color: var(--color-text-primary);
+}
+
+.btn--sage {
+	background-color: var(--color-accent-sage);
+	color: var(--color-text-inverse);
+	border-color: transparent;
+}
+
+.btn--sage:hover {
+	background-color: var(--color-accent-sage-hover);
+	color: var(--color-text-inverse);
+}
+
 .btn--link {
 	background-color: transparent;
 	color: var(--color-accent-primary);

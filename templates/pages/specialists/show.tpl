@@ -37,6 +37,14 @@ $photo  = $specialist['photo'] ?? null;
 					<?php endif; ?>
 					<h1 class="page-title page-title--plain"><?= e($name) ?></h1>
 
+					<?php if (!empty($specialistSpecializations)): ?>
+						<div class="specialist-card__tags">
+							<?php foreach ($specialistSpecializations as $spec): ?>
+								<span class="chip chip--leaf"><?= e($spec['name']) ?></span>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
+
 					<div class="service-info-card">
 						<div class="service-meta">
 							<?php if ($exp > 0): ?>

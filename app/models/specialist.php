@@ -207,10 +207,12 @@ function getServicesBySpecialistId(int $specialistId): array
 {
     $pdo = getDB();
     $stmt = $pdo->prepare('
-        SELECT s.id, s.title, s.slug, s.category, s.price_from, s.duration_min,
-               s.description, s.image
+        SELECT s.id, s.title, s.slug, s.category_id, s.price_from, s.duration_min,
+               s.description, s.image,
+               c.name AS category_name, c.slug AS category_slug
         FROM services s
         INNER JOIN service_specialists ss ON ss.service_id = s.id
+        LEFT JOIN service_categories c ON c.id = s.category_id
         WHERE ss.specialist_id = :pid AND s.is_visible = 1
         ORDER BY s.sort_order ASC, s.id ASC
     ');
@@ -221,6 +223,98 @@ function getServicesBySpecialistId(int $specialistId): array
 /**
  * Генератор slug из имени мастера. Транслит кириллицы + дефисы.
  */
+/**
+ * Возвращает специализации мастера.
+ */
+function getSpecializationsBySpecialistId(int $specialistId): array
+{
+    $pdo = getDB();
+    $stmt = $pdo->prepare('
+        SELECT sp.id, sp.name, sp.slug, sp.sort_order
+        FROM specializations sp
+        INNER JOIN specialist_specializations ss ON ss.specialization_id = sp.id
+        WHERE ss.specialist_id = :pid
+        ORDER BY sp.sort_order ASC, sp.id ASC
+    ');
+    $stmt->execute([':pid' => $specialistId]);
+    return $stmt->fetchAll();
+}
+
+/**
+ * Возвращает только id специализаций — для предзаполнения чекбоксов.
+ */
+function getSpecializationIdsBySpecialistId(int $specialistId): array
+{
+    $pdo = getDB();
+    $stmt = $pdo->prepare('
+        SELECT specialization_id FROM specialist_specializations WHERE specialist_id = :pid
+    ');
+    $stmt->execute([':pid' => $specialistId]);
+    return array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN));
+}
+
+/**
+ * Полностью переписывает связи мастера со специализациями атомарно.
+ * Несуществующие id тихо игнорируются.
+ */
+function setSpecialistSpecializations(int $specialistId, array $specializationIds): void
+{
+    $pdo = getDB();
+
+    $ids = array_values(array_unique(array_filter(
+        array_map('intval', $specializationIds),
+        static fn(int $id): bool => $id > 0
+    )));
+
+    $pdo->beginTransaction();
+    try {
+        $del = $pdo->prepare('DELETE FROM specialist_specializations WHERE specialist_id = :pid');
+        $del->execute([':pid' => $specialistId]);
+
+        if (!empty($ids)) {
+            $placeholders = implode(',', array_fill(0, count($ids), '?'));
+            $check = $pdo->prepare('SELECT id FROM specializations WHERE id IN (' . $placeholders . ')');
+            $check->execute($ids);
+            $existingIds = array_map('intval', $check->fetchAll(PDO::FETCH_COLUMN));
+
+            if (!empty($existingIds)) {
+                $ins = $pdo->prepare('
+                    INSERT INTO specialist_specializations (specialist_id, specialization_id)
+                    VALUES (:pid, :sid)
+                ');
+                foreach ($existingIds as $sid) {
+                    $ins->execute([':pid' => $specialistId, ':sid' => $sid]);
+                }
+            }
+        }
+
+        $pdo->commit();
+    } catch (\Throwable $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
+}
+
+/**
+ * Видимые мастера с опциональным фильтром по специализации.
+ */
+function getVisibleSpecialistsBySpecialization(?int $specializationId): array
+{
+    $pdo = getDB();
+    if ($specializationId === null) {
+        return getVisibleSpecialists();
+    }
+    $stmt = $pdo->prepare('
+        SELECT s.id, s.name, s.slug, s.role, s.experience_years, s.bio, s.photo, s.sort_order
+        FROM specialists s
+        INNER JOIN specialist_specializations ss ON ss.specialist_id = s.id
+        WHERE ss.specialization_id = :sid AND s.is_visible = 1
+        ORDER BY s.sort_order ASC, s.id ASC
+    ');
+    $stmt->execute([':sid' => $specializationId]);
+    return $stmt->fetchAll();
+}
+
 function generateSpecialistSlug(string $name): string
 {
     $map = [

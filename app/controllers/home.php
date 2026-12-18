@@ -6,16 +6,23 @@
 
 require ROOT . 'app/models/service.php';
 require ROOT . 'app/models/specialist.php';
+require ROOT . 'app/models/specialization.php';
 
 $popularServices    = getPopularServices(4);
 $popularSpecialists = getPopularSpecialists(4);
 $services           = getVisibleServices();
 
+$popularSpecialistsSpecsMap = [];
+foreach ($popularSpecialists as $sp) {
+    $popularSpecialistsSpecsMap[(int)$sp['id']] = getSpecializationsBySpecialistId((int)$sp['id']);
+}
+
 renderTemplate('pages/home.tpl', [
-    'popularServices'    => $popularServices,
-    'popularSpecialists' => $popularSpecialists,
-    'services'           => $services,
-    'pageTitle'          => 'LUMINA — Салон красоты и косметологии',
-    'pageDescription'    => 'LUMINA — салон красоты и косметологии в центре Москвы. Запись на процедуры онлайн, опытные врачи, премиальный сервис.',
-    'activeNav'          => 'home',
+    'popularServices'            => $popularServices,
+    'popularSpecialists'         => $popularSpecialists,
+    'popularSpecialistsSpecsMap' => $popularSpecialistsSpecsMap,
+    'services'                   => $services,
+    'pageTitle'                  => 'LUMINA — Салон красоты и косметологии',
+    'pageDescription'            => 'LUMINA — салон красоты и косметологии в центре Москвы. Запись на процедуры онлайн, опытные врачи, премиальный сервис.',
+    'activeNav'                  => 'home',
 ]);

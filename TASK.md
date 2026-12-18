@@ -1,90 +1,131 @@
 # Current Task
 
 ## Current phase
-Phase 2 — Мастера (специалисты)
+Phase 5 — Коллекция кнопок и статусы заявок
 
 ## Task
-Таск 2 — Публичный каталог мастеров + интеграция: страница `/specialists`, блок команды на главной (до 4 мастеров), блок «Мастера, которые делают эту процедуру» на странице услуги, ссылка «Врачи» в шапке и футере.
+Таск 2 — Статусы заявок: поле `status` в таблице `bookings` (new/handled/cancelled, default `'new'`) с миграцией через `init.php`; в админке таблица заявок получает колонку статуса с бейджем, табы-фильтр по статусу, POST-экшны «Обработать»/«Отменить» прямо из строки; на дашборде появляется отдельная плитка «Новых заявок».
 
 ## Scope
 
-### Контроллеры
-- [ ] `app/controllers/specialists.php` — GET `/specialists`. Подключает `app/models/specialist.php` и `app/models/service.php`. Передаёт в шаблон `$specialists = getVisibleSpecialists()`, `$services = getVisibleServices()` (для модалки). Устанавливает `$activeNav = 'specialists'`, `$pageTitle = 'Врачи и мастера — LUMINA'`, `$pageDescription` из прототипа.
-- [ ] `app/controllers/home.php` — **обновить**: `require app/models/specialist.php`; добавить `$popularSpecialists = getPopularSpecialists(4)` в renderTemplate.
-- [ ] `app/controllers/services.php` — **обновить**: в show-ветке `require app/models/specialist.php`; добавить `$serviceSpecialists = getSpecialistsByServiceId($service['id'])` в renderTemplate.
+### База данных
+- [ ] `database/schema.sql` — **обновить**: в таблице `bookings` добавить `status TEXT NOT NULL DEFAULT 'new'` + `idx_bookings_status`. Допустимые значения: `new`, `handled`, `cancelled` (на уровне приложения, не БД).
+- [ ] `database/seeds.sql` — изменений нет.
+- [ ] `database/init.php` — сводка не обязательна, можно опционально добавить разбивку по статусам.
 
-### Роутинг
-- [ ] `config/routes.php` — **обновить**: добавить `'specialists' => ROOT . 'app/controllers/specialists.php'` в массив маршрутов (между `services` и `booking`).
+### Модель
+- [ ] `app/models/booking.php` — **обновить**:
+  - `getAllBookings(?string $status = null): array` — опциональный фильтр по статусу; при `null` — все заявки
+  - `countBookings()` — уже есть; добавить `countBookingsByStatus(?string $status = null): int`
+  - `countNewBookings(): int` — шорткат для дашборда (эквивалент `countBookingsByStatus('new')`)
+  - `updateBookingStatus(int $id, string $status): void` — UPDATE по id
+  - `createBooking` — явно передавать `status = 'new'` в INSERT (или положиться на DEFAULT, но для надёжности INSERT со статусом)
 
-### Шаблоны — страницы
-- [ ] `templates/pages/specialists/list.tpl` — каталог мастеров. Структура: breadcrumbs, `.page-intro` с заголовком «Врачи и мастера», сетка `.card-grid .card-grid--3` с карточками `.specialist-card` (фото из `uploads/specialists/` или плейсхолдер, роль, имя, опыт, CTA «Записаться»). Пустое состояние — `.alert .alert--info` «Скоро здесь появится наша команда».
-- [ ] `templates/pages/home.tpl` — **обновить**: добавить `<section class="section our-specialists">` между «Популярными процедурами» и «О клинике». Внутри — `.section__header` с заголовком «Наша команда» и ссылкой «Все врачи →» на `/specialists`; `.card-grid .card-grid--4` с карточками из `$popularSpecialists`. Блок обёрнут в `<?php if (!empty($popularSpecialists)): ?>`.
-- [ ] `templates/pages/services/show.tpl` — **обновить**: добавить `<section class="section our-specialists">` после `.service-hero`. Внутри — `.section__header` с заголовком «Мастера, которые делают эту процедуру», `.card-grid .card-grid--3` с карточками из `$serviceSpecialists`. Блок обёрнут в `<?php if (!empty($serviceSpecialists)): ?>`.
+### Контроллер (админ)
+- [ ] `app/controllers/admin/bookings.php` — **обновить**:
+  - Константа `BOOKING_STATUSES = ['new', 'handled', 'cancelled']` в начале файла
+  - В list-ветке:
+    - `$statusParam = $_GET['status'] ?? null; $activeStatus = in_array($statusParam, BOOKING_STATUSES, true) ? $statusParam : null;`
+    - Подсчёт счётчиков: `all`, `new`, `handled`, `cancelled` через `countBookingsByStatus`
+    - `$bookings = getAllBookings($activeStatus);`
+    - В `renderTemplate`: `bookings`, `activeStatus`, `statusCounts`
+  - Новая ветка: если `$segments[2]` — numeric id и `$segments[3] === 'status'` и `isPost()`:
+    - `$id = requireNumericId($segments[2]);`
+    - `$booking = getBookingById($id);` (добавить эту функцию в модель, если её нет)
+    - `requireFound($booking);`
+    - `$newStatus = $_POST['status'] ?? '';`
+    - Если `!in_array($newStatus, BOOKING_STATUSES, true)` → `abort404()`
+    - `updateBookingStatus($id, $newStatus);`
+    - flash с клиентским именем: `setFlash('success', "Статус заявки «{$booking['name']}» обновлён на «{label}»");` где label — рус. название
+    - Редирект на `/admin/bookings` (с сохранением `?status=` если был)
+- [ ] `app/controllers/admin/dashboard.php` — **обновить**:
+  - Подключить `countNewBookings` (и/или `countBookingsByStatus`)
+  - Передать `newBookingsCount` в шаблон
 
-### Шаблоны — partials
-- [ ] `templates/partials/header.tpl` — **обновить**: добавить `<a href="<?= HOST ?>specialists" class="site-nav__link"...>Врачи</a>` после ссылки «Услуги»; подсвечивать при `$activeNav === 'specialists'`.
-- [ ] `templates/partials/footer.tpl` — **обновить**: в колонке «Клиника» добавить ссылку «Врачи» на `/specialists`.
+### Шаблоны admin
+- [ ] `templates/pages/admin/bookings/list.tpl` — **обновить**:
+  - Над таблицей — блок `.catalog-filters .tabs--pills` с 4 табами:
+    `Все (N) | Новые (N) | Обработаны (N) | Отменены (N)` — ссылки на `/admin/bookings`, `?status=new`, `?status=handled`, `?status=cancelled`
+    Активный таб подсвечен по совпадению с `$activeStatus`
+  - В `<thead>` добавить колонку «Статус» и «Действия»
+  - В `<tbody>`: для каждой заявки
+    - колонка «Статус» — `.badge` в зависимости от статуса:
+      - `new` → `.badge .badge--warning` «Новая»
+      - `handled` → `.badge .badge--success` «Обработана»
+      - `cancelled` → `.badge .badge--error` «Отменена»
+    - колонка «Действия» — POST-формы:
+      - при `new`: кнопка «Обработать» (POST status=handled) + кнопка «Отменить» (POST status=cancelled, с `confirm('Отменить заявку?')`)
+      - при `handled`: только «Отменить»
+      - при `cancelled`: кнопка «Вернуть в новые» (POST status=new)
+  - Пустое состояние (`$bookings === []`) обработать
+- [ ] `templates/pages/admin/dashboard.tpl` — **обновить**:
+  - Добавить 4-ю `.stat-card` «Новых заявок» со ссылкой на `/admin/bookings?status=new`
+  - Подсветить плитку золотистым акцентом (например, значение `.stat-card__value` со стилем `color: var(--color-accent-gold)` или `.badge--warning` рядом)
 
 ## Out of scope
 
-- Страница одного мастера `/specialists/{slug}` (биография, портфолио, привязанные услуги) — Phase 3
-- Фильтр по специализации в каталоге мастеров, теги специализаций как отдельная сущность — Phase 3
-- Поле «любимый мастер» в форме заявки (data-master-id на кнопке «Записаться» у карточки мастера) — Phase 3
-- Кастомный select в модалке заявки — Phase 3 (техдолг Phase 1)
-- Админка — ничего не трогаем (CRUD мастеров закрыт Task 1)
-- База данных — ничего не меняется
-- CSS/JS прототипа — не править. Класс `.specialist-card` уже в `assets/css/` с Phase 1
-- Статусы заявок, категории услуг, акции, отзывы — Средний тир (Phase 4+)
-- SEO-мета на каждую страницу — используем общие дефолты
-- Генерация 2x-версий фото
+- Публичка не меняется — `/booking` (POST) продолжает работать, добавится только дефолтный статус при сохранении
+- Валидатор формы заявки (`app/validators/booking.php`) не трогаем — статус задаёт сервер, не клиент
+- Email-уведомления клиенту о смене статуса — не делаем
+- Email-уведомления администратору (уже работают из Phase 1) — остаются как есть, без изменений
+- История изменений статуса (audit log, кто и когда поменял) — не делаем
+- Страница редактирования одной заявки — не нужна, статус меняется только из таблицы
+- Экспорт заявок в CSV/Excel — не делаем
+- Любые публичные страницы и роуты, кроме того что status попадает в `createBooking` при POST `/booking` — не трогаем
+- Кастомный select в модалке, cookie-баннер, страница контактов, форма обратной связи — Phase 6
+- Таск 1 (кнопки) — не трогаем, он закрыт
+- CSS и JS — не правим, вся разметка через существующие `.badge`, `.catalog-filters`, `.tabs--pills`, `.stat-card`
 
 ## Acceptance criteria
 
-### `/specialists`
-- [ ] HTTP 200, страница открывается
-- [ ] Отображены все мастера с `is_visible=1` (после init — 4 штуки)
-- [ ] У каждого видно фото (или цветной плейсхолдер), роль, имя, опыт, CTA «Записаться»
-- [ ] Клик по «Записаться» открывает ту же модалку заявки, что и везде
-- [ ] Скрытый мастер (`is_visible=0`) НЕ отображается
-- [ ] Breadcrumbs: Главная / Врачи
-- [ ] В шапке подсвечен пункт «Врачи»
-- [ ] При пустой БД мастеров — виден алерт «Скоро здесь появится…»
+### БД и миграция
+- [ ] `php database/init.php` создаёт обновлённую БД: `PRAGMA table_info(bookings)` показывает поле `status` с default `'new'`
+- [ ] Отправка заявки через публичную форму `/booking` сохраняет её со статусом `new` (проверить через SQLite)
 
-### Главная `/`
-- [ ] Между «Популярными процедурами» и «О клинике» появился блок «Наша команда»
-- [ ] Выведены до 4 мастеров с `is_visible=1` (сортировка по `sort_order`)
-- [ ] Есть ссылка «Все врачи →» на `/specialists`
-- [ ] Если в БД нет видимых мастеров — блок скрыт полностью
+### Админка — таблица заявок
+- [ ] `/admin/bookings` открывается, таблица содержит колонки «Дата / время», «Имя», «Телефон», «Услуга», «Комментарий», «Статус», «Действия»
+- [ ] У новой заявки виден бейдж `.badge--warning` «Новая»
+- [ ] Над таблицей видны табы `Все (N) | Новые (N) | Обработаны (N) | Отменены (N)`, активный подсвечен
+- [ ] Счётчики в табах совпадают с реальным кол-вом заявок по статусам
+- [ ] Клик по табу меняет URL на `?status={slug}` и показывает только эти заявки
+- [ ] `?status=bad` или некорректное значение → показывает все заявки, активный «Все» (не 404)
 
-### Страница услуги `/services/{slug}`
-- [ ] На `/services/biorevitalizaciya` (и других) под `.service-hero` виден блок «Мастера, которые делают эту процедуру»
-- [ ] Выведены только привязанные мастера (из `service_specialists`), причём только `is_visible=1`
-- [ ] Если к услуге нет привязок (или все привязанные скрыты) — блок скрыт полностью
-- [ ] Клик по «Записаться» на карточке мастера открывает модалку заявки с предзаполненной услугой (из существующей логики `data-service-id` на хедер-CTA — модалка откроется с текущей услугой)
+### Админка — экшны
+- [ ] В строке с `new` есть кнопки «Обработать» и «Отменить»
+- [ ] POST `/admin/bookings/{id}/status` со `status=handled` — заявка переходит в `handled`, бейдж меняется на `.badge--success` «Обработана», flash «Статус заявки «Иван» обновлён на «Обработана»», редирект сохраняет фильтр (например, оставался на `?status=new`)
+- [ ] POST со `status=cancelled` — заявка переходит в `cancelled`, бейдж `.badge--error`
+- [ ] В строке с `cancelled` видна только кнопка «Вернуть в новые»
+- [ ] POST с `status=bad` или несуществующим id → 404
+- [ ] Кнопка «Отменить» показывает `confirm()` перед POST
 
-### Навигация
-- [ ] В шапке между «Услуги» и «О клинике» появилась ссылка «Врачи» на `/specialists`
-- [ ] На `/specialists` пункт «Врачи» имеет `aria-current="page"`
-- [ ] В футере в колонке «Клиника» появилась ссылка «Врачи»
+### Админка — дашборд
+- [ ] `/admin` показывает 4 плитки: Услуг, Мастеров, Заявок всего, Новых заявок
+- [ ] «Новых заявок» корректно считает только заявки со статусом `new`
+- [ ] Ссылка в плитке ведёт на `/admin/bookings?status=new`
+- [ ] Плитка визуально выделена (золотистый акцент)
 
-### Ничего не сломано
-- [ ] `/`, `/services`, `/services/biorevitalizaciya`, `/booking` (POST) — работают как в Phase 1
-- [ ] Админка: `/admin`, `/admin/services`, `/admin/specialists`, `/admin/bookings`, вход/выход — без регрессий
-- [ ] Адаптив 320/768/1024/1440 — ничего не ломается
-- [ ] В браузере в консоли нет JS-ошибок
-- [ ] В логах PHP нет warnings/notices
+### Регрессии
+- [ ] `/`, `/services`, `/services?category=*`, `/services/{slug}`, `/specialists`, `/specialists?specialization=*`, `/specialists/{slug}`, `/booking` (POST) — работают как в Таск 1
+- [ ] `/admin`, `/admin/services`, `/admin/categories`, `/admin/specialists`, `/admin/specializations` — работают
+- [ ] В консоли браузера нет JS-ошибок, в логах PHP нет warnings
+- [ ] Адаптив 320/768/1024/1440 — табы и кнопки действий не ломаются
 
 ## Important rules
 
-- Следовать `docs/project-structure.md` и `docs/app/ARCHITECTURE.md` (слои, PRG-паттерн)
-- Следовать `docs/app/router.md`, `docs/app/templates.md`
+- Следовать `docs/project-structure.md`, `docs/app/ARCHITECTURE.md` (слои, PRG-паттерн)
 - Следовать `docs/specs/php.md`, `docs/specs/html.md`, `docs/specs/css.md`
-- Следовать `docs/security-rules.md`: все строки из БД и `$_POST`/`$_GET` в шаблонах — через `e()`, числа — через `(int)`
+- Следовать `docs/security-rules.md`: `e()` для строк, `(int)` для чисел, `requireNumericId()` для URL-id, whitelist для статуса
 - SQL **только** в `app/models/`. Логика не в шаблонах.
-- Разметку, классы и структуру брать **напрямую из прототипов** `prototypes/specialists.html` (каталог) и `prototypes/service.html` (блок `.our-specialists`)
-- CSS и JS **не править** — всё необходимое уже в `assets/` с Phase 1 (`.specialist-card`, `.our-specialists`, `.chip` — все классы готовы)
-- Фото мастера в `.specialist-card__photo` подставляется через `style="background-image:url(<?= HOST ?>uploads/specialists/<?= e($sp['photo']) ?>);background-size:cover;background-position:center;"` (как сделано для услуг в Phase 1); если `photo` пуст — fallback на `placeholder--sand` (или `placeholder--wheat`, `placeholder--cream` по индексу — на вкус)
-- У карточки мастера кнопка «Записаться» открывает общую модалку заявки — **без** `data-service-id` и **без** `data-master-id` (привязка мастера — Phase 3)
-- Блок команды на главной и блок на странице услуги — внутри `<?php if (!empty(...)): ?>`, пустых секций не оставляем
-- Не трогать файлы вне Scope (особенно админку и формы Phase 1)
-- Не менять БД, схему, модели — модели добавляет Task 1, здесь только читаем
+- Константа `BOOKING_STATUSES = ['new', 'handled', 'cancelled']` — единая точка истины для whitelist (в контроллере `admin/bookings.php`)
+- Все мутирующие действия — только POST (PRG), с `confirm()` для «Отменить»
+- Query-string в ссылках табов — через `http_build_query`
+- URL-паттерн действия: `POST /admin/bookings/{id}/status` с телом `status=handled|cancelled|new`
+- Невалидный `?status=` в list — сброс на «Все», не 404
+- Невалидный `status` в POST — `abort404()`
+- Миграция через `init.php` — пересоздание БД
+- Разметка табов — реюзаем `.catalog-filters .tabs--pills` (как на `/services`)
+- Разметка бейджей — реюзаем `.badge .badge--warning/--success/--error` (уже в `assets/css/blocks/badge.css`)
+- Разметка плитки на дашборде — реюзаем `.stat-card` (как для остальных плиток)
+- CSS и JS **не писать**
+- Таск 1 (кнопки) и файлы вне Scope — не трогать
+- `getBookingById(int $id): array|false` — добавить в модель, если её ещё нет

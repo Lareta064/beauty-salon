@@ -51,7 +51,7 @@ include ROOT . 'templates/partials/admin-header.tpl';
 										<?php endif; ?>
 									</td>
 									<td class="table__name"><?= e($service['title']) ?></td>
-									<td><?= e($service['category'] ?? '') ?></td>
+									<td><?= !empty($service['category_name']) ? e($service['category_name']) : '—' ?></td>
 									<td><?= (int)$service['duration_min'] ?> мин</td>
 									<td class="table__price"><?= formatPrice((int)$service['price_from']) ?></td>
 									<td>

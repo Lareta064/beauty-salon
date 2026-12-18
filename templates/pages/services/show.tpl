@@ -8,7 +8,7 @@
 include ROOT . 'templates/partials/header.tpl';
 
 $title       = (string)$service['title'];
-$category    = trim((string)($service['category'] ?? ''));
+$category    = trim((string)($service['category_name'] ?? ''));
 $priceFrom   = (int)$service['price_from'];
 $duration    = (int)$service['duration_min'];
 $description = trim((string)$service['description']);
@@ -80,6 +80,7 @@ $image       = $service['image'] ?? null;
 					$photo       = $sp['photo'] ?? null;
 					$placeholder = $svcTeamPlaceholders[$i % count($svcTeamPlaceholders)];
 				?>
+					<?php $specs = $serviceSpecialistsSpecsMap[(int)$sp['id']] ?? []; ?>
 					<article class="specialist-card">
 						<a href="<?= HOST ?>specialists/<?= e($sp['slug']) ?>" class="specialist-card__photo<?= $photo ? '' : ' ' . $placeholder ?>"
 						     aria-label="Подробнее про <?= e($sp['name']) ?>"
@@ -88,7 +89,14 @@ $image       = $service['image'] ?? null;
 							<div class="specialist-card__role"><?= e($sp['role']) ?></div>
 							<h3 class="specialist-card__name"><a class="service-card__title-link" href="<?= HOST ?>specialists/<?= e($sp['slug']) ?>"><?= e($sp['name']) ?></a></h3>
 							<div class="specialist-card__experience">Опыт — <?= (int)$sp['experience_years'] ?> лет</div>
-							<button class="btn btn--secondary btn--sm specialist-card__cta" data-modal-open="booking-modal" data-service-id="<?= (int)$service['id'] ?>">Записаться</button>
+							<?php if (!empty($specs)): ?>
+								<div class="specialist-card__tags">
+									<?php foreach ($specs as $spec): ?>
+										<span class="chip chip--leaf"><?= e($spec['name']) ?></span>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
+							<button class="btn btn--sage btn--sm specialist-card__cta" data-modal-open="booking-modal" data-service-id="<?= (int)$service['id'] ?>">Записаться</button>
 						</div>
 					</article>
 				<?php endforeach; ?>

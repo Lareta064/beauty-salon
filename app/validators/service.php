@@ -16,9 +16,16 @@ function validateServiceData(array $post): array
         $errors['title'] = 'Название слишком длинное (макс. 200 символов)';
     }
 
-    $category = trim($post['category'] ?? '');
-    if (mb_strlen($category) > 100) {
-        $errors['category'] = 'Название категории слишком длинное (макс. 100 символов)';
+    $categoryIdRaw = $post['category_id'] ?? '';
+    if ($categoryIdRaw !== '' && $categoryIdRaw !== null) {
+        if (!is_numeric($categoryIdRaw) || (int)$categoryIdRaw <= 0) {
+            $errors['category_id'] = 'Некорректная категория';
+        } else {
+            $category = getCategoryById((int)$categoryIdRaw);
+            if (!$category) {
+                $errors['category_id'] = 'Категория не найдена';
+            }
+        }
     }
 
     $priceFromRaw = $post['price_from'] ?? '';

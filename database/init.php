@@ -50,14 +50,20 @@ $pdo->exec($seeds);
 echo "Демо-данные загружены (seeds.sql)\n";
 
 // Небольшая сводка
-$servicesCount          = (int)$pdo->query('SELECT COUNT(*) FROM services')->fetchColumn();
-$bookingsCount          = (int)$pdo->query('SELECT COUNT(*) FROM bookings')->fetchColumn();
-$specialistsCount       = (int)$pdo->query('SELECT COUNT(*) FROM specialists')->fetchColumn();
-$serviceSpecialistLinks = (int)$pdo->query('SELECT COUNT(*) FROM service_specialists')->fetchColumn();
+$categoriesCount              = (int)$pdo->query('SELECT COUNT(*) FROM service_categories')->fetchColumn();
+$servicesCount                = (int)$pdo->query('SELECT COUNT(*) FROM services')->fetchColumn();
+$bookingsCount                = (int)$pdo->query('SELECT COUNT(*) FROM bookings')->fetchColumn();
+$specialistsCount             = (int)$pdo->query('SELECT COUNT(*) FROM specialists')->fetchColumn();
+$serviceSpecialistLinks       = (int)$pdo->query('SELECT COUNT(*) FROM service_specialists')->fetchColumn();
+$specializationsCount         = (int)$pdo->query('SELECT COUNT(*) FROM specializations')->fetchColumn();
+$specialistSpecializationLinks = (int)$pdo->query('SELECT COUNT(*) FROM specialist_specializations')->fetchColumn();
 
 echo "\nИтог:\n";
-echo "  services:            {$servicesCount} записей\n";
-echo "  bookings:             {$bookingsCount} записей\n";
-echo "  specialists:          {$specialistsCount} записей\n";
-echo "  service_specialists:  {$serviceSpecialistLinks} связей\n";
+echo "  service_categories:          {$categoriesCount} записей\n";
+echo "  services:                    {$servicesCount} записей\n";
+echo "  bookings:                    {$bookingsCount} записей\n";
+echo "  specialists:                 {$specialistsCount} записей\n";
+echo "  service_specialists:         {$serviceSpecialistLinks} связей\n";
+echo "  specializations:             {$specializationsCount} записей\n";
+echo "  specialist_specializations:  {$specialistSpecializationLinks} связей\n";
 echo "\nГотово. БД: {$dbPath}\n";

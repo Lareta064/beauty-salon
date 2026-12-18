@@ -51,7 +51,7 @@
 	   Colors — основная палитра (light theme)
 	---------------------------------------------------------------------- */
 	/* Background */
-	--color-bg-primary: #f6efe6;       /* кремово-молочный — основной фон */
+	--color-bg-primary: #F7F5F2а-5;       /* кремово-молочный — основной фон */
 	--color-bg-secondary: #ffffff;     /* белый — фон карточек */
 	--color-bg-tertiary: #ede3d4;      /* бежевая подложка под секции */
 
@@ -66,6 +66,19 @@
 	--color-accent-primary: #a8805a;
 	--color-accent-hover: #926d49;
 	--color-accent-light: #e8dbc8;     /* светлый тёплый пергамент */
+
+	/* Extra CTA palette (Phase 5) */
+	--color-accent-gold: #C88A3B;       /* янтарно-золотой */
+	--color-accent-gold-hover: #B07833;
+	--color-accent-rose: #FBE8E5;       /* мягкий пастельно-розовый */
+	--color-accent-rose-hover: #F4D6D1;
+	--color-accent-sage: #6B8A5A;       /* шалфейно-зелёный — комплемент к золотистому */
+	--color-accent-sage-hover: #5A7A4A;
+
+	/* Leaf — ботаническая зелёная подгруппа (чипы и акцентное имя мастера) */
+	--color-leaf-bg: #EEF2EC;           /* светло-зелёный фон чипа */
+	--color-leaf-dark: #3A4D39;         /* тёмно-зелёный текст чипа */
+	--color-leaf-accent: #4A6B53;       /* акцентная зелень имени мастера */
 
 	/* Secondary accent — тёмный шоколад (обложка/футер) */
 	--color-secondary-primary: #3b2a20;

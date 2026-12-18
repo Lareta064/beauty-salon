@@ -204,22 +204,24 @@
 	font-size: var(--text-lg);
 	color: var(--color-text-primary);
 	font-variant: lining-nums;
+	font-weight: 700;
 }
 
 .service-card__cta {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 40px;
-	height: 40px;
-	background-color: var(--color-accent-light);
-	color: var(--color-accent-primary);
+	width: 48px;
+	height: 48px;
+	background-color: var(--color-accent-sage);
+	color: var(--color-text-inverse);
 	border-radius: 50%;
+	font-size: var(--text-lg);
 	transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .service-card__cta:hover {
-	background-color: var(--color-accent-primary);
+	background-color: var(--color-accent-sage-hover);
 	color: var(--color-text-inverse);
 }
 
@@ -251,11 +253,13 @@
 	flex-direction: column;
 	gap: var(--space-2);
 	padding: var(--space-5);
+	flex-grow: 1;
 }
 
 .specialist-card__name {
 	font-family: var(--font-accent);
 	font-size: var(--text-lg);
+	font-weight: 600;
 	line-height: var(--lh-lg);
 	color: var(--color-text-primary);
 	margin: 0;
@@ -273,7 +277,7 @@
 	font-size: var(--text-sm);
 	color: var(--color-text-muted);
 }
-
+.specialist-card__bio{padding-bottom: var(--space-3)}
 .specialist-card__tags {
 	display: flex;
 	flex-wrap: wrap;
@@ -282,7 +286,7 @@
 }
 
 .specialist-card__cta {
-	margin-top: var(--space-3);
+	margin-top: auto;
 }
 
 /* Promo card / banner */

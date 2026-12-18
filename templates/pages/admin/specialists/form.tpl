@@ -107,6 +107,29 @@ include ROOT . 'templates/partials/admin-header.tpl';
 					<?php endif; ?>
 				</div>
 
+				<fieldset class="form-field">
+					<legend class="form-field__label">Специализации</legend>
+					<?php if (empty($allSpecializations)): ?>
+						<p class="form-field__hint">Сначала добавьте специализации в разделе <a href="<?= HOST ?>admin/specializations">«Специализации»</a>.</p>
+					<?php else: ?>
+						<div class="stack stack--tight">
+							<?php foreach ($allSpecializations as $sp): ?>
+								<?php
+								$spId      = (int)$sp['id'];
+								$isChecked = in_array($spId, $selectedSpecializationIds ?? [], true);
+								?>
+								<label class="checkbox">
+									<input class="checkbox__input" type="checkbox"
+									       name="specialization_ids[]" value="<?= $spId ?>"
+									       <?= $isChecked ? 'checked' : '' ?>>
+									<span class="checkbox__box"></span>
+									<span class="checkbox__label"><?= e($sp['name']) ?></span>
+								</label>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
+				</fieldset>
+
 				<label class="toggle">
 					<input class="toggle__input" type="checkbox" name="is_visible" value="1"<?= $valIsVisible ? ' checked' : '' ?>>
 					<span class="toggle__track"></span>

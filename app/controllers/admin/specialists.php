@@ -11,6 +11,7 @@
  */
 
 require ROOT . 'app/models/specialist.php';
+require ROOT . 'app/models/specialization.php';
 require ROOT . 'app/validators/specialist.php';
 require ROOT . 'app/services/image-upload.php';
 
@@ -70,22 +71,28 @@ if ($rawAction === 'create') {
                 }
             }
 
+            setSpecialistSpecializations($newId, $_POST['specialization_ids'] ?? []);
+
             setFlash('success', 'Мастер «' . $name . '» добавлен');
             redirectTo('admin/specialists');
         }
 
         renderTemplate('pages/admin/specialists/form.tpl', [
-            'specialist' => null,
-            'errors'     => $errors,
-            'input'      => $_POST,
+            'specialist'                 => null,
+            'errors'                     => $errors,
+            'input'                      => $_POST,
+            'allSpecializations'         => getAllSpecializations(),
+            'selectedSpecializationIds'  => array_map('intval', $_POST['specialization_ids'] ?? []),
         ]);
         return;
     }
 
     renderTemplate('pages/admin/specialists/form.tpl', [
-        'specialist' => null,
-        'errors'     => [],
-        'input'      => [],
+        'specialist'                 => null,
+        'errors'                     => [],
+        'input'                      => [],
+        'allSpecializations'         => getAllSpecializations(),
+        'selectedSpecializationIds'  => [],
     ]);
     return;
 }
@@ -139,22 +146,28 @@ if ($rawAction === 'edit') {
                 'sort_order'       => (int)($_POST['sort_order'] ?? 0),
             ]);
 
+            setSpecialistSpecializations($specialistId, $_POST['specialization_ids'] ?? []);
+
             setFlash('success', 'Мастер «' . $name . '» обновлён');
             redirectTo('admin/specialists');
         }
 
         renderTemplate('pages/admin/specialists/form.tpl', [
-            'specialist' => $specialist,
-            'errors'     => $errors,
-            'input'      => $_POST,
+            'specialist'                 => $specialist,
+            'errors'                     => $errors,
+            'input'                      => $_POST,
+            'allSpecializations'         => getAllSpecializations(),
+            'selectedSpecializationIds'  => array_map('intval', $_POST['specialization_ids'] ?? []),
         ]);
         return;
     }
 
     renderTemplate('pages/admin/specialists/form.tpl', [
-        'specialist' => $specialist,
-        'errors'     => [],
-        'input'      => [],
+        'specialist'                 => $specialist,
+        'errors'                     => [],
+        'input'                      => [],
+        'allSpecializations'         => getAllSpecializations(),
+        'selectedSpecializationIds'  => getSpecializationIdsBySpecialistId($specialistId),
     ]);
     return;
 }

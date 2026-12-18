@@ -143,6 +143,19 @@
 	border-color: transparent;
 }
 
+/* Leaf — светло-зелёный акцент для «ботанических» карточек (мастера, услуги wellness) */
+.chip--leaf {
+	background-color: var(--color-leaf-bg);
+	color: var(--color-leaf-dark);
+	border-color: transparent;
+}
+
+.chip--leaf.chip--interactive:hover {
+	background-color: #DDE6DA;
+	color: var(--color-leaf-dark);
+	border-color: transparent;
+}
+
 .chip__icon {
 	width: 14px;
 	height: 14px;

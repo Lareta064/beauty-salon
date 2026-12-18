@@ -12,7 +12,7 @@ $formAction = $isEdit
 // Значения полей: сначала берём из $input (POST после ошибки),
 // затем из $service (edit), затем пустые
 $valTitle       = $input['title']        ?? ($service['title']        ?? '');
-$valCategory    = $input['category']     ?? ($service['category']     ?? '');
+$valCategoryId  = $input['category_id']  ?? ($service['category_id']  ?? '');
 $valPriceFrom   = $input['price_from']   ?? ($service['price_from']   ?? '');
 $valDurationMin = $input['duration_min'] ?? ($service['duration_min'] ?? '');
 $valDescription = $input['description']  ?? ($service['description']  ?? '');
@@ -57,12 +57,15 @@ include ROOT . 'templates/partials/admin-header.tpl';
 				<div class="service-form-grid">
 					<div class="form-field">
 						<label class="form-field__label" for="sf-cat">Категория</label>
-						<input class="input<?= !empty($errors['category']) ? ' input--error' : '' ?>"
-						       id="sf-cat" type="text" name="category"
-						       value="<?= e((string)$valCategory) ?>"
-						       placeholder="Напр. Инъекции">
-						<?php if (!empty($errors['category'])): ?>
-							<span class="form-field__error"><?= e($errors['category']) ?></span>
+						<select class="select<?= !empty($errors['category_id']) ? ' input--error' : '' ?>"
+						        id="sf-cat" name="category_id">
+							<option value="">Без категории</option>
+							<?php foreach ($allCategories as $cat): ?>
+								<option value="<?= (int)$cat['id'] ?>"<?= (int)$valCategoryId === (int)$cat['id'] ? ' selected' : '' ?>><?= e($cat['name']) ?></option>
+							<?php endforeach; ?>
+						</select>
+						<?php if (!empty($errors['category_id'])): ?>
+							<span class="form-field__error"><?= e($errors['category_id']) ?></span>
 						<?php endif; ?>
 					</div>
 

@@ -12,6 +12,7 @@
 
 require ROOT . 'app/models/service.php';
 require ROOT . 'app/models/specialist.php';
+require ROOT . 'app/models/category.php';
 require ROOT . 'app/validators/service.php';
 require ROOT . 'app/services/image-upload.php';
 
@@ -48,14 +49,16 @@ if ($rawAction === 'create') {
         }
 
         if (empty($errors)) {
-            $title    = trim($_POST['title']);
-            $slugBase = generateServiceSlug($title);
-            $slug     = makeUniqueServiceSlug($slugBase);
+            $title         = trim($_POST['title']);
+            $slugBase      = generateServiceSlug($title);
+            $slug          = makeUniqueServiceSlug($slugBase);
+            $categoryIdRaw = $_POST['category_id'] ?? '';
+            $categoryId    = ($categoryIdRaw !== '' && is_numeric($categoryIdRaw)) ? (int)$categoryIdRaw : null;
 
             $data = [
                 'title'        => $title,
                 'slug'         => $slug,
-                'category'     => trim($_POST['category'] ?? ''),
+                'category_id'  => $categoryId,
                 'price_from'   => (int)$_POST['price_from'],
                 'duration_min' => (int)$_POST['duration_min'],
                 'description'  => trim($_POST['description'] ?? ''),
@@ -85,6 +88,7 @@ if ($rawAction === 'create') {
             'input'                 => $_POST,
             'allSpecialists'        => getAllSpecialists(),
             'selectedSpecialistIds' => array_map('intval', $_POST['specialist_ids'] ?? []),
+            'allCategories'         => getAllCategories(),
         ]);
         return;
     }
@@ -95,6 +99,7 @@ if ($rawAction === 'create') {
         'input'                 => [],
         'allSpecialists'        => getAllSpecialists(),
         'selectedSpecialistIds' => [],
+        'allCategories'         => getAllCategories(),
     ]);
     return;
 }
@@ -122,9 +127,11 @@ if ($rawAction === 'edit') {
         }
 
         if (empty($errors)) {
-            $title    = trim($_POST['title']);
-            $slugBase = generateServiceSlug($title);
-            $slug     = makeUniqueServiceSlug($slugBase, $serviceId);
+            $title         = trim($_POST['title']);
+            $slugBase      = generateServiceSlug($title);
+            $slug          = makeUniqueServiceSlug($slugBase, $serviceId);
+            $categoryIdRaw = $_POST['category_id'] ?? '';
+            $categoryId    = ($categoryIdRaw !== '' && is_numeric($categoryIdRaw)) ? (int)$categoryIdRaw : null;
 
             $newImage = $service['image']; // по умолчанию оставляем текущее фото
 
@@ -140,7 +147,7 @@ if ($rawAction === 'edit') {
             updateService($serviceId, [
                 'title'        => $title,
                 'slug'         => $slug,
-                'category'     => trim($_POST['category'] ?? ''),
+                'category_id'  => $categoryId,
                 'price_from'   => (int)$_POST['price_from'],
                 'duration_min' => (int)$_POST['duration_min'],
                 'description'  => trim($_POST['description'] ?? ''),
@@ -161,6 +168,7 @@ if ($rawAction === 'edit') {
             'input'                 => $_POST,
             'allSpecialists'        => getAllSpecialists(),
             'selectedSpecialistIds' => array_map('intval', $_POST['specialist_ids'] ?? []),
+            'allCategories'         => getAllCategories(),
         ]);
         return;
     }
@@ -171,6 +179,7 @@ if ($rawAction === 'edit') {
         'input'                 => [],
         'allSpecialists'        => getAllSpecialists(),
         'selectedSpecialistIds' => getSpecialistIdsByServiceId($serviceId),
+        'allCategories'         => getAllCategories(),
     ]);
     return;
 }
