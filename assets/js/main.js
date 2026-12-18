@@ -4,6 +4,7 @@ import { initAccordion } from './modules/accordion.js';
 import { initReviewsSlider } from './modules/reviews-slider.js';
 import { initMobileMenu } from './modules/mobile-menu.js';
 import { initBookingModal } from './modules/booking-modal.js';
+import { initCookieBanner } from './modules/cookie-banner.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initModal();
@@ -12,4 +13,5 @@ document.addEventListener('DOMContentLoaded', () => {
 	initReviewsSlider();
 	initMobileMenu();
 	initBookingModal();
+	initCookieBanner();
 });

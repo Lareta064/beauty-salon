@@ -431,12 +431,22 @@
 }
 .contacts-form-section__row{
 	display: flex;
+	flex-direction: column;
 	column-gap: var(--space-8);
 }
+
 .contacts-form-section__row .cf-block{
 	flex-grow: 1;
 	max-width: 600px;
-	margin-left: auto;
+	width: 100%;
+	flex-shrink:0;
+}
+.contacts-form-section__row  .page-intro {min-height: unset;}
+.contacts-form-section__row  .page-intro .lead{padding-top: 0;margin-top: 0;font-size: 14px;}
+@media(min-width: 1024px){
+	.contacts-form-section__row{ flex-direction: row;}
+    .contacts-form-section__row  .page-intro .lead{font-size: 16px;}
+	.contacts-form-section__row .cf-block{margin-left: auto;}
 }
 .stats {
 	display: grid;

@@ -74,7 +74,9 @@ $valConsent = !empty($inquiryInput['consent']);
 			<div class="contacts-form-section__row">	
 				<div class="page-intro">
 					<h2 class="section__title" id="feedback-title">Напишите нам</h2>
-					<p class="lead">Оставьте сообщение — ответим на email.</p>
+					<p class="lead">Задайте вопрос о процедурах, уточните стоимость или запишитесь на консультацию — мы с радостью поможем.</p>
+					<p class="lead">Отвечаем в день обращения в рабочие часы. Если напишете поздно вечером — получите ответ утром первым делом.</p>
+					<p class="lead">Если вам удобнее общаться голосом — просто позвоните или оставьте номер, и мы свяжемся с вами сами.</p>
 				</div>
 
 				<form class="stack cf-block" action="<?= HOST ?>contacts" method="post" novalidate>
@@ -100,18 +102,8 @@ $valConsent = !empty($inquiryInput['consent']);
 					</div>
 
 					<div class="form-field">
-						<label class="form-field__label" for="cf-subject">Тема</label>
-						<input class="input<?= !empty($inquiryErrors['subject']) ? ' input--error' : '' ?>"
-							id="cf-subject" type="text" name="subject" maxlength="200"
-							value="<?= e($valSubject) ?>" placeholder="О чём ваш вопрос?">
-						<?php if (!empty($inquiryErrors['subject'])): ?>
-							<span class="form-field__error"><?= e($inquiryErrors['subject']) ?></span>
-						<?php endif; ?>
-					</div>
-
-					<div class="form-field">
 						<label class="form-field__label" for="cf-message">Сообщение<span class="form-field__required">*</span></label>
-						<textarea class="input" id="cf-message" name="message" rows="6" maxlength="2000" required><?= e($valMessage) ?></textarea>
+						<textarea class="input" id="cf-message" name="message" maxlength="2000" required><?= e($valMessage) ?></textarea>
 						<?php if (!empty($inquiryErrors['message'])): ?>
 							<span class="form-field__error"><?= e($inquiryErrors['message']) ?></span>
 						<?php endif; ?>

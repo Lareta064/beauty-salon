@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Block: cookie-banner — фиксированный баннер согласия на cookies
+   ========================================================================== */
+
+.cookie-banner {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: var(--z-overlay);
+	background-color: var(--color-panel-bg);
+	color: var(--color-panel-text);
+	padding: var(--space-4) var(--space-5);
+	display: flex;
+	gap: var(--space-4);
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	box-shadow: var(--shadow-lg);
+}
+
+/* Атрибут hidden должен скрывать блок, несмотря на display:flex выше */
+.cookie-banner[hidden] {
+	display: none;
+}
+
+.cookie-banner__text {
+	color: var(--color-panel-text);
+	font-size: var(--text-sm);
+	line-height: var(--lh-sm);
+	opacity: 0.7;
+	flex: 1 1 auto;
+	margin: 0;
+}
+
+.cookie-banner__text a {
+	color: var(--color-accent-gold);
+	text-decoration: none;	
+	opacity: 1;
+}
+
+.cookie-banner__text a:hover {
+	color: var(--color-accent-gold-hover);
+}
+
+.cookie-banner__actions {
+	display: flex;
+	gap: var(--space-2);
+	flex: 0 0 auto;
+}
+
+@media (max-width: 480px) {
+	.cookie-banner {
+		flex-direction: column;
+		align-items: stretch;
+		text-align: left;
+	}
+
+	.cookie-banner__actions {
+		justify-content: stretch;
+	}
+
+	.cookie-banner__actions .btn {
+		width: 100%;
+	}
+}

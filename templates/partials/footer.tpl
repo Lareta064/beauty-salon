@@ -30,11 +30,22 @@
 		</div>
 		<div class="site-footer__bottom">
 			<span>© <?= (int)date('Y') ?> LUMINA. Все права защищены.</span>
+			<div class="footer-legal">
+				<a href="<?= HOST ?>policy" class="site-footer__link">Политика конфиденциальности</a>
+				<a href="<?= HOST ?>terms" class="site-footer__link">Пользовательское соглашение</a>
+			</div>
 		</div>
 	</div>
 </footer>
 
 <?php include ROOT . 'templates/partials/booking-modal.tpl'; ?>
+
+<div id="cookie-banner" class="cookie-banner" hidden>
+	<p class="cookie-banner__text">Мы используем cookies для улучшения работы сайта. Продолжая просмотр, вы соглашаетесь с нашей <a href="<?= HOST ?>policy">Политикой конфиденциальности</a>.</p>
+	<div class="cookie-banner__actions">
+		<button type="button" class="btn btn--primary btn--sm" data-cookie-accept>Согласен</button>
+	</div>
+</div>
 
 <script type="module" src="<?= HOST ?>assets/js/main.js"></script>
 </body>

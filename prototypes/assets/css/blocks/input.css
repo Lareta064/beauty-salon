@@ -85,6 +85,15 @@
 	border-color: var(--color-success);
 }
 
+/* .input applied to <textarea> — переопределение высоты и паддингов */
+textarea.input {
+	height: auto;
+	min-height: 80px;
+	padding: var(--space-3) var(--space-4);
+	line-height: var(--lh-base);
+	resize: vertical;
+}
+
 /* Textarea */
 .textarea {
 	min-height: 120px;
