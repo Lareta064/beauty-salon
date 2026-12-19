@@ -60,6 +60,7 @@ $badgeClass = [
 								<th scope="col">Имя</th>
 								<th scope="col">Телефон</th>
 								<th scope="col">Услуга</th>
+								<th scope="col">Мастер</th>
 								<th scope="col">Комментарий</th>
 								<th scope="col">Статус</th>
 								<th scope="col" class="text-right">Действия</th>
@@ -80,6 +81,13 @@ $badgeClass = [
 									<td>
 										<?php if (!empty($booking['service_title'])): ?>
 											<?= e($booking['service_title']) ?>
+										<?php else: ?>
+											<span class="text-caption">—</span>
+										<?php endif; ?>
+									</td>
+									<td>
+										<?php if (!empty($booking['master_name'])): ?>
+											<?= e($booking['master_name']) ?>
 										<?php else: ?>
 											<span class="text-caption">—</span>
 										<?php endif; ?>

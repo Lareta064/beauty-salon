@@ -21,6 +21,8 @@ export function initBookingModal() {
 			const id = trigger.dataset.serviceId;
 			if (select && id) {
 				select.value = id;
+				// Диспатчим change, чтобы кастомный select обновил отображение
+				select.dispatchEvent(new Event('change', { bubbles: true }));
 			}
 		});
 	});

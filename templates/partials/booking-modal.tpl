@@ -12,10 +12,12 @@ $bookingInput  = $_SESSION['booking_form_input']  ?? [];
 unset($_SESSION['booking_form_errors'], $_SESSION['booking_form_input']);
 
 $selectedServiceId = (int)($bookingInput['service_id'] ?? ($service['id'] ?? 0));
+$selectedMasterId  = (int)($bookingInput['master_id']  ?? 0);
 $inputName         = (string)($bookingInput['name']    ?? '');
 $inputPhone        = (string)($bookingInput['phone']   ?? '');
 $inputComment      = (string)($bookingInput['comment'] ?? '');
 $inputConsent      = !empty($bookingInput['consent']);
+$allVisibleSpecialists = $allVisibleSpecialists ?? [];
 
 $hasErrors = !empty($bookingErrors);
 ?>
@@ -43,7 +45,7 @@ $hasErrors = !empty($bookingErrors);
 				</div>
 				<div class="form-field">
 					<label class="form-field__label" for="bm-serv">Услуга</label>
-					<select class="select" id="bm-serv" name="service_id">
+					<select class="select" id="bm-serv" name="service_id" data-custom-select>
 						<option value="">Выберите из списка</option>
 						<?php foreach ($services as $svc): ?>
 							<option value="<?= (int)$svc['id'] ?>"<?= $selectedServiceId === (int)$svc['id'] ? ' selected' : '' ?>><?= e($svc['title']) ?></option>
@@ -51,6 +53,18 @@ $hasErrors = !empty($bookingErrors);
 					</select>
 					<?php if (isset($bookingErrors['service_id'])): ?>
 						<div class="form-field__error"><?= e($bookingErrors['service_id']) ?></div>
+					<?php endif; ?>
+				</div>
+				<div class="form-field">
+					<label class="form-field__label" for="bm-master">Мастер</label>
+					<select class="select" id="bm-master" name="master_id" data-custom-select>
+						<option value="">Любой свободный</option>
+						<?php foreach ($allVisibleSpecialists as $sp): ?>
+							<option value="<?= (int)$sp['id'] ?>"<?= $selectedMasterId === (int)$sp['id'] ? ' selected' : '' ?>><?= e($sp['name']) ?></option>
+						<?php endforeach; ?>
+					</select>
+					<?php if (isset($bookingErrors['master_id'])): ?>
+						<div class="form-field__error"><?= e($bookingErrors['master_id']) ?></div>
 					<?php endif; ?>
 				</div>
 				<div class="form-field">

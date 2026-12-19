@@ -10,6 +10,7 @@ if (!isPost()) {
 }
 
 require ROOT . 'app/models/service.php';
+require ROOT . 'app/models/specialist.php';
 require ROOT . 'app/models/booking.php';
 require ROOT . 'app/validators/booking.php';
 require ROOT . 'app/services/mail.php';
@@ -37,10 +38,11 @@ $errors = validateBookingData($_POST);
 if (!empty($errors)) {
     $_SESSION['booking_form_errors'] = $errors;
     $_SESSION['booking_form_input']  = [
-        'name'       => (string)($_POST['name'] ?? ''),
-        'phone'      => (string)($_POST['phone'] ?? ''),
+        'name'       => (string)($_POST['name']       ?? ''),
+        'phone'      => (string)($_POST['phone']      ?? ''),
         'service_id' => (string)($_POST['service_id'] ?? ''),
-        'comment'    => (string)($_POST['comment'] ?? ''),
+        'master_id'  => (string)($_POST['master_id']  ?? ''),
+        'comment'    => (string)($_POST['comment']    ?? ''),
         'consent'    => !empty($_POST['consent']),
     ];
     setFlash('error', 'Проверьте данные формы.');
@@ -55,6 +57,11 @@ $serviceId    = ($serviceIdRaw !== '' && is_numeric($serviceIdRaw))
     ? (int)$serviceIdRaw
     : null;
 
+$masterIdRaw = $_POST['master_id'] ?? '';
+$masterId    = ($masterIdRaw !== '' && is_numeric($masterIdRaw))
+    ? (int)$masterIdRaw
+    : null;
+
 $name    = trim($_POST['name']);
 $comment = trim((string)($_POST['comment'] ?? ''));
 
@@ -62,10 +69,12 @@ $bookingId = createBooking([
     'name'       => $name,
     'phone'      => $phone,
     'service_id' => $serviceId,
+    'master_id'  => $masterId,
     'comment'    => $comment !== '' ? $comment : null,
 ]);
 
 $service = $serviceId !== null ? getServiceById($serviceId) : null;
+$master  = $masterId  !== null ? getSpecialistById($masterId) : null;
 
 sendBookingNotification([
     'id'         => $bookingId,
@@ -73,7 +82,7 @@ sendBookingNotification([
     'phone'      => $phone,
     'comment'    => $comment,
     'created_at' => date('Y-m-d H:i:s'),
-], $service ?: null);
+], $service ?: null, $master ?: null);
 
 recordBookingAttempt($ip);
 

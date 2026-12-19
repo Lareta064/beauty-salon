@@ -41,6 +41,18 @@ function validateBookingData(array $post): array
         }
     }
 
+    $masterIdRaw = $post['master_id'] ?? '';
+    if ($masterIdRaw !== '' && $masterIdRaw !== null) {
+        if (!is_numeric($masterIdRaw) || (int)$masterIdRaw <= 0) {
+            $errors['master_id'] = 'Некорректный выбор мастера';
+        } else {
+            $master = getSpecialistById((int)$masterIdRaw);
+            if (!$master || (int)$master['is_visible'] !== 1) {
+                $errors['master_id'] = 'Мастер недоступен';
+            }
+        }
+    }
+
     $comment = trim($post['comment'] ?? '');
     if (mb_strlen($comment) > 1000) {
         $errors['comment'] = 'Комментарий слишком длинный (макс. 1000 символов)';

@@ -22,6 +22,7 @@ renderTemplate('pages/home.tpl', [
     'popularSpecialists'         => $popularSpecialists,
     'popularSpecialistsSpecsMap' => $popularSpecialistsSpecsMap,
     'services'                   => $services,
+    'allVisibleSpecialists'      => getVisibleSpecialists(),
     'pageTitle'                  => 'LUMINA — Салон красоты и косметологии',
     'pageDescription'            => 'LUMINA — салон красоты и косметологии в центре Москвы. Запись на процедуры онлайн, опытные врачи, премиальный сервис.',
     'activeNav'                  => 'home',

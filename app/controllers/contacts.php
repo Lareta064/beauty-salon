@@ -7,6 +7,7 @@
  */
 
 require ROOT . 'app/models/service.php';
+require ROOT . 'app/models/specialist.php';
 require ROOT . 'app/models/inquiry.php';
 require ROOT . 'app/validators/inquiry.php';
 require ROOT . 'app/services/mail.php';
@@ -58,8 +59,9 @@ if (isPost()) {
 
 // --- GET --------------------------------------------------------------
 renderTemplate('pages/contacts.tpl', [
-    'services'        => getVisibleServices(), // для модалки
-    'pageTitle'       => 'Контакты — LUMINA',
-    'pageDescription' => 'Контакты салона LUMINA в центре Москвы — адрес, телефон, email, часы работы и форма обратной связи.',
-    'activeNav'       => 'contacts',
+    'services'              => getVisibleServices(), // для модалки
+    'allVisibleSpecialists' => getVisibleSpecialists(),
+    'pageTitle'             => 'Контакты — LUMINA',
+    'pageDescription'       => 'Контакты салона LUMINA в центре Москвы — адрес, телефон, email, часы работы и форма обратной связи.',
+    'activeNav'             => 'contacts',
 ]);

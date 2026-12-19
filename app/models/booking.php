@@ -9,18 +9,22 @@ function getAllBookings(?string $status = null): array
     $pdo = getDB();
     if ($status === null) {
         $stmt = $pdo->query('
-            SELECT b.id, b.name, b.phone, b.service_id, b.comment, b.status, b.created_at,
-                   s.title AS service_title
+            SELECT b.id, b.name, b.phone, b.service_id, b.master_id, b.comment, b.status, b.created_at,
+                   s.title AS service_title,
+                   sp.name AS master_name
             FROM bookings b
-            LEFT JOIN services s ON s.id = b.service_id
+            LEFT JOIN services s     ON s.id  = b.service_id
+            LEFT JOIN specialists sp ON sp.id = b.master_id
             ORDER BY b.created_at DESC, b.id DESC
         ');
     } else {
         $stmt = $pdo->prepare('
-            SELECT b.id, b.name, b.phone, b.service_id, b.comment, b.status, b.created_at,
-                   s.title AS service_title
+            SELECT b.id, b.name, b.phone, b.service_id, b.master_id, b.comment, b.status, b.created_at,
+                   s.title AS service_title,
+                   sp.name AS master_name
             FROM bookings b
-            LEFT JOIN services s ON s.id = b.service_id
+            LEFT JOIN services s     ON s.id  = b.service_id
+            LEFT JOIN specialists sp ON sp.id = b.master_id
             WHERE b.status = :status
             ORDER BY b.created_at DESC, b.id DESC
         ');
@@ -33,9 +37,10 @@ function getBookingById(int $id): array|false
 {
     $pdo = getDB();
     $stmt = $pdo->prepare('
-        SELECT b.*, s.title AS service_title
+        SELECT b.*, s.title AS service_title, sp.name AS master_name
         FROM bookings b
-        LEFT JOIN services s ON s.id = b.service_id
+        LEFT JOIN services s     ON s.id  = b.service_id
+        LEFT JOIN specialists sp ON sp.id = b.master_id
         WHERE b.id = :id
     ');
     $stmt->execute([':id' => $id]);
@@ -79,14 +84,15 @@ function createBooking(array $data): int
 {
     $pdo = getDB();
     $stmt = $pdo->prepare('
-        INSERT INTO bookings (name, phone, service_id, comment, status, created_at)
-        VALUES (:name, :phone, :service_id, :comment, :status, datetime("now"))
+        INSERT INTO bookings (name, phone, service_id, master_id, comment, status, created_at)
+        VALUES (:name, :phone, :service_id, :master_id, :comment, :status, datetime("now"))
     ');
     $stmt->execute([
         ':name'       => $data['name'],
         ':phone'      => $data['phone'],
         ':service_id' => $data['service_id'] ?? null,
-        ':comment'    => $data['comment'] ?? null,
+        ':master_id'  => $data['master_id']  ?? null,
+        ':comment'    => $data['comment']    ?? null,
         ':status'     => 'new',
     ]);
     return (int)$pdo->lastInsertId();

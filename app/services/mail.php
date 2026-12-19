@@ -11,15 +11,18 @@
  * Отправляет уведомление администратору о новой заявке.
  * Возвращает true, если письмо отправлено или залогировано.
  */
-function sendBookingNotification(array $booking, ?array $service): bool
+function sendBookingNotification(array $booking, ?array $service, ?array $master = null): bool
 {
     $to      = ADMIN_EMAIL;
     $subject = '=?UTF-8?B?' . base64_encode('Новая заявка с сайта LUMINA') . '?=';
 
-    $serviceTitle = $service['title'] ?? '— не выбрана —';
-    $serviceLine  = $service !== null
+    $serviceLine = $service !== null
         ? $service['title'] . ' (ID ' . (int)$service['id'] . ')'
         : 'не выбрана';
+
+    $masterLine = $master !== null
+        ? $master['name'] . ' (ID ' . (int)$master['id'] . ')'
+        : 'любой свободный / не выбран';
 
     $comment = trim((string)($booking['comment'] ?? ''));
     if ($comment === '') {
@@ -33,6 +36,7 @@ function sendBookingNotification(array $booking, ?array $service): bool
     $body .= "Имя:       " . $booking['name'] . "\n";
     $body .= "Телефон:   " . $booking['phone'] . "\n";
     $body .= "Услуга:    " . $serviceLine . "\n";
+    $body .= "Мастер:    " . $masterLine . "\n";
     $body .= "Создана:   " . $createdAt . "\n";
     $body .= "\nКомментарий клиента:\n" . $comment . "\n";
     $body .= "\n" . str_repeat('-', 40) . "\n";

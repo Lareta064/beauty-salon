@@ -5,6 +5,7 @@ import { initReviewsSlider } from './modules/reviews-slider.js';
 import { initMobileMenu } from './modules/mobile-menu.js';
 import { initBookingModal } from './modules/booking-modal.js';
 import { initCookieBanner } from './modules/cookie-banner.js';
+import { initCustomSelect } from './modules/custom-select.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initModal();
@@ -12,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initAccordion();
 	initReviewsSlider();
 	initMobileMenu();
+	initCustomSelect();
 	initBookingModal();
 	initCookieBanner();
 });

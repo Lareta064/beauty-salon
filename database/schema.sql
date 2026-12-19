@@ -43,14 +43,17 @@ CREATE TABLE IF NOT EXISTS bookings (
     name       TEXT    NOT NULL,
     phone      TEXT    NOT NULL,
     service_id INTEGER NULL,
+    master_id  INTEGER NULL,
     comment    TEXT    NULL,
     status     TEXT    NOT NULL DEFAULT 'new',
     created_at TEXT    NOT NULL DEFAULT (datetime('now')),
-    FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE SET NULL
+    FOREIGN KEY (service_id) REFERENCES services(id)    ON DELETE SET NULL,
+    FOREIGN KEY (master_id)  REFERENCES specialists(id) ON DELETE SET NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_bookings_created_at ON bookings(created_at);
-CREATE INDEX IF NOT EXISTS idx_bookings_status ON bookings(status);
+CREATE INDEX IF NOT EXISTS idx_bookings_status     ON bookings(status);
+CREATE INDEX IF NOT EXISTS idx_bookings_master_id  ON bookings(master_id);
 
 -- Specialists (мастера / врачи клиники)
 CREATE TABLE IF NOT EXISTS specialists (
@@ -103,6 +106,22 @@ CREATE TABLE IF NOT EXISTS specialist_specializations (
 );
 
 CREATE INDEX IF NOT EXISTS idx_specialist_specializations_specialization ON specialist_specializations(specialization_id);
+
+-- Reviews (отзывы клиентов, публикация через админку)
+CREATE TABLE IF NOT EXISTS reviews (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    author_name     TEXT    NOT NULL,
+    author_initials TEXT    NOT NULL DEFAULT '',
+    text            TEXT    NOT NULL,
+    service_mention TEXT    NOT NULL DEFAULT '',
+    sort_order      INTEGER NOT NULL DEFAULT 0,
+    is_visible      INTEGER NOT NULL DEFAULT 1,
+    created_at      TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at      TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_reviews_sort_order ON reviews(sort_order);
+CREATE INDEX IF NOT EXISTS idx_reviews_is_visible ON reviews(is_visible);
 
 -- Inquiries (обращения с публичной формы «Контакты»)
 CREATE TABLE IF NOT EXISTS inquiries (
