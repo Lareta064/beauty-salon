@@ -59,6 +59,8 @@ $specializationsCount         = (int)$pdo->query('SELECT COUNT(*) FROM specializ
 $specialistSpecializationLinks = (int)$pdo->query('SELECT COUNT(*) FROM specialist_specializations')->fetchColumn();
 $inquiriesCount               = (int)$pdo->query('SELECT COUNT(*) FROM inquiries')->fetchColumn();
 $reviewsCount                 = (int)$pdo->query('SELECT COUNT(*) FROM reviews')->fetchColumn();
+$promosCount                  = (int)$pdo->query('SELECT COUNT(*) FROM promos')->fetchColumn();
+$siteSettingsCount            = (int)$pdo->query('SELECT COUNT(*) FROM site_settings')->fetchColumn();
 
 echo "\nИтог:\n";
 echo "  service_categories:          {$categoriesCount} записей\n";
@@ -70,4 +72,6 @@ echo "  specializations:             {$specializationsCount} записей\n";
 echo "  specialist_specializations:  {$specialistSpecializationLinks} связей\n";
 echo "  inquiries:                   {$inquiriesCount} записей\n";
 echo "  reviews:                     {$reviewsCount} записей\n";
+echo "  promos:                      {$promosCount} записей\n";
+echo "  site_settings:               {$siteSettingsCount} записей\n";
 echo "\nГотово. БД: {$dbPath}\n";

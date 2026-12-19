@@ -11,6 +11,9 @@ $pageTitle       = $pageTitle       ?? 'LUMINA — Салон красоты и 
 $pageDescription = $pageDescription ?? 'LUMINA — салон красоты и косметологии в центре Москвы. Запись на процедуры онлайн, опытные врачи, премиальный сервис.';
 $activeNav       = $activeNav       ?? '';
 $useSwiper       = $useSwiper       ?? false;
+
+$sitePhone = getSetting('site_phone', '+7 (495) 123-45-67');
+$siteHours = getSetting('site_hours', 'Ежедневно 09:00–21:00');
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -44,14 +47,14 @@ $useSwiper       = $useSwiper       ?? false;
 				<a href="<?= HOST ?>#promo" class="site-nav__link">Акции</a>
 				<a href="<?= HOST ?>contacts" class="site-nav__link"<?= $activeNav === 'contacts' ? ' aria-current="page"' : '' ?>>Контакты</a>
 				<div class="site-nav__footer">
-					<a href="tel:+74951234567" class="site-nav__phone">+7 (495) 123-45-67</a>
-					<span class="site-nav__hours">Ежедневно 09:00–21:00</span>
+					<a href="tel:<?= e(telHref($sitePhone)) ?>" class="site-nav__phone"><?= e($sitePhone) ?></a>
+					<span class="site-nav__hours"><?= e($siteHours) ?></span>
 				</div>
 			</nav>
 			<div class="site-header__actions">
 				<div class="site-header__contact">
-					<a href="tel:+74951234567" class="site-header__phone">+7 (495) 123-45-67</a>
-					<span class="site-header__hours">Ежедневно 09:00–21:00</span>
+					<a href="tel:<?= e(telHref($sitePhone)) ?>" class="site-header__phone"><?= e($sitePhone) ?></a>
+					<span class="site-header__hours"><?= e($siteHours) ?></span>
 				</div>
 				<button class="btn btn--primary btn--sm" data-modal-open="booking-modal">Записаться</button>
 				<button type="button" class="site-header__burger" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Меню">

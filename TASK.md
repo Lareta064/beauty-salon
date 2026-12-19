@@ -4,112 +4,126 @@
 Phase 8 — Закрыть Минимальный тир
 
 ## Task
-Таск 1 — Отзывы: сущность `reviews` с 6 демо-отзывами из прототипа, модель + валидатор, админ-CRUD `/admin/reviews`, подгрузка `is_visible=1` отзывов в существующий слайдер на главной (замена статики).
+Таск 3 — Настройки сайта + страница 500: таблица `site_settings` (key/value), модель, валидатор, админ-страница `/admin/settings` с единой формой; настройки читаются в header/footer/contacts; шаблон `500.tpl` рендерится из exception/shutdown-handler.
 
 ## Scope
 
 ### База данных
-- [ ] `database/schema.sql` — **обновить**: таблица `reviews (id PK, author_name TEXT NOT NULL, author_initials TEXT NOT NULL DEFAULT '', text TEXT NOT NULL, service_mention TEXT NOT NULL DEFAULT '', sort_order INTEGER DEFAULT 0, is_visible INTEGER DEFAULT 1, created_at, updated_at)` + `idx_reviews_sort_order`, `idx_reviews_is_visible`
-- [ ] `database/seeds.sql` — **обновить**: 6 демо-отзывов (авторы/инициалы/тексты/услуги из статики в `home.tpl` — Анна П./АП, Мария К./МК, Екатерина В./ЕВ, Ольга С./ОС, Ирина Л./ИЛ, Татьяна К./ТК)
-- [ ] `database/init.php` — обновить сводку (добавить `reviews`)
+- [ ] `database/schema.sql` — **обновить**: таблица `site_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL DEFAULT '')`
+- [ ] `database/seeds.sql` — **обновить**: 6 записей с дефолтами LUMINA:
+  - `site_phone`    = `+7 (495) 123-45-67`
+  - `site_email`    = `info@lumina-clinic.ru`
+  - `site_address`  = `г. Москва, ул. Тверская, 12`
+  - `site_hours`    = `Ежедневно 09:00–21:00`
+  - `instagram_url` = `` (пусто)
+  - `telegram_url`  = `` (пусто)
+- [ ] `database/init.php` — обновить сводку (добавить `site_settings`)
 
 ### Модель
-- [ ] `app/models/review.php` — создать:
-  - `getAllReviews(): array` — ORDER BY sort_order ASC, id ASC
-  - `getVisibleReviews(): array` — WHERE is_visible = 1, ORDER BY sort_order ASC, id ASC
-  - `getReviewById(int $id): array|false`
-  - `countReviews(): int`
-  - `createReview(array $data): int`
-  - `updateReview(int $id, array $data): void`
-  - `deleteReview(int $id): void`
+- [ ] `app/models/settings.php` — создать:
+  - `getAllSettings(): array` — ассоциативный массив `[key => value]`, с внутренним статическим кэшем на запрос
+  - `getSetting(string $key, string $default = ''): string` — одно значение (через кэш `getAllSettings()`)
+  - `setSetting(string $key, string $value): void` — одна запись (`INSERT OR REPLACE`)
+  - `setSettings(array $pairs): void` — все разом в транзакции (`INSERT OR REPLACE`)
 
 ### Валидатор
-- [ ] `app/validators/review.php` — `validateReviewData(array $post): array`:
-  - `author_name`: обязательно, 2–100 символов
-  - `author_initials`: обязательно, 1–4 символа
-  - `text`: обязательно, 10–1000 символов
-  - `service_mention`: опционально, до 100 символов
-  - `sort_order`: число
+- [ ] `app/validators/settings.php` — `validateSettingsData(array $post): array`:
+  - `site_phone`: до 50 символов (опционально)
+  - `site_email`: `filter_var(FILTER_VALIDATE_EMAIL)` если не пусто
+  - `site_address`: до 200 символов
+  - `site_hours`: до 100 символов
+  - `instagram_url`: если не пусто — `filter_var(FILTER_VALIDATE_URL)`
+  - `telegram_url`: аналогично
 
 ### Контроллеры
-- [ ] `app/controllers/admin/reviews.php` — list/create/edit/delete в одном файле (по образцу `admin/categories.php` — простая сущность без фото)
-- [ ] `app/controllers/admin/_router.php` — **обновить**: добавить ветку `'reviews' => require ROOT . 'app/controllers/admin/reviews.php'`
-- [ ] `app/controllers/home.php` — **обновить**: подключить `require ROOT . 'app/models/review.php'`, добавить `$reviews = getVisibleReviews()` в renderTemplate
+- [ ] `app/controllers/admin/settings.php` — создать:
+  - GET: `renderTemplate('pages/admin/settings/form.tpl', ['settings' => getAllSettings(), 'errors' => [], 'input' => []])`
+  - POST: валидация, `setSettings([...6 ключей...])`, flash «Настройки обновлены», редирект на `/admin/settings`; при ошибках — рендер формы с `errors` и `input`
+- [ ] `app/controllers/admin/_router.php` — **обновить**: ветка `'settings' => require ROOT . 'app/controllers/admin/settings.php'`
+
+### Error handler
+- [ ] `app/core/error-logger.php` — **обновить**:
+  - В `set_exception_handler`: после `http_response_code(500)` + логирования — `require ROOT . 'templates/pages/500.tpl'; exit;`
+  - В `register_shutdown_function`: аналогично для фатальных ошибок — рендерить `500.tpl` вместо `echo`
+  - 500-шаблон не должен обращаться к БД и не зависеть от `header.tpl`/`footer.tpl`
 
 ### Шаблоны admin
-- [ ] `templates/pages/admin/reviews/list.tpl` — таблица: Автор, Инициалы, Текст (обрезка до 80 символов + `title`), Услуга, Порядок, Статус-бейдж, Действия. Пустое состояние.
-- [ ] `templates/pages/admin/reviews/form.tpl` — общая create/edit: author_name, author_initials (maxlength=4), text (textarea), service_mention, sort_order, is_visible (toggle)
-- [ ] `templates/partials/admin-header.tpl` — **обновить**: пункт «Отзывы» в сайдбаре после «Обращения»; `$activeNav === 'reviews'`
+- [ ] `templates/pages/admin/settings/form.tpl` — создать: единая форма с 6 полями, flash-алерт при успехе, подсветка ошибок валидации
+- [ ] `templates/partials/admin-header.tpl` — **обновить**: пункт «Настройки» в сайдбаре после «Акции»; `$activeNav === 'settings'`
 
-### Шаблоны public
-- [ ] `templates/pages/home.tpl` — **обновить**: секцию `.section.reviews` обернуть в `<?php if (!empty($reviews)): ?>`; внутри `.swiper-wrapper` заменить статичные `<article class="swiper-slide testimonial-card">` на `<?php foreach ($reviews as $rv): ?>` цикл с полями `$rv['text']`, `$rv['author_initials']`, `$rv['author_name']`, `$rv['service_mention']`
+### Шаблоны public — читать настройки через `getSetting()`
+- [ ] `templates/partials/header.tpl` — **обновить**: `site_header__phone`, `site_nav__phone`, `site_header__hours`, `site_nav__hours` — берутся из `getSetting('site_phone', ...)`, `getSetting('site_hours', ...)`; `tel:` href — очищенный номер (цифры + `+`)
+- [ ] `templates/partials/footer.tpl` — **обновить**: `address`, телефон, email, иконки Instagram/Telegram (если URL пустой — скрыть ссылку)
+- [ ] `templates/pages/contacts.tpl` — **обновить**: блок «Салон LUMINA» (адрес, телефон, email, часы, соцсети) — из настроек
+- [ ] `templates/pages/500.tpl` — создать по образцу `404.tpl`, самодостаточный HTML (`<link rel="stylesheet" href="<?= HOST ?>assets/css/main.css">`, `.auth-page`/`.auth-card`), текст «Что-то пошло не так. Попробуйте обновить страницу позже.»
 
 ## Out of scope
 
-- Акции — **Таск 2** этой фазы
-- Настройки сайта + страница 500 — **Таск 3** этой фазы
-- Фронт-форма оставления отзыва клиентом — отложено; публикация только через админку (как скриншоты с карт)
-- Модерация отзывов (одобрить/отклонить) — только флаг `is_visible`
-- Ответы админа на отзывы — не делаем
-- Загрузка фото/аватара клиента — используем инициалы (как в прототипе)
-- Рейтинг-звёзды — не делаем, прототип их не содержит
-- Дата отзыва публично — не показываем (внутри БД `created_at` есть, наружу не выводим)
-- Админка услуг/мастеров/категорий/специализаций/заявок/обращений — не трогаем
-- Публичка кроме `home.tpl` — не трогаем
-- CSS и JS — не создаём и не правим; все нужные классы (`.reviews-slider`, `.testimonial-card`, `.avatar--md`) уже в `assets/css/`
-- Swiper-инициализация — остаётся как есть
+- Админ-редактура юр. текстов `/policy`, `/terms` — не делаем
+- SEO-мета (title/description) редактируемые — следующая фаза
+- Генерация 2x-версий и ресайз фото — следующая фаза
+- Редактируемые координаты карты в контактах — `iframe` остаётся с текущими координатами (37.605, 55.760)
+- Загрузка логотипа/favicon через настройки — не делаем
+- Логин, смена пароля админа, роли — не трогаем
+- Другие админ-разделы (услуги/мастера/категории/специализации/отзывы/акции/заявки/обращения) — не правим
+- Публичка кроме header/footer/contacts/500 — не трогаем
+- CSS и JS — не создаём и не правим
 
 ## Acceptance criteria
 
 ### БД и миграция
-- [ ] `php database/init.php` создаёт обновлённую БД: `reviews` — 6 записей со `is_visible=1`
-- [ ] Сводка в `init.php` показывает `reviews: 6 записей`
+- [ ] `php database/init.php` создаёт обновлённую БД: `site_settings` — 6 записей
+- [ ] Сводка в `init.php` показывает `site_settings: 6 записей`
 
-### Админка — таблица
-- [ ] `/admin/reviews` открывается, таблица с 6 демо-отзывами
-- [ ] Колонки: Автор, Инициалы, Текст (превью с обрезкой + `title` на полный), Услуга, Порядок, Статус-бейдж, Действия
-- [ ] В сайдбаре появился пункт «Отзывы», подсветка активного
-- [ ] Клик «Добавить отзыв» → переход на `/admin/reviews/create`
+### Админка — Settings
+- [ ] `/admin/settings` открывается, форма предзаполнена значениями из БД
+- [ ] В сайдбаре появился пункт «Настройки», подсветка активного
+- [ ] POST с валидными данными → все 6 ключей сохранены (`INSERT OR REPLACE` в транзакции), flash «Настройки обновлены», редирект на `/admin/settings`
+- [ ] POST с невалидным email → ошибка `site_email` в форме, прочие поля не затёрты, flash не показан, запись не изменена
+- [ ] POST с невалидным `instagram_url` (например, `not-a-url`) → ошибка `instagram_url`, остальное сохранено в полях
+- [ ] POST с пустым `instagram_url` и `telegram_url` → валидация проходит (поля опциональные), значения сохраняются пустыми
 
-### Админка — Create
-- [ ] GET `/admin/reviews/create` — пустая форма со всеми полями
-- [ ] POST с валидными данными → запись создана, flash «Отзыв от «Имя» добавлен», редирект на `/admin/reviews`
-- [ ] POST с пустым `author_name` → форма с подсветкой ошибки, данные сохранены в полях
-- [ ] POST с текстом короче 10 символов → ошибка `text`, запись не создана
-- [ ] POST с инициалами длиннее 4 → ошибка `author_initials`, запись не создана
+### Публика — шапка
+- [ ] В шапке `.site-header__phone` и `.site-nav__phone` показывают `getSetting('site_phone')`
+- [ ] `.site-header__hours` и `.site-nav__hours` показывают `getSetting('site_hours')`
+- [ ] После смены телефона в админке и перезагрузки — в шапке новое значение
+- [ ] `tel:` href построен из цифр телефона (пробелы/скобки убраны)
 
-### Админка — Edit
-- [ ] `/admin/reviews/{id}/edit` → предзаполненная форма
-- [ ] POST с валидными данными → обновление, flash «Отзыв от «Имя» обновлён»
-- [ ] `/admin/reviews/9999/edit` → 404
+### Публика — футер
+- [ ] Адрес, телефон, email в футере — из настроек
+- [ ] Если `instagram_url` пустой → ссылка Instagram скрыта (аналогично для Telegram)
+- [ ] Если оба соцсеть-URL есть — обе иконки видны и ведут на правильные URL
 
-### Админка — Delete
-- [ ] POST `/admin/reviews/{id}/delete` → удаление, flash «Отзыв удалён»
-- [ ] GET на delete → 404 (только POST)
-- [ ] POST на несуществующий id → 404
+### Публика — контакты
+- [ ] На `/contacts` блок «Салон LUMINA» (адрес, телефон, email, часы) — из настроек
+- [ ] Соцсети в блоке — по тем же правилам (пустые URL = скрытые иконки)
 
-### Публика — главная
-- [ ] На `/` в блоке «Что говорят клиенты» видны отзывы из БД (не статика)
-- [ ] Отзыв с `is_visible=0` НЕ отображается
-- [ ] Если все отзывы скрыты или таблица пуста — секция «Отзывы» целиком скрыта (нет пустого слайдера)
-- [ ] Swiper корректно инициализируется на динамических данных
+### Страница 500
+- [ ] Временный `throw new \Exception('test')` в любом публичном контроллере → HTTP 500, рендер `pages/500.tpl`
+- [ ] `500.tpl` рендерится без ошибок, даже если БД недоступна
+- [ ] Ошибка записана в `storage/logs/errors-YYYY-MM-DD.log`
+- [ ] После удаления тестового `throw` страница снова работает
 
 ### Регрессии
-- [ ] Все роуты Phase 1–7 работают
+- [ ] Все роуты Phase 1–7 и Таск 1–2 Phase 8 работают (`/`, `/services`, `/specialists`, `/contacts`, `/policy`, `/terms`, `/promo`, `/admin/*`)
 - [ ] В консоли браузера нет JS-ошибок
-- [ ] В логах PHP нет warnings/notices
-- [ ] Адаптив 320/768/1024/1440 — слайдер и админ-таблица не ломаются
+- [ ] В логах PHP нет warnings/notices (кроме намеренного `throw` при проверке 500)
+- [ ] Адаптив 320/768/1024/1440 — ничего не ломается
 
 ## Important rules
 
-- Следовать `docs/project-structure.md`, `docs/app/ARCHITECTURE.md`, `docs/specs/php.md`, `docs/specs/html.md`, `docs/specs/css.md`
+- Следовать `docs/project-structure.md`, `docs/app/ARCHITECTURE.md`, `docs/specs/php.md`, `docs/specs/html.md`
 - SQL **только** в `app/models/`
-- Все строки из БД в шаблонах — через `e()`, числа — через `(int)`
+- Все строки из БД в шаблонах — через `e()`
+- `getAllSettings()` кэширует результат в статической переменной — по одному запросу к БД за весь request
+- `setSettings()` — транзакция (`beginTransaction()` → `INSERT OR REPLACE` для каждого ключа → `commit()`)
 - Миграция через `init.php` — пересоздание БД
-- Структура таблицы `reviews` — аналогична `specializations`/`categories` (id + name-like поля + sort_order + timestamps), slug не нужен (отзывы без публичного URL)
-- `author_initials` — отдельное поле, не генерируется автоматически; в форме `maxlength="4"`
-- Разметка `.testimonial-card` в слайдере берётся из существующей статики в `home.tpl`
-- Если `$reviews` пуст — секция `.section.reviews` полностью скрыта (не оставлять пустой Swiper)
-- CSS и JS **не писать**
-- Таск 2 (акции) и Таск 3 (настройки, 500) — не трогаем
-- Пункт сайдбара «Отзывы» — после «Обращения»
+- `getSetting('site_phone', '+7 (495) 123-45-67')` — всегда с дефолтом на случай отсутствия ключа
+- Email в футере → `mailto:` href, телефон → `tel:` href с очищенным номером
+- `telCleaned` в шаблоне — inline: `preg_replace('/[^\d+]/', '', $phone)` через вспомогательную функцию в `app/core/helpers.php` или прямо в header/footer (один раз)
+- `500.tpl` — самодостаточный: `<!DOCTYPE html>`, своя разметка, НЕ подключает `header.tpl`/`footer.tpl` (там flash, cookies, модалки — всё что может упасть)
+- 500-handler рендерит шаблон через `require` (не `renderTemplate()` — рендерер может сам упасть)
+- `app/models/settings.php` нужно подключать в любом контроллере, который использует `getSetting()` в шаблоне; проще — подключить в `index.php` после `db.php`, до роутера (глобально доступно) — обсудить при реализации
+- Пункт сайдбара «Настройки» — **после** «Акции»
+- Не создавать новые CSS-блоки
+- Не трогать файлы вне Scope

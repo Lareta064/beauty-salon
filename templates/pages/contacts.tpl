@@ -15,6 +15,13 @@ $valEmail   = (string)($inquiryInput['email']   ?? '');
 $valSubject = (string)($inquiryInput['subject'] ?? '');
 $valMessage = (string)($inquiryInput['message'] ?? '');
 $valConsent = !empty($inquiryInput['consent']);
+
+$contactPhone     = getSetting('site_phone',    '+7 (495) 123-45-67');
+$contactEmail     = getSetting('site_email',    'info@lumina-clinic.ru');
+$contactAddress   = getSetting('site_address',  'г. Москва, ул. Тверская, 12');
+$contactHours     = getSetting('site_hours',    'Ежедневно 09:00–21:00');
+$contactInstagram = getSetting('instagram_url', '');
+$contactTelegram  = getSetting('telegram_url',  '');
 ?>
 
 <main>
@@ -44,15 +51,21 @@ $valConsent = !empty($inquiryInput['consent']);
 				<div class="about-block__body">
 					<h2 class="section__title">Салон LUMINA</h2>
 					<ul class="about-block__bullets">
-						<li class="about-block__bullet"><strong>Адрес:</strong> г. Москва, ул. Тверская, 12</li>
-						<li class="about-block__bullet"><strong>Телефон:</strong> <a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
-						<li class="about-block__bullet"><strong>Email:</strong> <a href="mailto:info@lumina-clinic.ru">info@lumina-clinic.ru</a></li>
-						<li class="about-block__bullet"><strong>Часы работы:</strong> Ежедневно 09:00–21:00</li>
+						<li class="about-block__bullet"><strong>Адрес:</strong> <?= e($contactAddress) ?></li>
+						<li class="about-block__bullet"><strong>Телефон:</strong> <a href="tel:<?= e(telHref($contactPhone)) ?>"><?= e($contactPhone) ?></a></li>
+						<li class="about-block__bullet"><strong>Email:</strong> <a href="mailto:<?= e($contactEmail) ?>"><?= e($contactEmail) ?></a></li>
+						<li class="about-block__bullet"><strong>Часы работы:</strong> <?= e($contactHours) ?></li>
 					</ul>
-					<div class="social">
-						<a href="#" class="social__link" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-						<a href="#" class="social__link" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></a>
-					</div>
+					<?php if ($contactInstagram !== '' || $contactTelegram !== ''): ?>
+						<div class="social">
+							<?php if ($contactInstagram !== ''): ?>
+								<a href="<?= e($contactInstagram) ?>" class="social__link" aria-label="Instagram" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+							<?php endif; ?>
+							<?php if ($contactTelegram !== ''): ?>
+								<a href="<?= e($contactTelegram) ?>" class="social__link" aria-label="Telegram" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></a>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
 				</div>
 				<div style="min-height:400px">
 					<iframe

@@ -1,0 +1,12 @@
+[2026-12-19 16:11:57] [Fatal Error] Cannot redeclare getAllSettings() (previously declared in C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\models\settings.php:8) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\models\settings.php:8
+  Method: GET /admin/settings
+
+[2026-12-19 16:12:06] [Fatal Error] Cannot redeclare getAllSettings() (previously declared in C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\models\settings.php:8) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\models\settings.php:8
+  Method: GET /admin/settings
+
+[2026-12-19 16:12:40] [Fatal Error] Cannot redeclare getAllSettings() (previously declared in C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\models\settings.php:8) 
+  File: C:\Users\laret\Desktop\PROJECTS\Vibe-Code\beauty-salon\app\models\settings.php:8
+  Method: GET /admin/settings
+

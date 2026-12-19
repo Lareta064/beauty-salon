@@ -191,20 +191,29 @@ include ROOT . 'templates/partials/header.tpl';
 		</div>
 	</section>
 
+	<?php if (!empty($activePromo)): ?>
 	<section class="section promo-offer" id="promo" aria-labelledby="promo-title">
 		<div class="container">
 			<div class="promo-card">
 				<div class="promo-card__body">
-					<span class="promo-card__badge">Акция</span>
-					<h2 class="promo-card__title" id="promo-title">Дарим 10% на первую процедуру</h2>
-					<p class="promo-card__text">Забота о вашей красоте начинается здесь. Запишитесь и получите персональное предложение.</p>
-					<div><button class="btn btn--primary" data-modal-open="booking-modal">Записаться со скидкой →</button></div>
+					<span class="promo-card__badge"><?= e($activePromo['badge_text']) ?></span>
+					<h2 class="promo-card__title" id="promo-title"><?= e($activePromo['title']) ?></h2>
+					<p class="promo-card__text"><?= e($activePromo['text']) ?></p>
+					<div><button class="btn btn--primary" data-modal-open="booking-modal"><?= e($activePromo['cta_text']) ?> →</button></div>
 				</div>
-				<div class="promo-card__media placeholder--chocolate" role="img" aria-label="Акционное фото"></div>
+				<?php if (!empty($activePromo['image'])): ?>
+					<div class="promo-card__media">
+						<img src="<?= HOST ?>uploads/promos/<?= e($activePromo['image']) ?>" alt="<?= e($activePromo['title']) ?>" loading="lazy">
+					</div>
+				<?php else: ?>
+					<div class="promo-card__media placeholder--chocolate" role="img" aria-label="Акционное фото"></div>
+				<?php endif; ?>
 			</div>
 		</div>
 	</section>
+	<?php endif; ?>
 
+	<?php if (!empty($reviews)): ?>
 	<section class="section reviews" aria-labelledby="testim-title">
 		<div class="container">
 			<div class="section__intro">
@@ -215,48 +224,20 @@ include ROOT . 'templates/partials/header.tpl';
 			<div class="reviews-slider">
 				<div class="swiper reviews-slider__swiper" data-reviews-slider>
 					<div class="swiper-wrapper">
-						<article class="swiper-slide testimonial-card">
-							<p class="testimonial-card__text">«Прекрасный сервис и команда. Елена подобрала процедуру, которая подошла именно мне.»</p>
-							<div class="testimonial-card__footer">
-								<span class="avatar avatar--md" aria-hidden="true">АП</span>
-								<div class="testimonial-card__info"><span class="testimonial-card__name">Анна П.</span><span class="testimonial-card__service">Биоревитализация</span></div>
-							</div>
-						</article>
-						<article class="swiper-slide testimonial-card">
-							<p class="testimonial-card__text">«Хожу в LUMINA уже два года — каждый визит как маленький отпуск от города.»</p>
-							<div class="testimonial-card__footer">
-								<span class="avatar avatar--md" aria-hidden="true">МК</span>
-								<div class="testimonial-card__info"><span class="testimonial-card__name">Мария К.</span><span class="testimonial-card__service">Уход за лицом</span></div>
-							</div>
-						</article>
-						<article class="swiper-slide testimonial-card">
-							<p class="testimonial-card__text">«Естественный результат без „пластмассового“ эффекта — именно то, чего хотела.»</p>
-							<div class="testimonial-card__footer">
-								<span class="avatar avatar--md" aria-hidden="true">ЕВ</span>
-								<div class="testimonial-card__info"><span class="testimonial-card__name">Екатерина В.</span><span class="testimonial-card__service">Инъекции</span></div>
-							</div>
-						</article>
-						<article class="swiper-slide testimonial-card">
-							<p class="testimonial-card__text">«Очень внимательные специалисты, после процедуры всегда дают подробные рекомендации по уходу.»</p>
-							<div class="testimonial-card__footer">
-								<span class="avatar avatar--md" aria-hidden="true">ОС</span>
-								<div class="testimonial-card__info"><span class="testimonial-card__name">Ольга С.</span><span class="testimonial-card__service">Чистка лица</span></div>
-							</div>
-						</article>
-						<article class="swiper-slide testimonial-card">
-							<p class="testimonial-card__text">«Прошла курс мезотерапии — кожа заметно подтянулась, цвет стал ровнее. Очень довольна результатом.»</p>
-							<div class="testimonial-card__footer">
-								<span class="avatar avatar--md" aria-hidden="true">ИЛ</span>
-								<div class="testimonial-card__info"><span class="testimonial-card__name">Ирина Л.</span><span class="testimonial-card__service">Мезотерапия</span></div>
-							</div>
-						</article>
-						<article class="swiper-slide testimonial-card">
-							<p class="testimonial-card__text">«Клиника с атмосферой настоящего спа. Приятно, спокойно и профессионально — рекомендую подругам.»</p>
-							<div class="testimonial-card__footer">
-								<span class="avatar avatar--md" aria-hidden="true">ТК</span>
-								<div class="testimonial-card__info"><span class="testimonial-card__name">Татьяна К.</span><span class="testimonial-card__service">RF-лифтинг</span></div>
-							</div>
-						</article>
+						<?php foreach ($reviews as $rv): ?>
+							<article class="swiper-slide testimonial-card">
+								<p class="testimonial-card__text">«<?= e($rv['text']) ?>»</p>
+								<div class="testimonial-card__footer">
+									<span class="avatar avatar--md" aria-hidden="true"><?= e($rv['author_initials']) ?></span>
+									<div class="testimonial-card__info">
+										<span class="testimonial-card__name"><?= e($rv['author_name']) ?></span>
+										<?php if (!empty($rv['service_mention'])): ?>
+											<span class="testimonial-card__service"><?= e($rv['service_mention']) ?></span>
+										<?php endif; ?>
+									</div>
+								</div>
+							</article>
+						<?php endforeach; ?>
 					</div>
 					<div class="reviews-slider__pagination swiper-pagination" aria-hidden="true"></div>
 				</div>
@@ -272,6 +253,7 @@ include ROOT . 'templates/partials/header.tpl';
 			</div>
 		</div>
 	</section>
+	<?php endif; ?>
 
 </main>
 

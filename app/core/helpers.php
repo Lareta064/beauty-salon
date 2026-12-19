@@ -76,4 +76,9 @@ function getFlash(string $key): ?string
     return $message;
 }
 
+function telHref(string $phone): string
+{
+    return preg_replace('/[^\d+]/', '', $phone) ?? '';
+}
+
 require ROOT . 'app/helpers/mail-logger.php';

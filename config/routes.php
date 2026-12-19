@@ -11,6 +11,7 @@ $routes = [
     'policy'      => ROOT . 'app/controllers/policy.php',
     'terms'       => ROOT . 'app/controllers/terms.php',
     'booking'     => ROOT . 'app/controllers/booking.php',
+    'promo'       => ROOT . 'app/controllers/promo.php',
     'admin'       => ROOT . 'app/controllers/admin/_router.php',
     '404'         => ROOT . 'app/controllers/not-found.php',
 ];

@@ -123,6 +123,23 @@ CREATE TABLE IF NOT EXISTS reviews (
 CREATE INDEX IF NOT EXISTS idx_reviews_sort_order ON reviews(sort_order);
 CREATE INDEX IF NOT EXISTS idx_reviews_is_visible ON reviews(is_visible);
 
+-- Promos (акции — баннер на главной + страница /promo)
+CREATE TABLE IF NOT EXISTS promos (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    title      TEXT    NOT NULL,
+    badge_text TEXT    NOT NULL DEFAULT 'Акция',
+    text       TEXT    NOT NULL,
+    cta_text   TEXT    NOT NULL DEFAULT 'Записаться',
+    image      TEXT    NULL,
+    is_active  INTEGER NOT NULL DEFAULT 1,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_promos_is_active  ON promos(is_active);
+CREATE INDEX IF NOT EXISTS idx_promos_sort_order ON promos(sort_order);
+
 -- Inquiries (обращения с публичной формы «Контакты»)
 CREATE TABLE IF NOT EXISTS inquiries (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -136,3 +153,9 @@ CREATE TABLE IF NOT EXISTS inquiries (
 
 CREATE INDEX IF NOT EXISTS idx_inquiries_status     ON inquiries(status);
 CREATE INDEX IF NOT EXISTS idx_inquiries_created_at ON inquiries(created_at);
+
+-- Site settings (key/value — контакты, часы работы, соцсети)
+CREATE TABLE IF NOT EXISTS site_settings (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL DEFAULT ''
+);

@@ -11,5 +11,6 @@ require ROOT . 'app/core/db.php';
 require ROOT . 'app/core/auth.php';
 require ROOT . 'app/core/renderer.php';
 require ROOT . 'app/core/helpers.php';
+require ROOT . 'app/models/settings.php';
 
 require ROOT . 'config/routes.php';
